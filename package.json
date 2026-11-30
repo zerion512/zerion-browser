@@ -1,0 +1,24 @@
+{
+  "name": "zerion",
+  "version": "1.0.0",
+  "private": false,
+  "license": "MIT",
+  "description": "Fast, hardened open-source desktop browser",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zerion512/zerion-browser.git"
+  },
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:nsis": "tauri build --bundles nsis",
+    "build:msi": "tauri build --bundles msi",
+    "build:all": "tauri build --bundles nsis,msi",
+    "check:rust": "cargo check --manifest-path src-tauri/Cargo.toml",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "fmt:rust": "cargo fmt --manifest-path src-tauri/Cargo.toml --all"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0"
+  }
+}

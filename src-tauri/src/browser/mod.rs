@@ -1,0 +1,12 @@
+pub mod commands;
+pub mod containers;
+pub mod downloads;
+pub mod history;
+pub mod os_integration;
+pub mod page_tools;
+pub mod panic;
+pub mod reader;
+pub mod split_view;
+pub mod tab_manager;
+pub mod window_cmds;
+pub mod workspace;

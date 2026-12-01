@@ -1,0 +1,219 @@
+@font-face {
+  font-family: "ZerionSans";
+  src: url("../fonts/Lato-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ZerionSans";
+  src: url("../fonts/Lato-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ZerionSans";
+  src: url("../fonts/Lato-Semibold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ZerionSans";
+  src: url("../fonts/Lato-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ZerionMono";
+  src: url("../fonts/LiberationMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ZerionMono";
+  src: url("../fonts/LiberationMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+:root[data-theme="obsidian"] {
+  --bg-frame: #09090b;
+  --bg-bar: #0e0f12;
+  --bg-tab: #191a20;
+  --bg-0: #0b0c0f;
+  --bg-1: #111216;
+  --bg-2: #17181e;
+  --bg-3: #20222a;
+  --bg-elevated: #14151a;
+  --bg-glass: #121318;
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-active: rgba(255, 255, 255, 0.1);
+  --bg-invert: #f4f4f5;
+  --fg-0: #f4f4f5;
+  --fg-1: #d4d4d8;
+  --fg-2: #8e9099;
+  --fg-3: #5f616a;
+  --fg-invert: #09090b;
+  --btn-fg: #09090b;
+  --line-0: rgba(255, 255, 255, 0.07);
+  --line-1: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --specular: none;
+  --specular-strong: none;
+  --accent: #f4f4f5;
+  --accent-hover: #ffffff;
+  --accent-deep: #d4d4d8;
+  --accent-2: #e4e4e7;
+  --accent-3: #a1a1aa;
+  --accent-glint: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.07);
+  --accent-border: rgba(255, 255, 255, 0.18);
+  --grad-primary: #f4f4f5;
+  --grad-primary-hover: #ffffff;
+  --grad-border: rgba(255, 255, 255, 0.18);
+  --grad-text: #f4f4f5;
+  --grad-surface: #121318;
+  --glow-accent: transparent;
+  --glow-secondary: transparent;
+  --glow-soft: transparent;
+  --aurora-1: transparent;
+  --aurora-2: transparent;
+  --aurora-3: transparent;
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.1);
+  --ok-border: rgba(52, 211, 153, 0.25);
+  --warn: #e5a93c;
+  --warn-soft: rgba(229, 169, 60, 0.1);
+  --warn-border: rgba(229, 169, 60, 0.25);
+  --danger: #e56b6f;
+  --danger-soft: rgba(229, 107, 111, 0.1);
+  --danger-border: rgba(229, 107, 111, 0.25);
+  --danger-hover: #dc4c52;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 16px 42px rgba(0, 0, 0, 0.62);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.2, 0, 0, 1);
+  --ease-bounce: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 100ms;
+  --t-mid: 140ms;
+  --t-slow: 180ms;
+  --sidebar-w: 244px;
+  --font-sans: "ZerionSans", "Segoe UI", -apple-system, sans-serif;
+  --font-mono: "ZerionMono", "Consolas", monospace;
+}
+
+:root[data-theme="aurora"] {
+  --bg-frame: #0a0d12;
+  --bg-bar: #0f131a;
+  --bg-tab: #19202b;
+  --bg-0: #0c1016;
+  --bg-1: #121720;
+  --bg-2: #181f2b;
+  --bg-3: #222b3a;
+  --bg-elevated: #141a24;
+  --bg-glass: #121720;
+  --accent: #a6c4e8;
+  --accent-hover: #c0d7f2;
+  --accent-2: #bfd6f0;
+  --accent-soft: rgba(166, 196, 232, 0.1);
+  --accent-border: rgba(166, 196, 232, 0.24);
+  --grad-primary: #a6c4e8;
+  --grad-primary-hover: #c0d7f2;
+  --btn-fg: #0a0d12;
+}
+
+:root[data-theme="emerald"] {
+  --bg-frame: #090e0c;
+  --bg-bar: #0e1512;
+  --bg-tab: #17231e;
+  --bg-0: #0b110f;
+  --bg-1: #101916;
+  --bg-2: #16221e;
+  --bg-3: #1f302a;
+  --bg-elevated: #131d19;
+  --bg-glass: #101916;
+  --accent: #8ccbb0;
+  --accent-hover: #a5dac3;
+  --accent-2: #a9dbc6;
+  --accent-soft: rgba(140, 203, 176, 0.1);
+  --accent-border: rgba(140, 203, 176, 0.24);
+  --grad-primary: #8ccbb0;
+  --grad-primary-hover: #a5dac3;
+  --btn-fg: #090e0c;
+}
+
+:root[data-theme="solaris"] {
+  --bg-frame: #0f0d0b;
+  --bg-bar: #161310;
+  --bg-tab: #231e19;
+  --bg-0: #110f0d;
+  --bg-1: #181512;
+  --bg-2: #211c18;
+  --bg-3: #2c2620;
+  --bg-elevated: #1b1714;
+  --bg-glass: #181512;
+  --accent: #dfc1a1;
+  --accent-hover: #ebd3ba;
+  --accent-2: #e8ceb3;
+  --accent-soft: rgba(223, 193, 161, 0.1);
+  --accent-border: rgba(223, 193, 161, 0.24);
+  --grad-primary: #dfc1a1;
+  --grad-primary-hover: #ebd3ba;
+  --btn-fg: #0f0d0b;
+}
+
+:root[data-theme="nebula"] {
+  --bg-frame: #0c0b10;
+  --bg-bar: #121118;
+  --bg-tab: #1d1b26;
+  --bg-0: #0e0d13;
+  --bg-1: #14131b;
+  --bg-2: #1c1a25;
+  --bg-3: #262333;
+  --bg-elevated: #171620;
+  --bg-glass: #14131b;
+  --accent: #bdb6db;
+  --accent-hover: #d1cbe8;
+  --accent-2: #cdc6e6;
+  --accent-soft: rgba(189, 182, 219, 0.1);
+  --accent-border: rgba(189, 182, 219, 0.24);
+  --grad-primary: #bdb6db;
+  --grad-primary-hover: #d1cbe8;
+  --btn-fg: #0c0b10;
+}
+
+:root[data-theme="crimson"] {
+  --bg-frame: #0f0b0c;
+  --bg-bar: #161012;
+  --bg-tab: #23191c;
+  --bg-0: #110c0e;
+  --bg-1: #181114;
+  --bg-2: #21181c;
+  --bg-3: #2c2025;
+  --bg-elevated: #1c1417;
+  --bg-glass: #181114;
+  --accent: #d9a3ab;
+  --accent-hover: #e6bac0;
+  --accent-2: #e3b4bb;
+  --accent-soft: rgba(217, 163, 171, 0.1);
+  --accent-border: rgba(217, 163, 171, 0.24);
+  --grad-primary: #d9a3ab;
+  --grad-primary-hover: #e6bac0;
+  --btn-fg: #0f0b0c;
+}

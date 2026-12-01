@@ -1,0 +1,90 @@
+import { invoke } from "../ipc.js";
+import { getActiveTab, state } from "../state.js";
+
+let syncTimer = null;
+let lastSentVp = "";
+
+export function getViewportBounds() {
+  const host = document.getElementById("viewport-host");
+  if (!host) return null;
+  const rect = host.getBoundingClientRect();
+  return {
+    x: Math.round(rect.left + 1),
+    y: Math.round(rect.top + 1),
+    width: Math.max(240, Math.round(rect.width - 2)),
+    height: Math.max(200, Math.round(rect.height - 2))
+  };
+}
+
+export function syncViewportGeometry() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(async () => {
+    const bounds = getViewportBounds();
+    if (!bounds) return;
+    const active = getActiveTab();
+    const hasWebTab =
+      state.snapshot.split.enabled ||
+      (Boolean(active) && !active.is_newtab && !active.sleeping);
+
+    const shouldShow =
+      !state.activePanel &&
+      !state.menuOpen &&
+      !state.paletteOpen &&
+      !state.wsModalOpen &&
+      !state.dialModalOpen &&
+      !state.ublockOpen &&
+      !state.toolsOpen &&
+      !state.downloadsOpen &&
+      !state.autofillOpen &&
+      !state.updateRequired &&
+      hasWebTab;
+
+    const sig = `${bounds.x}|${bounds.y}|${bounds.width}|${bounds.height}|${shouldShow ? 1 : 0}`;
+    if (sig === lastSentVp) return;
+    lastSentVp = sig;
+    try {
+      await invoke("viewport_update", {
+        x: bounds.x,
+        y: bounds.y,
+        width: bounds.width,
+        height: bounds.height,
+        visible: shouldShow
+      });
+    } catch (_) {
+      lastSentVp = "";
+    }
+  }, 16);
+}
+
+export function bindWindowControls() {
+  document.getElementById("win-min")?.addEventListener("click", () => invoke("window_minimize"));
+  document.getElementById("win-max")?.addEventListener("click", () => invoke("window_toggle_maximize"));
+  document.getElementById("win-close")?.addEventListener("click", () => invoke("window_close"));
+
+  const bindDrag = (id) => {
+    const bar = document.getElementById(id);
+    bar?.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      if (e.target.closest("button, input, form, a, .htab")) return;
+      if (e.detail === 2) {
+        invoke("window_toggle_maximize");
+      } else {
+        invoke("window_start_drag");
+      }
+    });
+  };
+  bindDrag("tabstrip-drag-bar");
+  bindDrag("topbar-drag-bar");
+
+  window.addEventListener("resize", syncViewportGeometry);
+
+  const host = document.getElementById("viewport-host");
+  if (host && typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(() => syncViewportGeometry());
+    ro.observe(host);
+  }
+
+  document.getElementById("sidebar")?.addEventListener("transitionend", (e) => {
+    if (e.propertyName === "width") syncViewportGeometry();
+  });
+}

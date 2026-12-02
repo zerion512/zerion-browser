@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Zerion</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/topbar.css" />
+  <link rel="stylesheet" href="styles/sidebar.css" />
+  <link rel="stylesheet" href="styles/newtab.css" />
+  <link rel="stylesheet" href="styles/panels.css" />
+  <link rel="stylesheet" href="styles/vault.css" />
+  <link rel="stylesheet" href="styles/modals.css" />
+  <link rel="stylesheet" href="styles/buttons.css" />
+  <link rel="stylesheet" href="styles/radiant.css" />
+</head>
+<body>
+  <div id="app" class="browser-shell">
+    <div class="browser-chrome">
+      <div class="tabstrip-bar" id="tabstrip-drag-bar">
+        <div class="tabstrip-left">
+          <button id="btn-toggle-sidebar" class="chrome-icon-btn" data-i18n-title="tt_sidebar" title="Sidebar (Ctrl+B)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+          </button>
+          <div class="brand-badge" title="Zerion">
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="none">
+              <circle cx="128" cy="128" r="92" stroke="currentColor" stroke-width="16"/>
+              <polygon points="82,82 164,82 153,99 82,99" fill="currentColor"/>
+              <polygon points="174,82 174,97 97,174 82,174 82,159 159,82" fill="currentColor"/>
+              <polygon points="103,157 174,157 174,174 92,174" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+
+        <div id="top-tab-strip" class="top-tab-strip"></div>
+
+        <button id="btn-top-new-tab" class="tab-plus-btn" data-i18n-title="tt_newtab" title="New Tab (Ctrl+T)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+
+        <div class="tabstrip-spacer"></div>
+
+        <div class="win-group">
+          <button id="win-min" class="win-btn" data-i18n-title="tt_min" title="Minimize">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button id="win-max" class="win-btn" data-i18n-title="tt_max" title="Maximize">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16"/></svg>
+          </button>
+          <button id="win-close" class="win-btn close" data-i18n-title="tt_close" title="Close">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <header class="nav-toolbar" id="topbar-drag-bar">
+        <div class="nav-group">
+          <button id="btn-back" class="icon-btn" data-i18n-title="tt_back" title="Back">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button id="btn-forward" class="icon-btn" data-i18n-title="tt_forward" title="Forward">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button id="btn-reload" class="icon-btn" data-i18n-title="tt_reload" title="Reload">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <button id="btn-home" class="icon-btn" data-i18n-title="tt_home" title="Home">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          </button>
+        </div>
+
+        <form id="url-form" class="url-bar" autocomplete="off">
+          <button type="button" id="btn-site-security" class="url-security-btn neutral" data-i18n-title="security" title="Security">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="url-security-text" class="hidden"></span>
+          </button>
+
+          <input
+            id="url-input"
+            class="url-input"
+            type="text"
+            spellcheck="false"
+            data-i18n-placeholder="omnibox_placeholder"
+            placeholder="Search or enter URL"
+          />
+
+          <div class="url-inline-actions">
+            <span id="url-loading-pill" class="url-loading-pill hidden">
+              <span class="url-loading-ring"></span>
+              <span id="url-loading-text" data-i18n="loading_label">Loading...</span>
+            </span>
+            <span id="zoom-badge" class="zoom-badge hidden">100%</span>
+            <button type="button" id="btn-bookmark-page" class="url-mini-btn" data-i18n-title="tt_bookmark" title="Bookmark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+            <button type="button" id="btn-page-tools" class="url-mini-btn" data-i18n-title="tt_tools" title="Page Tools">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="currentColor"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+            </button>
+          </div>
+
+          <div id="load-bar" class="load-bar hidden"></div>
+        </form>
+
+        <div class="toolbar-right">
+          <button id="btn-downloads" class="tool-pill-btn dl-toolbar-btn" data-i18n-title="tt_downloads" title="Downloads (Ctrl+J)">
+            <span class="dl-icon-wrap">
+              <svg class="dl-ring-svg" width="24" height="24" viewBox="0 0 28 28">
+                <circle class="dl-ring-bg" cx="14" cy="14" r="11.5" fill="none" stroke-width="2.1"/>
+                <circle id="dl-ring-fg" class="dl-ring-fg" cx="14" cy="14" r="11.5" fill="none" stroke-width="2.2" stroke-dasharray="72.26" stroke-dashoffset="72.26"/>
+              </svg>
+              <svg class="dl-arrow-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline class="dl-arrow-head" points="7 10 12 15 17 10"/><line class="dl-arrow-stem" x1="12" y1="15" x2="12" y2="3"/></svg>
+            </span>
+            <span id="downloads-pct-label" class="dl-pct-label hidden">0%</span>
+            <span id="downloads-badge" class="pill-count hidden">0</span>
+          </button>
+
+          <button id="btn-proxy-pill" class="proxy-pill-btn" data-i18n-title="tt_proxy" title="Proxy">
+            <span class="proxy-pill-dot"></span>
+            <svg class="proxy-pill-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span id="proxy-pill-text" class="hidden"></span>
+          </button>
+
+          <button id="btn-ublock" class="ublock-btn on" data-i18n-title="tt_ublock" title="uBlock Origin">
+            <svg width="14" height="14" viewBox="0 0 24 24">
+              <path d="M12 2L4 5v6c0 5.5 3.4 9.8 8 11 4.6-1.2 8-5.5 8-11V5l-8-3z" fill="#8c0d0d" stroke="#e5483d" stroke-width="1.2"/>
+              <path d="M9.3 8.8v4.3a2.7 2.7 0 0 0 5.4 0V8.8" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <span id="ublock-badge" class="ublock-badge">0</span>
+          </button>
+
+          <button id="btn-vault-state" class="vault-pill-btn" data-i18n-title="tt_vault" title="Vault">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span id="vault-pill-text" data-i18n="vault">Vault</span>
+          </button>
+
+          <span class="toolbar-sep" aria-hidden="true"></span>
+          <button id="btn-browser-menu" class="icon-btn menu-trigger-btn" data-i18n-title="tt_menu" title="Menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="bookmarks-bar" class="bookmarks-bar">
+        <div id="bookmarks-bar-list" class="bookmarks-bar-list"></div>
+        <button type="button" id="btn-bmbar-add" class="bmbar-add-btn" data-i18n-title="add_site" title="Add"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+      </div>
+
+      <div id="pw-save-bar" class="pw-save-bar hidden">
+        <form id="pw-save-form" class="pw-save-form" autocomplete="off">
+          <div id="pw-save-logo" class="pw-save-logo"></div>
+          <span id="pw-save-title" class="pw-save-title">Save password?</span>
+          <input id="pw-save-user" class="pw-save-input" type="text" placeholder="Username" />
+          <div class="pw-save-pw-wrap">
+            <input id="pw-save-pass" class="pw-save-input mono" type="password" placeholder="••••••••••••" />
+            <button type="button" id="pw-save-peek" class="pw-save-eye" title="Show">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div id="pw-save-master-wrap" class="pw-save-master-wrap hidden">
+            <input id="pw-save-master" class="pw-save-input" type="password" placeholder="Master password" />
+          </div>
+          <div class="pw-save-actions">
+            <button type="submit" id="pw-save-confirm" class="btn-primary pw-save-btn">Save</button>
+            <button type="button" id="pw-save-never" class="btn-secondary pw-save-btn">Never</button>
+            <button type="button" id="pw-save-close" class="pw-save-x" title="Close">×</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="find-bar" class="find-bar hidden">
+        <input id="find-input" type="text" data-i18n-placeholder="find_ph" placeholder="Find on page..." spellcheck="false" />
+        <button id="find-next" class="bar-btn" data-i18n="next">Next</button>
+        <button id="find-close" class="bar-btn">Esc</button>
+      </div>
+
+      <div id="chrome-load-rail" class="chrome-load-rail" aria-hidden="true">
+        <div class="chrome-load-beam"></div>
+      </div>
+    </div>
+
+    <div id="dl-live-toast" class="dl-live-toast hidden">
+      <div class="dl-live-head">
+        <span class="dl-live-dot"></span>
+        <span id="dl-live-name" class="dl-live-name">download.bin</span>
+        <span id="dl-live-pct" class="dl-live-pct mono">0%</span>
+      </div>
+      <div class="dl-bar-track">
+        <div id="dl-live-fill" class="dl-bar-fill active" style="width:0%"></div>
+      </div>
+      <div id="dl-live-meta" class="dl-live-meta mono">0 B</div>
+    </div>
+
+    <div class="browser-body">
+      <aside id="sidebar" class="sidebar collapsed">
+        <div class="sidebar-inner"><div class="sidebar-surface">
+        <div class="sidebar-section">
+          <div class="sidebar-section-head">
+            <span data-i18n="workspaces">SPACES</span>
+            <button id="btn-add-workspace" class="mini-plus-btn" data-i18n-title="new_ws_title" title="New Space"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+          <div id="workspace-strip" class="workspace-strip"></div>
+        </div>
+
+        <div id="pinned-list" class="pinned-grid"></div>
+
+        <div class="sidebar-section tabs-section">
+          <div class="sidebar-section-head">
+            <span class="label-inline">
+              <span data-i18n="tabs">TABS</span>
+              <span id="tab-count" class="count-pill">1</span>
+            </span>
+            <button type="button" id="btn-sleep-ram" class="ram-btn" data-i18n="free_ram">Free RAM</button>
+          </div>
+          <div id="tab-list" class="tab-list"></div>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="dock-menu">
+            <button class="dock-btn" data-panel="vault" id="nav-vault">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span data-i18n="vault">Vault</span>
+            </button>
+            <button class="dock-btn" data-panel="locker" id="nav-locker">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span data-i18n="file_locker">Files</span>
+            </button>
+            <button class="dock-btn" data-panel="extensions" id="nav-extensions">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L4 5v6c0 5.5 3.4 9.8 8 11 4.6-1.2 8-5.5 8-11V5l-8-3z"/></svg>
+              <span data-i18n="addons">Add-ons</span>
+            </button>
+            <button class="dock-btn" data-panel="bookmarks" id="nav-bookmarks">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span data-i18n="bookmarks">Bookmarks</span>
+            </button>
+            <button class="dock-btn" data-panel="notes" id="nav-notes">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span data-i18n="notes">Notes</span>
+            </button>
+            <button class="dock-btn" data-panel="downloads" id="nav-downloads">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="downloads">Downloads</span>
+            </button>
+            <button class="dock-btn" data-panel="privacy" id="nav-privacy">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="security">Security</span>
+            </button>
+            <button class="dock-btn" data-panel="settings" id="nav-settings">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span data-i18n="settings">Settings</span>
+            </button>
+          </div>
+
+          <button id="btn-clear-all" class="clear-btn" data-i18n-title="tt_clear_shortcut" title="Ctrl+Shift+Del">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            <span data-i18n="clear_session">Clear Session</span>
+          </button>
+        </div>
+        </div></div>
+      </aside>
+
+      <div class="viewport-frame">
+        <div id="viewport-host" class="viewport-host">
+          <div id="viewport-loading-stage" class="viewport-loading-stage hidden" aria-hidden="true">
+            <div class="vp-load-card">
+              <span class="vp-load-spinner"></span>
+              <span id="vp-load-title" class="vp-load-title" data-i18n="loading_label">Loading...</span>
+              <span id="vp-load-host" class="vp-load-host mono"></span>
+            </div>
+          </div>
+
+          <section id="newtab-stage" class="newtab-stage">
+            <canvas id="globe-canvas" class="globe-canvas" aria-hidden="true"></canvas>
+
+            <div id="newtab-hero" class="newtab-hero">
+              <div class="newtab-brand-row">
+                <span id="newtab-clock" class="newtab-clock">00:00</span>
+                <span class="clock-sep"></span>
+                <span id="newtab-date" class="newtab-date"></span>
+                <span id="newtab-ws-pill" class="newtab-ws-pill hidden">PRIVATE</span>
+              </div>
+
+              <form id="newtab-search-form" class="newtab-search" autocomplete="off">
+                <button type="button" id="btn-engine-cycle" class="engine-cycle-btn" data-i18n-title="tt_engine" title="Switch search engine">
+                  <span id="engine-cycle-label">DDG</span>
+                </button>
+                <input
+                  id="newtab-search-input"
+                  type="text"
+                  spellcheck="false"
+                  data-i18n-placeholder="search_placeholder"
+                  placeholder="Search the web or enter URL"
+                />
+                <button type="submit" id="newtab-go-btn" class="newtab-go-btn" data-i18n="search_btn">Search</button>
+              </form>
+
+              <div id="speed-dial-grid" class="speed-dial-grid"></div>
+
+
+            </div>
+
+            <div class="globe-bottom-dock">
+              <div class="globe-pill-bar">
+                <div class="globe-pill-status">
+                  <span id="globe-hover-badge" class="globe-hover-badge">United States</span>
+                </div>
+                <div class="globe-pill-divider"></div>
+                <button type="button" id="btn-globe-focus" class="globe-dock-btn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                  <span id="globe-focus-label" data-i18n="explore_globe">Globe</span>
+                </button>
+                <button type="button" id="btn-news-open" class="globe-dock-btn">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+                  <span data-i18n="world_news">News</span>
+                </button>
+              </div>
+            </div>
+
+            <aside id="news-drawer" class="news-drawer collapsed">
+              <div class="news-drawer-head">
+                <div class="news-head-left">
+                  <span class="news-live-dot"></span>
+                  <strong id="news-country-title">United States · News</strong>
+                </div>
+                <div class="news-head-actions">
+                  <button type="button" id="btn-news-refresh" class="news-mini-btn" data-i18n="refresh">Reload</button>
+                  <button type="button" id="btn-news-close" class="news-close-btn" data-i18n-title="close" title="Close"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                </div>
+              </div>
+              <div class="news-search-row">
+                <input id="news-country-search" type="text" data-i18n-placeholder="jump_country_ph" placeholder="Search country..." spellcheck="false" />
+                <div id="news-country-results" class="news-country-results hidden"></div>
+              </div>
+              <div id="country-shape-bar" class="country-chip-strip"></div>
+              <div id="news-list" class="news-list"></div>
+            </aside>
+          </section>
+
+          <section id="panel-overlay" class="panel-overlay hidden">
+            <div class="panel-header">
+              <div class="panel-titles">
+                <span id="panel-icon" class="panel-icon-plain" aria-hidden="true"></span>
+                <h2 id="panel-title">Panel</h2>
+                <span id="panel-subtitle" class="panel-subtitle"></span>
+              </div>
+              <button id="panel-close" class="bar-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <span data-i18n="back_to_browser">Back</span>
+              </button>
+            </div>
+            <div id="panel-body" class="panel-body"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="browser-menu-popover" class="popover-backdrop hidden">
+    <div class="browser-menu-card" id="browser-menu-card">
+      <div class="bmenu-quick-grid">
+        <button type="button" id="menu-new-tab" class="bmenu-tile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span data-i18n="new_tab">New Tab</span>
+        </button>
+        <button type="button" id="menu-private-ws" class="bmenu-tile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="menu_private">Private</span>
+        </button>
+        <button type="button" id="menu-split-view" class="bmenu-tile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span data-i18n="menu_split">Split</span>
+        </button>
+        <button type="button" id="menu-toggle-sidebar" class="bmenu-tile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+          <span data-i18n="menu_sidebar">Sidebar</span>
+        </button>
+      </div>
+
+      <div class="bmenu-zoom-row">
+        <span class="bmenu-zoom-label" data-i18n="menu_zoom">Zoom</span>
+        <div class="bmenu-zoom-controls">
+          <button type="button" id="menu-zoom-out" class="bmenu-zbtn">−</button>
+          <button type="button" id="menu-zoom-reset" class="bmenu-zval"><span id="menu-zoom-val">100%</span></button>
+          <button type="button" id="menu-zoom-in" class="bmenu-zbtn">+</button>
+        </div>
+      </div>
+
+      <div class="bmenu-sep"></div>
+
+      <button type="button" id="menu-toggle-bmbar" class="bmenu-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+        <span class="bmenu-item-label" data-i18n="menu_bmbar">Bookmarks Bar</span>
+        <span id="menu-bmbar-state" class="bmenu-pill ok">ON</span>
+      </button>
+
+      <button type="button" class="bmenu-item" data-menu-panel="vault">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span class="bmenu-item-label" data-i18n="vault">Vault</span>
+        <span id="menu-vault-badge" class="bmenu-pill">Locked</span>
+      </button>
+
+      <button type="button" class="bmenu-item" data-menu-panel="locker">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="bmenu-item-label" data-i18n="file_locker">Files</span>
+      </button>
+
+      <button type="button" class="bmenu-item" data-menu-panel="history">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span class="bmenu-item-label" data-i18n="history">History</span>
+        <span class="bmenu-kbd">Ctrl+H</span>
+      </button>
+
+      <button type="button" class="bmenu-item" data-menu-panel="downloads">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="bmenu-item-label" data-i18n="downloads">Downloads</span>
+        <span id="menu-dl-badge" class="bmenu-pill hidden">0</span>
+        <span class="bmenu-kbd">Ctrl+J</span>
+      </button>
+
+      <button type="button" class="bmenu-item" data-menu-panel="bookmarks">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="bmenu-item-label" data-i18n="bookmarks">Bookmarks</span>
+      </button>
+
+      <button type="button" class="bmenu-item" data-menu-panel="notes">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span class="bmenu-item-label" data-i18n="notes">Notes</span>
+      </button>
+
+      <button type="button" class="bmenu-item" data-menu-panel="extensions">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L4 5v6c0 5.5 3.4 9.8 8 11 4.6-1.2 8-5.5 8-11V5l-8-3z"/></svg>
+        <span class="bmenu-item-label" data-i18n="addons">Add-ons</span>
+        <span id="menu-ubo-badge" class="bmenu-pill danger">0</span>
+      </button>
+
+      <button type="button" class="bmenu-item" data-menu-panel="privacy">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span class="bmenu-item-label" data-i18n="security">Security</span>
+      </button>
+
+      <div class="bmenu-sep"></div>
+
+      <button type="button" id="menu-find" class="bmenu-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <span class="bmenu-item-label" data-i18n="menu_find">Find</span>
+        <span class="bmenu-kbd">Ctrl+F</span>
+      </button>
+
+      <button type="button" id="menu-page-tools" class="bmenu-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="currentColor"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2" fill="currentColor"/></svg>
+        <span class="bmenu-item-label" data-i18n="menu_page_tools">Page Tools</span>
+      </button>
+
+      <button type="button" id="menu-palette" class="bmenu-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        <span class="bmenu-item-label" data-i18n="menu_palette">Commands</span>
+        <span class="bmenu-kbd">Ctrl+K</span>
+      </button>
+
+      <button type="button" class="bmenu-item" data-menu-panel="settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="bmenu-item-label" data-i18n="settings">Settings</span>
+        <span class="bmenu-kbd">Ctrl+,</span>
+      </button>
+
+      <div class="bmenu-sep"></div>
+
+      <div class="bmenu-theme-row">
+        <span class="bmenu-theme-label" data-i18n="menu_theme">Theme</span>
+        <div id="menu-theme-orbs" class="theme-orb-strip"></div>
+      </div>
+
+      <div class="bmenu-lang-row">
+        <span class="bmenu-lang-label" data-i18n="menu_language">Language</span>
+        <div class="bmenu-lang-pills">
+          <button type="button" class="menu-lang-pill" data-lang="auto">Auto</button>
+          <button type="button" class="menu-lang-pill" data-lang="en">EN</button>
+          <button type="button" class="menu-lang-pill" data-lang="de">DE</button>
+          <button type="button" class="menu-lang-pill" data-lang="tr">TR</button>
+          <button type="button" class="menu-lang-pill" data-lang="fr">FR</button>
+          <button type="button" class="menu-lang-pill" data-lang="es">ES</button>
+        </div>
+      </div>
+
+      <div class="bmenu-sep"></div>
+
+      <div class="bmenu-footer">
+        <button type="button" id="menu-clear-session" class="bmenu-danger-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+          <span data-i18n="clear_session">Clear Session</span>
+        </button>
+        <button type="button" id="menu-exit" class="bmenu-exit-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span data-i18n="exit_browser">Exit</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="downloads-popover" class="popover-backdrop hidden">
+    <div class="downloads-card" id="downloads-card">
+      <div class="popover-head">
+        <strong data-i18n="downloads">Downloads</strong>
+        <button type="button" id="downloads-open-panel" class="news-mini-btn" data-i18n="manage_all">All</button>
+      </div>
+      <div id="downloads-pop-list" class="downloads-pop-list"></div>
+    </div>
+  </div>
+
+  <div id="tools-popover" class="popover-backdrop hidden">
+    <div class="tools-card" id="tools-card">
+      <div class="popover-head">
+        <strong data-i18n="menu_page_tools">Page Tools</strong>
+        <span class="dim" data-i18n="active_tab">Tab</span>
+      </div>
+
+      <div class="tools-zoom-row">
+        <span class="tools-row-label" data-i18n="menu_zoom">Zoom</span>
+        <div class="zoom-controls">
+          <button type="button" id="tool-zoom-out" class="zoom-step-btn">−</button>
+          <span id="tool-zoom-value" class="zoom-val">100%</span>
+          <button type="button" id="tool-zoom-in" class="zoom-step-btn">+</button>
+          <button type="button" id="tool-zoom-reset" class="zoom-step-btn">100%</button>
+        </div>
+      </div>
+
+      <div class="tools-list">
+        <button type="button" id="tool-copy-clean" class="tool-action-btn" data-i18n="copy_clean_url">Copy Clean URL</button>
+        <button type="button" id="tool-reader" class="tool-action-btn" data-i18n="reader_mode">Reader Mode</button>
+        <button type="button" id="tool-mono" class="tool-action-btn" data-i18n="mono_filter">Monochrome</button>
+        <button type="button" id="tool-mute" class="tool-action-btn" data-i18n="mute_tab">Mute Tab</button>
+        <button type="button" id="tool-pip" class="tool-action-btn" data-i18n="pip_video">Picture-in-Picture</button>
+        <button type="button" id="tool-split" class="tool-action-btn" data-i18n="toggle_split">Split View</button>
+        <button type="button" id="tool-pin-top" class="tool-action-btn" data-i18n="always_on_top">Always on Top</button>
+        <button type="button" id="tool-clear-site" class="tool-action-btn danger" data-i18n="clear_tab_data">Clear Tab Data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ublock-popover" class="popover-backdrop hidden">
+    <div class="ublock-card" id="ublock-card">
+      <div class="ublock-head">
+        <div class="ublock-title-wrap">
+          <strong>uBlock Origin</strong>
+          <span id="ublock-site-label" data-i18n="ublock_all_sites">All sites</span>
+        </div>
+        <span id="ublock-state-pill" class="ublock-state-pill" data-i18n="ublock_active">ACTIVE</span>
+      </div>
+
+      <div class="ublock-power-wrap">
+        <button type="button" id="ublock-power-btn" class="ublock-power-btn on" title="uBlock Origin">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+            <line x1="12" y1="2" x2="12" y2="12"/>
+          </svg>
+        </button>
+        <span id="ublock-power-hint" class="dim" data-i18n="blocking_ads">Blocking ads &amp; trackers</span>
+      </div>
+
+      <div class="ublock-metrics">
+        <div class="ublock-metric">
+          <span class="k" data-i18n="blocked">BLOCKED</span>
+          <span class="v" id="ublock-stat-blocked">0</span>
+        </div>
+        <div class="ublock-metric">
+          <span class="k" data-i18n="urls_cleaned">CLEANED</span>
+          <span class="v" id="ublock-stat-cleaned">0</span>
+        </div>
+      </div>
+
+      <div class="btn-row" style="justify-content: space-between;">
+        <button type="button" id="ublock-open-ext" class="btn-primary" style="flex:1" data-i18n="ext_and_xpi">Add-ons</button>
+        <button type="button" id="ublock-open-audit" class="btn-secondary" data-i18n="audit_log">Audit Log</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="palette-backdrop" class="modal-backdrop hidden">
+    <div class="palette-dialog">
+      <div class="palette-search-head">
+        <span class="palette-search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        </span>
+        <input
+          id="palette-input"
+          type="text"
+          spellcheck="false"
+          data-i18n-placeholder="palette_ph"
+          placeholder="Tab, command or URL..."
+        />
+        <span class="palette-esc-hint">ESC</span>
+      </div>
+      <div id="palette-list" class="palette-list"></div>
+    </div>
+  </div>
+
+  <div id="workspace-modal" class="modal-backdrop hidden">
+    <form id="workspace-form" class="mini-dialog">
+      <h3 data-i18n="new_ws_title">New Space</h3>
+      <input id="ws-name-input" type="text" data-i18n-placeholder="ws_name_ph" placeholder="Name" maxlength="24" />
+      <label class="check-row">
+        <input id="ws-strict-check" type="checkbox" />
+        <span data-i18n="ws_private_mode">Private Mode</span>
+      </label>
+      <div class="btn-row">
+        <button type="submit" class="btn-primary" data-i18n="create">Create</button>
+        <button type="button" id="ws-cancel-btn" class="btn-secondary" data-i18n="cancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="dial-modal" class="modal-backdrop hidden">
+    <form id="dial-form" class="mini-dialog">
+      <h3 data-i18n="add_site_title">Add Site</h3>
+      <input id="dial-title-input" type="text" data-i18n-placeholder="site_name_ph" placeholder="Name (e.g. Twitch)" maxlength="24" />
+      <input id="dial-url-input" type="text" placeholder="https://twitch.tv" />
+      <div class="btn-row">
+        <button type="submit" class="btn-primary" data-i18n="save_encrypted">Save</button>
+        <button type="button" id="dial-cancel-btn" class="btn-secondary" data-i18n="cancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="update-modal" class="update-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="update-dialog">
+      <h2 id="upd-title" class="upd-title">Update Required</h2>
+      <p id="upd-sub" class="upd-sub">A newer version of Zerion is available on GitHub.</p>
+      <div class="upd-ver-row">
+        <span id="upd-ver-cur" class="upd-ver-chip">v2.1.1</span>
+        <span class="upd-ver-arrow">→</span>
+        <span id="upd-ver-new" class="upd-ver-chip new">v2.1.0</span>
+      </div>
+      <pre id="upd-notes" class="upd-notes"></pre>
+      <div id="upd-progress-wrap" class="upd-progress-wrap hidden">
+        <div class="upd-progress-track">
+          <div id="upd-progress-fill" class="upd-progress-fill" style="width:0%"></div>
+        </div>
+        <div class="upd-progress-meta">
+          <span id="upd-progress-label" class="mono">0%</span>
+          <span id="upd-sha-label" class="mono hidden"></span>
+        </div>
+      </div>
+      <div class="upd-actions">
+        <button type="button" id="upd-download-btn" class="btn-primary upd-primary-btn">Download &amp; Install</button>
+        <button type="button" id="upd-github-btn" class="btn-secondary">GitHub Releases</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

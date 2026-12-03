@@ -1,0 +1,354 @@
+@keyframes z-load-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(360%);
+  }
+}
+
+@keyframes z-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes z-pulse-dot {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes z-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes z-check-pop {
+  0% {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-45deg) translate(0.5px, -1px) scale(1);
+  }
+}
+
+@keyframes z-tab-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes z-page-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes z-card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes z-hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes z-dial-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes z-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.955);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes z-backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes z-modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes z-find-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes z-toast-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes z-toast-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+@keyframes z-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes z-dl-arrow {
+  0%, 100% {
+    transform: translateY(-1.5px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+}
+
+@keyframes z-dl-indeterminate {
+  0% {
+    transform: translateX(-115%);
+  }
+  100% {
+    transform: translateX(270%);
+  }
+}
+
+@keyframes z-vk-pop {
+  0% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes z-spin-once {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.load-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+.load-bar::after {
+  content: "";
+  display: block;
+  width: 34%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 45%, var(--accent-glint) 80%, transparent 100%);
+  animation: z-load-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.loading-dot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.8px solid rgba(255, 255, 255, 0.2);
+  border-top-color: var(--accent-2);
+  animation: z-spin 720ms linear infinite;
+  flex-shrink: 0;
+}
+
+.panel-overlay:not(.hidden) {
+  animation: z-page-enter 260ms var(--ease-spring) both;
+}
+
+.panel-body > * {
+  animation: none;
+}
+
+.panel-body.panel-entering > * {
+  animation: z-card-enter 260ms var(--ease-spring) both;
+}
+
+.panel-body.panel-entering > *:nth-child(2) {
+  animation-delay: 35ms;
+}
+
+.panel-body.panel-entering > *:nth-child(3) {
+  animation-delay: 70ms;
+}
+
+.panel-body.panel-entering > *:nth-child(4) {
+  animation-delay: 105ms;
+}
+
+.panel-body.panel-entering > *:nth-child(5) {
+  animation-delay: 140ms;
+}
+
+.panel-body.panel-entering > *:nth-child(n+6) {
+  animation-delay: 170ms;
+}
+
+.popover-backdrop:not(.hidden),
+.modal-backdrop:not(.hidden) {
+  animation: z-backdrop-in 170ms var(--ease-out) both;
+}
+
+.browser-menu-card,
+.downloads-card,
+.tools-card,
+.ublock-card {
+  transform-origin: top right;
+  animation: z-pop-in 210ms var(--ease-spring) both;
+}
+
+.palette-dialog,
+.mini-dialog {
+  transform-origin: top center;
+  animation: z-modal-in 220ms var(--ease-spring) both;
+}
+
+.find-bar:not(.hidden) {
+  animation: z-find-in 170ms var(--ease-spring) both;
+}
+
+.toast {
+  animation: z-toast-in 230ms var(--ease-spring) both;
+}
+
+.toast.leaving {
+  animation: z-toast-out 180ms var(--ease-out) forwards;
+}
+
+.spin-once svg {
+  animation: z-spin-once 460ms var(--ease-spring);
+}
+
+.news-skeleton {
+  flex-shrink: 0;
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-0);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.news-skel-line {
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.11) 50%, rgba(255, 255, 255, 0.04) 100%);
+  background-size: 200% 100%;
+  animation: z-shimmer 1.4s ease-in-out infinite;
+}
+
+.news-skel-line.w90 { width: 92%; }
+.news-skel-line.w70 { width: 72%; }
+.news-skel-line.w45 { width: 44%; height: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

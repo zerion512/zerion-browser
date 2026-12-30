@@ -94,6 +94,8 @@ impl LocalUpdateState {
                 if st.installed_version_code < code {
                     st.installed_version = version.to_string();
                     st.installed_version_code = code;
+                    st.last_error = None;
+                    st.staged = None;
                 }
                 return st;
             }

@@ -65,14 +65,38 @@ struct GitHubAsset {
 #[derive(Deserialize)]
 struct GitHubRelease {
     tag_name: String,
+    #[serde(default)]
+    draft: bool,
+    #[serde(default)]
+    prerelease: bool,
     assets: Vec<GitHubAsset>,
 }
 
-fn updates_root_dir() -> PathBuf {
+fn default_install_root() -> PathBuf {
     let base = env::var("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|_| env::temp_dir());
-    base.join("Zerion").join("updates")
+    base.join("Zerion")
+}
+
+fn norm_path_key(p: &Path) -> String {
+    p.to_string_lossy()
+        .trim_end_matches(|c| c == '\\' || c == '/')
+        .replace('/', "\\")
+        .to_ascii_lowercase()
+}
+
+fn updates_root_dir() -> PathBuf {
+    let base_updates = default_install_root().join("updates");
+    if let Ok(inst) = current_install_dir() {
+        let def_key = norm_path_key(&default_install_root());
+        let inst_key = norm_path_key(&inst);
+        if inst_key != def_key {
+            let digest = hex::encode(Sha256::digest(inst_key.as_bytes()));
+            return base_updates.join(format!("inst-{}", &digest[..12]));
+        }
+    }
+    base_updates
 }
 
 fn state_file_path() -> PathBuf {
@@ -102,19 +126,28 @@ fn latest_release_url() -> String {
     format!("https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/releases/latest")
 }
 
-fn fetch_latest_verified_manifest(
+fn releases_list_url() -> String {
+    format!("https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/releases?per_page=10")
+}
+
+fn pick_newest_manifest_release(releases: Vec<GitHubRelease>) -> Option<GitHubRelease> {
+    releases
+        .into_iter()
+        .filter(|r| !r.draft && !r.prerelease)
+        .filter(|r| {
+            r.assets.iter().any(|a| a.name == "zerion-update-manifest.json")
+                && r.assets.iter().any(|a| a.name == "zerion-update-manifest.json.sig")
+        })
+        .filter_map(|r| semver_to_code(&r.tag_name).ok().map(|code| (code, r)))
+        .max_by_key(|(code, _)| *code)
+        .map(|(_, r)| r)
+}
+
+fn verify_release_manifest(
+    release: GitHubRelease,
     state: &LocalUpdateState,
     proxy: Option<&ProxyConfig>,
 ) -> Result<(GitHubRelease, Vec<u8>, String, UpdateManifest), String> {
-    let rel_bytes = fetch_bytes(
-        &latest_release_url(),
-        "application/vnd.github+json",
-        MAX_MANIFEST_BYTES as u64,
-        proxy,
-    )?;
-    let release: GitHubRelease =
-        serde_json::from_slice(&rel_bytes).map_err(|e| format!("GitHub release JSON invalid: {e}"))?;
-
     let m_asset = release
         .assets
         .iter()
@@ -151,6 +184,41 @@ fn fetch_latest_verified_manifest(
         TRUSTED_KEYS,
     )?;
     Ok((release, manifest_bytes, sig_b64, verified))
+}
+
+fn fetch_latest_verified_manifest(
+    state: &LocalUpdateState,
+    proxy: Option<&ProxyConfig>,
+) -> Result<(GitHubRelease, Vec<u8>, String, UpdateManifest), String> {
+    let primary_err = match fetch_bytes(
+        &latest_release_url(),
+        "application/vnd.github+json",
+        MAX_MANIFEST_BYTES as u64,
+        proxy,
+    ) {
+        Ok(rel_bytes) => match serde_json::from_slice::<GitHubRelease>(&rel_bytes) {
+            Ok(release) => match verify_release_manifest(release, state, proxy) {
+                Ok(ok) => return Ok(ok),
+                Err(e) => e,
+            },
+            Err(e) => format!("GitHub release JSON invalid: {e}"),
+        },
+        Err(e) => e,
+    };
+
+    if let Ok(list_bytes) = fetch_bytes(
+        &releases_list_url(),
+        "application/vnd.github+json",
+        (MAX_MANIFEST_BYTES * 2) as u64,
+        proxy,
+    ) {
+        if let Ok(list) = serde_json::from_slice::<Vec<GitHubRelease>>(&list_bytes) {
+            if let Some(newest) = pick_newest_manifest_release(list) {
+                return verify_release_manifest(newest, state, proxy);
+            }
+        }
+    }
+    Err(primary_err)
 }
 
 fn handle_command(cmd: &str, payload: &Value) -> Result<Value, String> {
@@ -465,7 +533,7 @@ pub struct TrustedKey {{\n\
 pub const GITHUB_OWNER: &str = \"zerion512\";\n\
 pub const GITHUB_REPO: &str = \"zerion-browser\";\n\
 pub const CURRENT_VERSION: &str = env!(\"CARGO_PKG_VERSION\");\n\
-pub const CURRENT_VERSION_CODE: u64 = 4_000_006;\n\n\
+pub const CURRENT_VERSION_CODE: u64 = 4_000_007;\n\n\
 pub const TRUSTED_KEYS: &[TrustedKey] = &[\n\
     TrustedKey {{\n\
         id: \"{key_id}\",\n\
@@ -737,6 +805,31 @@ mod tests {
         assert!(parse_and_validate_https_url("https://evil.example.com/release.zip").is_err());
         assert!(parse_and_validate_https_url("https://api.github.com/repos/zerion512/zerion-browser/releases/latest").is_ok());
         assert!(parse_and_validate_https_url("https://objects.githubusercontent.com/pkg.zip").is_ok());
+    }
+
+    #[test]
+    fn picks_newest_stable_release_with_manifest() {
+        let mk = |tag: &str, draft: bool, pre: bool, signed: bool| GitHubRelease {
+            tag_name: tag.to_string(),
+            draft,
+            prerelease: pre,
+            assets: if signed {
+                vec![
+                    GitHubAsset { name: "zerion-update-manifest.json".to_string(), browser_download_url: String::new() },
+                    GitHubAsset { name: "zerion-update-manifest.json.sig".to_string(), browser_download_url: String::new() },
+                ]
+            } else {
+                vec![]
+            },
+        };
+        let picked = pick_newest_manifest_release(vec![
+            mk("v4.0.0", false, false, true),
+            mk("v4.0.9", true, false, true),
+            mk("v4.0.8", false, true, true),
+            mk("v4.0.7", false, false, true),
+            mk("v4.1.0", false, false, false),
+        ]);
+        assert_eq!(picked.unwrap().tag_name, "v4.0.7");
     }
 
     #[test]

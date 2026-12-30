@@ -3361,7 +3361,7 @@ function mountThemeStudioIfPresent() {
 
 function buildAboutUpdaterPanel() {
   const box = h("div", { id: "zerionAboutUpdater", className: "zv-update-box" });
-  const verLine = h("div", { className: "zv-update-ver" }, "Zerion 4.0.6");
+  const verLine = h("div", { className: "zv-update-ver" }, "Zerion 4.0.7");
   const keyLine = h("div", { className: "zv-meta-line zv-mono" }, t("updaterKey"));
   const statusLine = h("div", { className: "zv-update-status" }, t("updaterLoading"));
   const notesBox = h("div", { className: "zv-update-notes zv-hidden" });

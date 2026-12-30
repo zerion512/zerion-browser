@@ -30,7 +30,7 @@ export MOZ_REQUIRE_SIGNING=1
 export MOZ_ADDON_SIGNING=1
 export MOZ_ALLOW_ADDON_SIDELOAD=0
 
-ac_add_options --with-base-browser-version=4.0.6
+ac_add_options --with-base-browser-version=4.0.7
 ac_add_options --disable-base-browser-update
 
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-zerion-win64

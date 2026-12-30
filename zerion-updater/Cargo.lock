@@ -710,7 +710,7 @@ dependencies = [
 
 [[package]]
 name = "zerion-updater"
-version = "4.0.6"
+version = "4.0.7"
 dependencies = [
  "base64",
  "chrono",

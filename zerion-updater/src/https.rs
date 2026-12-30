@@ -71,6 +71,7 @@ mod winhttp_impl {
 
     const WINHTTP_ACCESS_TYPE_DEFAULT_PROXY: DWORD = 0;
     const WINHTTP_ACCESS_TYPE_NAMED_PROXY: DWORD = 3;
+    const WINHTTP_FLAG_REFRESH: DWORD = 0x0000_0100;
     const WINHTTP_FLAG_SECURE: DWORD = 0x0080_0000;
     const WINHTTP_OPTION_REDIRECT_POLICY: DWORD = 88;
     const WINHTTP_OPTION_REDIRECT_POLICY_NEVER: DWORD = 0;
@@ -249,7 +250,7 @@ mod winhttp_impl {
                     std::ptr::null(),
                     std::ptr::null(),
                     std::ptr::null(),
-                    WINHTTP_FLAG_SECURE,
+                    WINHTTP_FLAG_SECURE | WINHTTP_FLAG_REFRESH,
                 )
             });
             if req.0.is_null() {
@@ -274,7 +275,7 @@ mod winhttp_impl {
             }
 
             let headers = to_wide(&format!(
-                "Accept: {accept}\r\nUser-Agent: Zerion-Updater/4.0.6\r\n"
+                "Accept: {accept}\r\nCache-Control: no-cache\r\nPragma: no-cache\r\nUser-Agent: Zerion-Updater/4.0.7\r\n"
             ));
             unsafe {
                 WinHttpAddRequestHeaders(

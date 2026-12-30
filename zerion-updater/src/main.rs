@@ -285,76 +285,16 @@ fn handle_command(cmd: &str, payload: &Value) -> Result<Value, String> {
         }
         "updater_download" => {
             let proxy = parse_proxy(payload);
-            let (release, raw_manifest, sig_b64, m) =
-                fetch_latest_verified_manifest(&state, proxy.as_ref())?;
-            if m.version_code <= state.installed_version_code {
-                return Err("already on latest verified version".to_string());
+            let want_elevate = payload
+                .get("elevate")
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false);
+            let root_dir = updates_root_dir();
+            if want_elevate && !is_process_elevated() {
+                run_elevated_download(&root_dir, &state_path, proxy.as_ref())
+            } else {
+                perform_download_staged(&state_path, &root_dir, proxy.as_ref())
             }
-            let portable = m
-                .artifacts
-                .get("win64_portable")
-                .ok_or_else(|| "missing win64_portable artifact".to_string())?;
-            let asset = release
-                .assets
-                .iter()
-                .find(|a| a.name == portable.filename)
-                .ok_or_else(|| format!("release asset not found: {}", portable.filename))?;
-
-            let staging_dir = updates_root_dir().join("staging").join(&m.version);
-            if staging_dir.exists() {
-                let _ = fs::remove_dir_all(&staging_dir);
-            }
-            fs::create_dir_all(&staging_dir).map_err(|e| format!("staging mkdir failed: {e}"))?;
-
-            fs::write(staging_dir.join("zerion-update-manifest.json"), &raw_manifest)
-                .map_err(|e| format!("write manifest failed: {e}"))?;
-            fs::write(staging_dir.join("zerion-update-manifest.json.sig"), &sig_b64)
-                .map_err(|e| format!("write sig failed: {e}"))?;
-
-            let artifact_path = staging_dir.join(&portable.filename);
-            download_file(
-                &asset.browser_download_url,
-                &artifact_path,
-                portable.size.min(MAX_ARTIFACT_BYTES),
-                proxy.as_ref(),
-            )?;
-
-            if let Err(e) = verify_file_sha256_and_size(&artifact_path, &portable.sha256, portable.size) {
-                let _ = fs::remove_dir_all(&staging_dir);
-                return Err(e);
-            }
-
-            let unpacked_dir = staging_dir.join("unpacked");
-            if let Err(e) = extract_verified_zip(&artifact_path, &unpacked_dir)
-                .and_then(|_| validate_browser_payload(&unpacked_dir))
-            {
-                let _ = fs::remove_dir_all(&staging_dir);
-                return Err(e);
-            }
-
-            let staged = StagedUpdate {
-                version: m.version.clone(),
-                version_code: m.version_code,
-                release_tag: m.release_tag.clone(),
-                staging_dir: staging_dir.to_string_lossy().to_string(),
-                artifact_path: artifact_path.to_string_lossy().to_string(),
-                unpacked_dir: unpacked_dir.to_string_lossy().to_string(),
-                sha256: portable.sha256.clone(),
-                notes: m.notes.clone(),
-                verified_at: Utc::now().to_rfc3339(),
-            };
-            state.staged = Some(staged.clone());
-            state.last_error = None;
-            state.save_atomic(&state_path)?;
-
-            Ok(json!({
-                "ready_to_install": true,
-                "version": staged.version,
-                "sha256": staged.sha256,
-                "signature_verified": true,
-                "hash_verified": true,
-                "payload_verified": true
-            }))
         }
         "updater_install" => {
             let staged = state
@@ -363,6 +303,8 @@ fn handle_command(cmd: &str, payload: &Value) -> Result<Value, String> {
                 .ok_or_else(|| "no verified update downloaded yet".to_string())?;
             let install_dir = current_install_dir()?;
             let helper_copy = updates_root_dir().join("zerion-updater-helper.exe");
+            fs::create_dir_all(updates_root_dir())
+                .map_err(|e| format!("updates dir failed: {e}"))?;
             fs::copy(
                 env::current_exe().map_err(|e| format!("self exe failed: {e}"))?,
                 &helper_copy,
@@ -376,6 +318,8 @@ fn handle_command(cmd: &str, payload: &Value) -> Result<Value, String> {
                     install_dir.to_string_lossy().as_ref(),
                     "--staging-dir",
                     &staged.staging_dir,
+                    "--state-path",
+                    state_path.to_string_lossy().as_ref(),
                 ])
                 .spawn()
                 .map_err(|e| format!("spawn updater helper failed: {e}"))?;
@@ -392,6 +336,8 @@ fn handle_command(cmd: &str, payload: &Value) -> Result<Value, String> {
             }
             let install_dir = current_install_dir()?;
             let helper_copy = updates_root_dir().join("zerion-updater-helper.exe");
+            fs::create_dir_all(updates_root_dir())
+                .map_err(|e| format!("updates dir failed: {e}"))?;
             fs::copy(
                 env::current_exe().map_err(|e| format!("self exe failed: {e}"))?,
                 &helper_copy,
@@ -403,6 +349,8 @@ fn handle_command(cmd: &str, payload: &Value) -> Result<Value, String> {
                     "--rollback",
                     "--install-dir",
                     install_dir.to_string_lossy().as_ref(),
+                    "--state-path",
+                    state_path.to_string_lossy().as_ref(),
                 ])
                 .spawn()
                 .map_err(|e| format!("spawn rollback helper failed: {e}"))?;
@@ -414,6 +362,275 @@ fn handle_command(cmd: &str, payload: &Value) -> Result<Value, String> {
         }
         _ => Err(format!("unknown updater command: {cmd}")),
     }
+}
+
+fn perform_download_staged(
+    state_path: &Path,
+    root_dir: &Path,
+    proxy: Option<&ProxyConfig>,
+) -> Result<Value, String> {
+    let mut state =
+        LocalUpdateState::load_or_default(state_path, CURRENT_VERSION, CURRENT_VERSION_CODE);
+    let (release, raw_manifest, sig_b64, m) =
+        fetch_latest_verified_manifest(&state, proxy)?;
+    if m.version_code <= state.installed_version_code {
+        return Err("already on latest verified version".to_string());
+    }
+    let portable = m
+        .artifacts
+        .get("win64_portable")
+        .ok_or_else(|| "missing win64_portable artifact".to_string())?;
+    let asset = release
+        .assets
+        .iter()
+        .find(|a| a.name == portable.filename)
+        .ok_or_else(|| format!("release asset not found: {}", portable.filename))?;
+
+    let staging_dir = root_dir.join("staging").join(&m.version);
+    if staging_dir.exists() {
+        let _ = fs::remove_dir_all(&staging_dir);
+    }
+    fs::create_dir_all(&staging_dir).map_err(|e| format!("staging mkdir failed: {e}"))?;
+
+    fs::write(staging_dir.join("zerion-update-manifest.json"), &raw_manifest)
+        .map_err(|e| format!("write manifest failed: {e}"))?;
+    fs::write(staging_dir.join("zerion-update-manifest.json.sig"), &sig_b64)
+        .map_err(|e| format!("write sig failed: {e}"))?;
+
+    let artifact_path = staging_dir.join(&portable.filename);
+    download_file(
+        &asset.browser_download_url,
+        &artifact_path,
+        portable.size.min(MAX_ARTIFACT_BYTES),
+        proxy,
+    )?;
+
+    if let Err(e) = verify_file_sha256_and_size(&artifact_path, &portable.sha256, portable.size) {
+        let _ = fs::remove_dir_all(&staging_dir);
+        return Err(e);
+    }
+
+    let unpacked_dir = staging_dir.join("unpacked");
+    if let Err(e) = extract_verified_zip(&artifact_path, &unpacked_dir)
+        .and_then(|_| validate_browser_payload(&unpacked_dir))
+    {
+        let _ = fs::remove_dir_all(&staging_dir);
+        return Err(e);
+    }
+
+    let staged = StagedUpdate {
+        version: m.version.clone(),
+        version_code: m.version_code,
+        release_tag: m.release_tag.clone(),
+        staging_dir: staging_dir.to_string_lossy().to_string(),
+        artifact_path: artifact_path.to_string_lossy().to_string(),
+        unpacked_dir: unpacked_dir.to_string_lossy().to_string(),
+        sha256: portable.sha256.clone(),
+        notes: m.notes.clone(),
+        verified_at: Utc::now().to_rfc3339(),
+    };
+    state.staged = Some(staged.clone());
+    state.last_error = None;
+    state.save_atomic(state_path)?;
+
+    Ok(json!({
+        "ready_to_install": true,
+        "version": staged.version,
+        "sha256": staged.sha256,
+        "signature_verified": true,
+        "hash_verified": true,
+        "payload_verified": true
+    }))
+}
+
+#[cfg(windows)]
+fn is_process_elevated() -> bool {
+    use core::ffi::c_void;
+    const TOKEN_QUERY: u32 = 0x0008;
+    const TOKEN_ELEVATION: u32 = 20;
+    #[repr(C)]
+    struct TokenElevation {
+        token_is_elevated: u32,
+    }
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetCurrentProcess() -> isize;
+        fn CloseHandle(h: isize) -> i32;
+    }
+    #[link(name = "advapi32")]
+    extern "system" {
+        fn OpenProcessToken(proc_handle: isize, access: u32, token: *mut isize) -> i32;
+        fn GetTokenInformation(
+            token: isize,
+            info_class: u32,
+            info: *mut c_void,
+            len: u32,
+            ret_len: *mut u32,
+        ) -> i32;
+    }
+    let mut tok: isize = 0;
+    if unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut tok) } == 0 {
+        return false;
+    }
+    let mut elev = TokenElevation { token_is_elevated: 0 };
+    let mut ret_len: u32 = 0;
+    let ok = unsafe {
+        GetTokenInformation(
+            tok,
+            TOKEN_ELEVATION,
+            (&mut elev as *mut TokenElevation).cast::<c_void>(),
+            core::mem::size_of::<TokenElevation>() as u32,
+            &mut ret_len,
+        )
+    };
+    unsafe {
+        let _ = CloseHandle(tok);
+    }
+    ok != 0 && elev.token_is_elevated != 0
+}
+
+#[cfg(not(windows))]
+fn is_process_elevated() -> bool {
+    false
+}
+
+fn sanitize_proxy_host_arg(host: &str) -> String {
+    host.chars()
+        .filter(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | ':' | '[' | ']'))
+        .collect()
+}
+
+#[cfg(windows)]
+fn run_elevated_download(
+    root_dir: &Path,
+    state_path: &Path,
+    proxy: Option<&ProxyConfig>,
+) -> Result<Value, String> {
+    use core::ffi::c_void;
+    const SEE_MASK_NOCLOSEPROCESS: u32 = 0x0000_0040;
+    const ERROR_CANCELLED: u32 = 1223;
+    const INFINITE: u32 = 300_000;
+
+    #[repr(C)]
+    struct ShellExecuteInfoW {
+        cb_size: u32,
+        f_mask: u32,
+        hwnd: isize,
+        lp_verb: *const u16,
+        lp_file: *const u16,
+        lp_parameters: *const u16,
+        lp_directory: *const u16,
+        n_show: i32,
+        h_inst_app: isize,
+        lp_id_list: *mut c_void,
+        lp_class: *const u16,
+        hkey_class: isize,
+        dw_hot_key: u32,
+        h_icon_or_monitor: isize,
+        h_process: isize,
+    }
+
+    #[link(name = "shell32")]
+    extern "system" {
+        fn ShellExecuteExW(info: *mut ShellExecuteInfoW) -> i32;
+    }
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetLastError() -> u32;
+        fn WaitForSingleObject(handle: isize, ms: u32) -> u32;
+        fn GetExitCodeProcess(handle: isize, exit_code: *mut u32) -> i32;
+        fn CloseHandle(handle: isize) -> i32;
+    }
+
+    fs::create_dir_all(root_dir).map_err(|e| format!("updates dir failed: {e}"))?;
+    let result_file = root_dir.join(format!("download-result-{}.json", std::process::id()));
+    let _ = fs::remove_file(&result_file);
+
+    let exe = env::current_exe().map_err(|e| format!("current_exe failed: {e}"))?;
+    let mut params = format!(
+        "--download-staged --root-dir \"{}\" --state-path \"{}\" --result-file \"{}\"",
+        root_dir.to_string_lossy(),
+        state_path.to_string_lossy(),
+        result_file.to_string_lossy()
+    );
+    if let Some(p) = proxy {
+        let ptype = match p.proxy_type.to_ascii_lowercase().as_str() {
+            "socks5" => "socks5",
+            "http" => "http",
+            "lockout" => "lockout",
+            _ => "none",
+        };
+        let phost = sanitize_proxy_host_arg(&p.host);
+        params.push_str(&format!(
+            " --proxy-type {ptype} --proxy-host {phost} --proxy-port {}",
+            p.port
+        ));
+    }
+
+    let to_w = |s: &str| -> Vec<u16> { s.encode_utf16().chain(std::iter::once(0)).collect() };
+    let verb_w = to_w("runas");
+    let file_w = to_w(exe.to_string_lossy().as_ref());
+    let params_w = to_w(&params);
+
+    let mut sei = ShellExecuteInfoW {
+        cb_size: core::mem::size_of::<ShellExecuteInfoW>() as u32,
+        f_mask: SEE_MASK_NOCLOSEPROCESS,
+        hwnd: 0,
+        lp_verb: verb_w.as_ptr(),
+        lp_file: file_w.as_ptr(),
+        lp_parameters: params_w.as_ptr(),
+        lp_directory: std::ptr::null(),
+        n_show: 0,
+        h_inst_app: 0,
+        lp_id_list: std::ptr::null_mut(),
+        lp_class: std::ptr::null(),
+        hkey_class: 0,
+        dw_hot_key: 0,
+        h_icon_or_monitor: 0,
+        h_process: 0,
+    };
+
+    let launched = unsafe { ShellExecuteExW(&mut sei) };
+    if launched == 0 {
+        let err = unsafe { GetLastError() };
+        if err == ERROR_CANCELLED {
+            return Err("Administrator permission canceled.".to_string());
+        }
+        return Err(format!("Could not start elevated updater (code {err})."));
+    }
+
+    if sei.h_process != 0 {
+        unsafe {
+            let _ = WaitForSingleObject(sei.h_process, INFINITE);
+            let mut exit_code: u32 = 1;
+            let _ = GetExitCodeProcess(sei.h_process, &mut exit_code);
+            let _ = CloseHandle(sei.h_process);
+        }
+    }
+
+    let raw = fs::read_to_string(&result_file)
+        .map_err(|_| "Elevated update download did not return a result.".to_string())?;
+    let _ = fs::remove_file(&result_file);
+    let parsed: Value =
+        serde_json::from_str(&raw).map_err(|e| format!("Invalid updater result: {e}"))?;
+    if parsed.get("ok").and_then(Value::as_bool).unwrap_or(false) {
+        Ok(parsed.get("data").cloned().unwrap_or(json!({})))
+    } else {
+        Err(parsed
+            .get("error")
+            .and_then(Value::as_str)
+            .unwrap_or("Update download failed.")
+            .to_string())
+    }
+}
+
+#[cfg(not(windows))]
+fn run_elevated_download(
+    root_dir: &Path,
+    state_path: &Path,
+    proxy: Option<&ProxyConfig>,
+) -> Result<Value, String> {
+    perform_download_staged(state_path, root_dir, proxy)
 }
 
 fn read_native_frame<R: Read>(r: &mut R) -> io::Result<Option<Vec<u8>>> {
@@ -533,7 +750,7 @@ pub struct TrustedKey {{\n\
 pub const GITHUB_OWNER: &str = \"zerion512\";\n\
 pub const GITHUB_REPO: &str = \"zerion-browser\";\n\
 pub const CURRENT_VERSION: &str = env!(\"CARGO_PKG_VERSION\");\n\
-pub const CURRENT_VERSION_CODE: u64 = 4_000_007;\n\n\
+pub const CURRENT_VERSION_CODE: u64 = 4_000_008;\n\n\
 pub const TRUSTED_KEYS: &[TrustedKey] = &[\n\
     TrustedKey {{\n\
         id: \"{key_id}\",\n\
@@ -696,13 +913,47 @@ fn main() {
         }
         return;
     }
+    if args.iter().any(|a| a == "--download-staged") {
+        let root_dir = flag_value(&args, "--root-dir")
+            .map(PathBuf::from)
+            .unwrap_or_else(updates_root_dir);
+        let st_path = flag_value(&args, "--state-path")
+            .map(PathBuf::from)
+            .unwrap_or_else(state_file_path);
+        let res_file = flag_value(&args, "--result-file").map(PathBuf::from);
+        let proxy = flag_value(&args, "--proxy-type").map(|pt| ProxyConfig {
+            proxy_type: pt,
+            host: flag_value(&args, "--proxy-host").unwrap_or_default(),
+            port: flag_value(&args, "--proxy-port")
+                .and_then(|p| p.parse::<u16>().ok())
+                .unwrap_or(0),
+        });
+        let outcome = perform_download_staged(&st_path, &root_dir, proxy.as_ref());
+        let resp_val = match &outcome {
+            Ok(data) => json!({ "ok": true, "data": data }),
+            Err(err) => json!({ "ok": false, "error": err }),
+        };
+        if let Some(rf) = res_file {
+            if let Ok(s) = serde_json::to_string(&resp_val) {
+                let _ = fs::write(&rf, s);
+            }
+        }
+        if let Err(e) = outcome {
+            eprintln!("ERROR: {e}");
+            std::process::exit(1);
+        }
+        return;
+    }
     if args.iter().any(|a| a == "--apply-staged") {
         let install_dir = flag_value(&args, "--install-dir").expect("missing --install-dir");
         let staging_dir = flag_value(&args, "--staging-dir").expect("missing --staging-dir");
+        let st_path = flag_value(&args, "--state-path")
+            .map(PathBuf::from)
+            .unwrap_or_else(state_file_path);
         if let Err(e) = apply_staged_update(
             Path::new(&install_dir),
             Path::new(&staging_dir),
-            &state_file_path(),
+            &st_path,
         ) {
             eprintln!("ERROR: {e}");
             std::process::exit(1);
@@ -711,7 +962,10 @@ fn main() {
     }
     if args.iter().any(|a| a == "--rollback") {
         let install_dir = flag_value(&args, "--install-dir").expect("missing --install-dir");
-        if let Err(e) = execute_manual_rollback(Path::new(&install_dir), &state_file_path()) {
+        let st_path = flag_value(&args, "--state-path")
+            .map(PathBuf::from)
+            .unwrap_or_else(state_file_path);
+        if let Err(e) = execute_manual_rollback(Path::new(&install_dir), &st_path) {
             eprintln!("ERROR: {e}");
             std::process::exit(1);
         }

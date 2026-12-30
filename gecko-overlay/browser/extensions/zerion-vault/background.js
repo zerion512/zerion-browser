@@ -219,13 +219,13 @@ function callUpdaterNative(cmd, payload = {}) {
     }
     const id = "u-" + (++updaterReqSeq);
     let settled = false;
-    const timer = setTimeout(() => {
+    let timer = setTimeout(() => {
       if (!settled) {
         settled = true;
         try { port.disconnect(); } catch (_) {}
         reject(new Error("Updater request timed out"));
       }
-    }, 120000);
+    }, 330000);
 
     port.onMessage.addListener((msg) => {
       if (settled) {
@@ -436,7 +436,7 @@ async function runAutoUpdateCycle() {
   try {
     const check = await callUpdaterNative("updater_check", { proxy: currentUpdaterProxy() });
     if (check && check.update_available && prefs.autoDownload) {
-      await callUpdaterNative("updater_download", { proxy: currentUpdaterProxy() });
+      await callUpdaterNative("updater_download", { proxy: currentUpdaterProxy(), elevate: false });
     }
   } catch (_) {}
 }

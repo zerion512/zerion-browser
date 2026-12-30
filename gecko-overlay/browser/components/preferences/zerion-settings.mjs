@@ -232,7 +232,7 @@ const STRINGS = {
     updaterLoading: "Loading...",
     updaterUpToDate: "Up to date.",
     updaterChecking: "Checking...",
-    updaterDownloading: "Downloading...",
+    updaterDownloading: "Requesting administrator permission & downloading...",
     updaterReady: "ready. Restart to apply.",
     updaterAvailable: "available (verified).",
     updaterVerified: "verified.",
@@ -438,7 +438,7 @@ const STRINGS = {
     updaterLoading: "Lädt...",
     updaterUpToDate: "Aktuell.",
     updaterChecking: "Prüft...",
-    updaterDownloading: "Lädt herunter...",
+    updaterDownloading: "Fordert Admin-Rechte an & lädt herunter...",
     updaterReady: "bereit. Neu starten.",
     updaterAvailable: "verfügbar (geprüft).",
     updaterVerified: "geprüft.",
@@ -1017,12 +1017,13 @@ async function callDirectNative(exeName, cmd, payload, persistent) {
 function bridgeCallOnce(type, cmd = "", payload = {}) {
   return new Promise((resolve, reject) => {
     let settled = false;
+    const timeoutMs = type === "updater" && cmd === "updater_download" ? 330000 : 20000;
     const timer = setTimeout(() => {
       if (!settled) {
         settled = true;
         reject(new Error("BRIDGE_NOT_READY"));
       }
-    }, 20000);
+    }, timeoutMs);
     const id = "pref-" + Date.now() + "-" + (++bridgeSeq);
     const req = {
       id,
@@ -3361,7 +3362,7 @@ function mountThemeStudioIfPresent() {
 
 function buildAboutUpdaterPanel() {
   const box = h("div", { id: "zerionAboutUpdater", className: "zv-update-box" });
-  const verLine = h("div", { className: "zv-update-ver" }, "Zerion 4.0.7");
+  const verLine = h("div", { className: "zv-update-ver" }, "Zerion 4.0.8");
   const keyLine = h("div", { className: "zv-meta-line zv-mono" }, t("updaterKey"));
   const statusLine = h("div", { className: "zv-update-status" }, t("updaterLoading"));
   const notesBox = h("div", { className: "zv-update-notes zv-hidden" });
@@ -3486,7 +3487,7 @@ function buildAboutUpdaterPanel() {
     statusLine.textContent = t("updaterDownloading");
     statusLine.className = "zv-update-status";
     try {
-      const res = await bridgeCall("updater", "updater_download", {});
+      const res = await bridgeCall("updater", "updater_download", { elevate: true });
       statusLine.textContent = "Zerion " + res.version + " " + t("updaterVerified");
       statusLine.className = "zv-update-status ok";
       downloadBtn.classList.add("zv-hidden");

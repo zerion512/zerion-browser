@@ -16,7 +16,8 @@ fn sanitize_entry_path(raw: &str) -> Result<Option<PathBuf>, String> {
     let mut clean = PathBuf::new();
     let mut comps = p.components().peekable();
     if let Some(Component::Normal(first)) = comps.peek() {
-        if first.eq_ignore_ascii_case("Zerion") {
+        let lower = first.to_string_lossy().to_ascii_lowercase();
+        if lower == "zerion" || lower.starts_with("zerion-") {
             comps.next();
         }
     }
@@ -94,4 +95,36 @@ pub fn validate_browser_payload(unpacked_dir: &Path) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Write;
+
+    #[test]
+    fn strips_versioned_zerion_portable_root_folder() {
+        let tmp = std::env::temp_dir().join(format!("zerion_ext_test_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        let zpath = tmp.join("pkg.zip");
+        {
+            let f = File::create(&zpath).unwrap();
+            let mut zw = zip::ZipWriter::new(f);
+            for name in [
+                "Zerion-4.0.8-win64-portable/zerion.exe",
+                "Zerion-4.0.8-win64-portable/zerion-vault-host.exe",
+                "Zerion-4.0.8-win64-portable/xul.dll",
+            ] {
+                zw.start_file(name, zip::write::SimpleFileOptions::default()).unwrap();
+                zw.write_all(b"bin").unwrap();
+            }
+            zw.finish().unwrap();
+        }
+        let out = tmp.join("unpacked");
+        let n = extract_verified_zip(&zpath, &out).unwrap();
+        assert_eq!(n, 3);
+        assert!(validate_browser_payload(&out).is_ok());
+        let _ = fs::remove_dir_all(&tmp);
+    }
 }

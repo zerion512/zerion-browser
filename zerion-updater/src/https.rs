@@ -275,7 +275,7 @@ mod winhttp_impl {
             }
 
             let headers = to_wide(&format!(
-                "Accept: {accept}\r\nCache-Control: no-cache\r\nPragma: no-cache\r\nUser-Agent: Zerion-Updater/4.0.7\r\n"
+                "Accept: {accept}\r\nCache-Control: no-cache\r\nPragma: no-cache\r\nUser-Agent: Zerion-Updater/4.0.8\r\n"
             ));
             unsafe {
                 WinHttpAddRequestHeaders(

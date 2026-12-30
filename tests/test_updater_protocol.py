@@ -35,11 +35,11 @@ def main():
         st = rpc(proc, {"id": "t-1", "cmd": "updater_status", "payload": {}})
         assert st.get("ok") is True, f"updater_status failed: {st}"
         data = st["data"]
-        assert data.get("current_version") == "4.0.7", f"unexpected version: {data}"
+        assert data.get("current_version") == "4.0.8", f"unexpected version: {data}"
         assert data.get("repo") == "zerion512/zerion-browser", f"unexpected repo: {data}"
         bad = rpc(proc, {"id": "t-2", "cmd": "unknown_cmd", "payload": {}})
         assert bad.get("ok") is False
-        print("LIVE_UPDATER_BINARY: PASSED | version=4.0.7 | signing_keys_configured=", data.get("signing_keys_configured"))
+        print("LIVE_UPDATER_BINARY: PASSED | version=4.0.8 | signing_keys_configured=", data.get("signing_keys_configured"))
     finally:
         proc.stdin.close()
         proc.wait(timeout=5)

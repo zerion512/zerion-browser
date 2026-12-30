@@ -10,7 +10,7 @@ pub active: bool,
 pub const GITHUB_OWNER: &str = "zerion512";
 pub const GITHUB_REPO: &str = "zerion-browser";
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
-pub const CURRENT_VERSION_CODE: u64 = 4_000_007;
+pub const CURRENT_VERSION_CODE: u64 = 4_000_008;
 
 pub const TRUSTED_KEYS: &[TrustedKey] = &[
 TrustedKey {

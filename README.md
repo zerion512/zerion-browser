@@ -27,7 +27,7 @@ Encrypted DNS · Fail-Closed VPN Guard · Offline Hardware-Backed Vault · Signe
   <img src="https://img.shields.io/github/v/release/zerion512/zerion-browser?style=flat-square&label=Release&color=334155" alt="Latest Release" />
 </a>
 <img src="https://img.shields.io/badge/Platform-Windows%20x64-475569?style=flat-square" alt="Platform Windows x64" />
-<img src="https://img.shields.io/badge/Version-4.0.7-0f172a?style=flat-square" alt="Version 4.0.7" />
+<img src="https://img.shields.io/badge/Version-4.0.8-0f172a?style=flat-square" alt="Version 4.0.8" />
 
 </div>
 
@@ -55,9 +55,9 @@ Encrypted DNS · Fail-Closed VPN Guard · Offline Hardware-Backed Vault · Signe
 
 Get the latest signed Windows x64 builds from **[GitHub Releases](https://github.com/zerion512/zerion-browser/releases/latest)**:
 
-- **Setup Installer (recommended):** `Zerion-4.0.7-Setup.exe` (per-user install, no admin rights required)
-- **Enterprise / MSI Installer:** `Zerion-4.0.7-x64.msi` (WiX 5.0.2, per-user scope)
-- **Portable Archive:** `Zerion-4.0.7-win64-portable.zip` (run `register_hosts.ps1` once if you want vault/updater/default-browser integration)
+- **Setup Installer (recommended):** `Zerion-4.0.8-Setup.exe` (per-user install, no admin rights required)
+- **Enterprise / MSI Installer:** `Zerion-4.0.8-x64.msi` (WiX 5.0.2, per-user scope)
+- **Portable Archive:** `Zerion-4.0.8-win64-portable.zip` (run `register_hosts.ps1` once if you want vault/updater/default-browser integration)
 - **Integrity Verification:** `SHA256SUMS.txt`, `zerion-update-manifest.json`, and `zerion-update-manifest.json.sig`
 
 ---

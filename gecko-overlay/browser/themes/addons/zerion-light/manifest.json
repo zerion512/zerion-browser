@@ -1,0 +1,59 @@
+{
+  "manifest_version": 2,
+  "name": "Zerion Light",
+  "version": "4.0.0",
+  "description": "Zerion light glass appearance.",
+  "author": "Zerion",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zerion-light@zerion.local"
+    }
+  },
+  "icons": {
+    "32": "icon.svg"
+  },
+  "theme": {
+    "properties": {
+      "color_scheme": "light",
+      "content_color_scheme": "light"
+    },
+    "colors": {
+      "frame": "#e3e8f1",
+      "frame_inactive": "#e9edf5",
+      "tab_background_text": "#5d6678",
+      "tab_selected": "#f8fafd",
+      "tab_text": "#10141e",
+      "tab_line": "rgba(15, 23, 42, 0.18)",
+      "tab_loading": "#10141e",
+      "toolbar": "#eff2f8",
+      "toolbar_text": "#10141e",
+      "toolbar_field": "rgba(255, 255, 255, 0.78)",
+      "toolbar_field_text": "#10141e",
+      "toolbar_field_border": "rgba(15, 23, 42, 0.10)",
+      "toolbar_field_border_focus": "rgba(15, 23, 42, 0.24)",
+      "toolbar_field_focus": "#ffffff",
+      "toolbar_field_highlight": "rgba(15, 23, 42, 0.10)",
+      "toolbar_field_highlight_text": "#10141e",
+      "toolbar_top_separator": "rgba(15, 23, 42, 0.08)",
+      "toolbar_bottom_separator": "rgba(15, 23, 42, 0.08)",
+      "toolbar_vertical_separator": "rgba(15, 23, 42, 0.10)",
+      "button_background_hover": "rgba(15, 23, 42, 0.07)",
+      "button_background_active": "rgba(15, 23, 42, 0.12)",
+      "popup": "#f7f9fc",
+      "popup_text": "#10141e",
+      "popup_border": "rgba(15, 23, 42, 0.12)",
+      "popup_highlight": "rgba(15, 23, 42, 0.07)",
+      "popup_highlight_text": "#10141e",
+      "sidebar": "#ebeff6",
+      "sidebar_text": "#10141e",
+      "sidebar_border": "rgba(15, 23, 42, 0.10)",
+      "sidebar_highlight": "rgba(15, 23, 42, 0.07)",
+      "sidebar_highlight_text": "#10141e",
+      "ntp_background": "#e9edf5",
+      "ntp_text": "#10141e",
+      "ntp_card_background": "#ffffff",
+      "icons": "#4a5365",
+      "icons_attention": "#10141e"
+    }
+  }
+}

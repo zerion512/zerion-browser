@@ -1,0 +1,25 @@
+html, body {
+  background: linear-gradient(155deg, #0f131c 0%, #080a0f 100%) !important;
+  color: #f4f6fa !important;
+}
+
+@media (prefers-color-scheme: light) {
+  html, body {
+    background: linear-gradient(155deg, #eef2f7 0%, #e4e9f2 100%) !important;
+    color: #10141e !important;
+  }
+}
+
+footer,
+.footer,
+#footer,
+#mullvad-description,
+.mullvad-description,
+#tor-mullvad-description,
+[data-l10n-id*="mullvad-home"],
+[data-l10n-id*="collaboration"],
+[data-l10n-id*="mullvad-browser-home"],
+a[href*="mullvad.net"],
+a[href*="torproject.org"] {
+  display: none !important;
+}

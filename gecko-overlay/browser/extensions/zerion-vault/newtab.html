@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="newtab_title">New Tab</title>
+  <link rel="icon" href="icons/zerion-32.png">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="brand">
+      <div class="brand-icon"><img src="icons/zerion-96.png" alt=""></div>
+      <span class="brand-text">Zerion</span>
+    </div>
+
+    <form id="searchForm" class="search-form" autocomplete="off">
+      <div class="search-shell">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" class="search-input" type="text" data-i18n-placeholder="search_placeholder" placeholder="Search or enter URL" autofocus>
+        <button class="search-go" type="submit" data-i18n-title="search_aria" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <div class="shortcuts">
+      <a class="tile" href="https://duckduckgo.com/">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        <span data-i18n="tile_search">Search</span>
+      </a>
+      <a class="tile" href="https://github.com/">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        <span data-i18n="tile_github">GitHub</span>
+      </a>
+      <a class="tile" href="https://browserleaks.com/dns">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span data-i18n="tile_dns">DNS</span>
+      </a>
+      <a class="tile" href="https://coveryourtracks.eff.org/">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span data-i18n="tile_privacy">Privacy</span>
+      </a>
+      <button id="openVaultTile" type="button" class="tile">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <span data-i18n="tile_vault">Vault</span>
+      </button>
+      <button id="openSettingsTile" type="button" class="tile">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span data-i18n="tile_settings">Settings</span>
+      </button>
+    </div>
+
+    <div class="status-pill">
+      <span class="pill-item"><span id="netDot" class="dot"></span><span id="netSummary" data-i18n="status_quad9">Quad9</span></span>
+      <span class="pill-sep" aria-hidden="true">&middot;</span>
+      <span class="pill-item" data-i18n="status_ublock">uBlock</span>
+      <span class="pill-sep" aria-hidden="true">&middot;</span>
+      <button id="vaultDockBtn" type="button" class="pill-btn"><span id="vaultSummary" data-i18n="vault_locked_pill">Vault locked</span></button>
+    </div>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="theme-engine.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>

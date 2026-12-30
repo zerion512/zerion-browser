@@ -1,0 +1,182 @@
+[
+  {
+    "namespace": "zerionNetwork",
+    "functions": [
+      {
+        "name": "applyPolicy",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "config",
+            "type": "object",
+            "properties": {
+              "dnsMode": {
+                "type": "string",
+                "enum": [
+                  "quad9_doh",
+                  "vpn_tunnel",
+                  "fail_closed"
+                ]
+              },
+              "disableIpv6": {
+                "type": "boolean"
+              },
+              "proxyType": {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "socks5",
+                  "http",
+                  "lockout"
+                ]
+              },
+              "proxyHost": {
+                "type": "string",
+                "optional": true
+              },
+              "proxyPort": {
+                "type": "integer",
+                "optional": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "getEnginePosture",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "ensureToolbarPinned",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "openNewTab",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "tabId",
+            "type": "integer",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "openSettings",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "section",
+            "type": "string",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "getAutoUpdatePrefs",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setAutoUpdatePrefs",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "prefs",
+            "type": "object",
+            "properties": {
+              "autoCheck": {
+                "type": "boolean",
+                "optional": true
+              },
+              "autoDownload": {
+                "type": "boolean",
+                "optional": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "getThemeConfig",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setThemeConfig",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "config",
+            "type": "any"
+          }
+        ]
+      },
+      {
+        "name": "saveThemeBg",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "dataUrl",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "getThemeBg",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "replyBridge",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "requestId",
+            "type": "string"
+          },
+          {
+            "name": "response",
+            "type": "any"
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "name": "onBridgeRequest",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "any"
+          }
+        ]
+      },
+      {
+        "name": "onThemeChanged",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "payload",
+            "type": "any"
+          }
+        ]
+      }
+    ]
+  }
+]

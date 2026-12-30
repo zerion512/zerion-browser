@@ -1,0 +1,73 @@
+:root {
+  --zerion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tab-border-radius: 10px !important;
+  --toolbarbutton-border-radius: 9px !important;
+  --urlbar-border-radius: 11px !important;
+}
+
+.tab-background {
+  border-radius: 10px !important;
+  transition: background-color 180ms var(--zerion-ease), border-color 180ms var(--zerion-ease), box-shadow 180ms var(--zerion-ease) !important;
+}
+
+.tab-background[selected="true"] {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+}
+
+#urlbar-background {
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transition: border-color 180ms var(--zerion-ease), box-shadow 180ms var(--zerion-ease), background-color 180ms var(--zerion-ease) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 28px rgba(0, 0, 0, 0.22) !important;
+}
+
+#identity-box.extensionPage #identity-icon-label {
+  display: none !important;
+}
+
+#identity-box.extensionPage {
+  padding-inline-end: 4px !important;
+  margin-inline-end: 2px !important;
+}
+
+#tab-preview-panel .tab-preview-uri {
+  display: none !important;
+}
+
+#sidebar-button,
+#sidebar-main,
+sidebar-main,
+#sidebar-launcher-splitter,
+#sidebar-extensions-separator,
+#sidebar-switcher-target,
+sidebar-main .tools-and-extensions,
+sidebar-main .customize-button,
+menuitem[id*="sidebar"] {
+  display: none !important;
+}
+
+toolbarbutton.toolbarbutton-1 > .toolbarbutton-icon,
+toolbarbutton.toolbarbutton-1 > .toolbarbutton-badge-stack {
+  border-radius: 9px !important;
+  transition: background-color 160ms var(--zerion-ease) !important;
+}
+
+.toolbarbutton-badge {
+  border-radius: 5px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.03em !important;
+  box-shadow: none !important;
+}
+
+menupopup,
+panel {
+  --panel-border-radius: 14px !important;
+  --panel-shadow: 0 14px 38px rgba(0, 0, 0, 0.30) !important;
+}
+
+* {
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}

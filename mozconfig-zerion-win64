@@ -1,0 +1,37 @@
+ac_add_options --enable-application=browser
+ac_add_options --target=x86_64-pc-windows-msvc
+ac_add_options --with-branding=browser/branding/zerion
+ac_add_options --with-app-name=zerion
+ac_add_options --with-app-basename=Zerion
+
+ac_add_options --enable-release
+ac_add_options --enable-hardening
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-tests
+
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --disable-maintenance-service
+ac_add_options --disable-default-browser-agent
+ac_add_options --disable-backgroundtasks
+ac_add_options --disable-parental-controls
+ac_add_options --disable-webspeech
+ac_add_options --disable-synth-speechd
+ac_add_options --disable-necko-wifi
+ac_add_options --disable-eme
+ac_add_options --disable-geckodriver
+
+export MOZ_TELEMETRY_REPORTING=
+export MOZ_DATA_REPORTING=
+export MOZ_SERVICES_HEALTHREPORT=
+export MOZ_CRASHREPORTER=
+export MOZ_REQUIRE_SIGNING=1
+export MOZ_ADDON_SIGNING=1
+export MOZ_ALLOW_ADDON_SIDELOAD=0
+
+ac_add_options --with-base-browser-version=4.0.0
+ac_add_options --disable-base-browser-update
+
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-zerion-win64
+mk_add_options MOZ_MAKE_FLAGS="-j4"

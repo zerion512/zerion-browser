@@ -1,0 +1,69 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent-primary: rgba(244, 246, 250, 0.90) !important;
+    --color-accent-primary-hover: #ffffff !important;
+    --color-accent-primary-active: rgba(226, 232, 240, 0.92) !important;
+    --brand-color-accent: rgba(244, 246, 250, 0.90) !important;
+    --brand-color-accent-hover: #ffffff !important;
+    --brand-color-accent-active: rgba(226, 232, 240, 0.92) !important;
+    --button-background-color-primary: rgba(255, 255, 255, 0.16) !important;
+    --button-background-color-primary-hover: rgba(255, 255, 255, 0.22) !important;
+    --button-background-color-primary-active: rgba(255, 255, 255, 0.12) !important;
+    --button-text-color-primary: #f8fafc !important;
+    --in-content-page-background: #0a0d13 !important;
+    --in-content-box-background: rgba(255, 255, 255, 0.06) !important;
+    --in-content-box-border-color: rgba(255, 255, 255, 0.12) !important;
+    --in-content-border-color: rgba(255, 255, 255, 0.11) !important;
+    --in-content-button-background: rgba(255, 255, 255, 0.065) !important;
+    --in-content-button-background-hover: rgba(255, 255, 255, 0.11) !important;
+    --in-content-primary-button-background: rgba(255, 255, 255, 0.16) !important;
+    --in-content-primary-button-background-hover: rgba(255, 255, 255, 0.22) !important;
+    --in-content-primary-button-text-color: #f8fafc !important;
+    --in-content-accent-color: #f4f6fa !important;
+    --in-content-accent-color-active: #dce2ee !important;
+    --in-content-focus-outline-color: rgba(255, 255, 255, 0.34) !important;
+    --focus-outline-color: rgba(255, 255, 255, 0.34) !important;
+    --background-color-canvas: #0a0d13 !important;
+    --background-color-box: rgba(255, 255, 255, 0.06) !important;
+    --border-color-card: rgba(255, 255, 255, 0.12) !important;
+    --link-color: #e6ebf5 !important;
+    --link-color-hover: #ffffff !important;
+    --border-radius-medium: 12px !important;
+    --border-radius-large: 16px !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-accent-primary: #10141e !important;
+    --color-accent-primary-hover: #1e2433 !important;
+    --color-accent-primary-active: #2e3647 !important;
+    --brand-color-accent: #10141e !important;
+    --brand-color-accent-hover: #1e2433 !important;
+    --brand-color-accent-active: #2e3647 !important;
+    --button-background-color-primary: rgba(16, 20, 30, 0.11) !important;
+    --button-background-color-primary-hover: rgba(16, 20, 30, 0.16) !important;
+    --button-background-color-primary-active: rgba(16, 20, 30, 0.20) !important;
+    --button-text-color-primary: #10141e !important;
+    --in-content-page-background: #eaeef5 !important;
+    --in-content-box-background: rgba(255, 255, 255, 0.72) !important;
+    --in-content-box-border-color: rgba(255, 255, 255, 0.88) !important;
+    --in-content-border-color: rgba(15, 23, 42, 0.10) !important;
+    --in-content-button-background: rgba(255, 255, 255, 0.65) !important;
+    --in-content-button-background-hover: rgba(255, 255, 255, 0.88) !important;
+    --in-content-primary-button-background: rgba(16, 20, 30, 0.11) !important;
+    --in-content-primary-button-background-hover: rgba(16, 20, 30, 0.16) !important;
+    --in-content-primary-button-text-color: #10141e !important;
+    --in-content-accent-color: #10141e !important;
+    --in-content-accent-color-active: #2e3647 !important;
+    --in-content-focus-outline-color: rgba(15, 23, 42, 0.28) !important;
+    --focus-outline-color: rgba(15, 23, 42, 0.28) !important;
+    --background-color-canvas: #eaeef5 !important;
+    --background-color-box: rgba(255, 255, 255, 0.72) !important;
+    --border-color-card: rgba(255, 255, 255, 0.88) !important;
+    --link-color: #10141e !important;
+    --link-color-hover: #334155 !important;
+    --border-radius-medium: 12px !important;
+    --border-radius-large: 16px !important;
+  }
+}

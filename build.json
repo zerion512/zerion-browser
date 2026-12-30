@@ -1,0 +1,13 @@
+{
+  "name": "Zerion",
+  "version": "4.0.0",
+  "version_code": 4000000,
+  "source": {
+    "repo": "https://github.com/mullvad/mullvad-browser.git",
+    "tag": "16.0.4",
+    "signers": [
+      "231A83AFDA9C2434",
+      "EF6E286DDA85EA2A4BA7DE684E2C6E8793298290"
+    ]
+  }
+}

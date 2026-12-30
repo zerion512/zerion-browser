@@ -1,0 +1,11 @@
+pref("startup.homepage_override_url", "");
+pref("startup.homepage_welcome_url", "");
+pref("startup.homepage_welcome_url.additional", "");
+pref("app.update.url", "");
+pref("app.update.url.details", "https://browser.zerion.lol/");
+pref("app.update.url.manual", "https://github.com/zerion512/zerion-browser/releases/latest");
+pref("app.support.baseURL", "https://browser.zerion.lol/");
+pref("app.releaseNotesURL", "https://github.com/zerion512/zerion-browser/releases/latest");
+pref("app.releaseNotesURL.aboutDialog", "https://github.com/zerion512/zerion-browser/releases/latest");
+pref("browser.search.param.ms-pc", "");
+pref("browser.urlbar.quicksuggest.enabled", false);

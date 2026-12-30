@@ -1,0 +1,32 @@
+{
+  "policies": {
+    "AppAutoUpdate": false,
+    "ManualAppUpdateOnly": true,
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DisableFirefoxAccounts": true,
+    "DisableFeedbackCommands": true,
+    "DisableSetDesktopBackground": true,
+    "NoDefaultBookmarks": true,
+    "OfferToSaveLogins": false,
+    "PasswordManagerEnabled": false,
+    "AutofillAddressEnabled": false,
+    "AutofillCreditCardEnabled": false,
+    "SupportMenu": {
+      "Title": "Zerion Support",
+      "URL": "https://browser.zerion.lol/",
+      "AccessKey": "Z"
+    },
+    "ExtensionSettings": {
+      "uBlock0@raymondhill.net": {
+        "private_browsing": true,
+        "default_area": "navbar"
+      },
+      "zerion-vault@zerion.local": {
+        "private_browsing": true,
+        "default_area": "navbar"
+      }
+    }
+  }
+}

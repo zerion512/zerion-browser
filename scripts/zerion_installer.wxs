@@ -1,0 +1,89 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="Zerion"
+    Manufacturer="Zerion"
+    Version="4.0.0.0"
+    UpgradeCode="9F47E8C2-5A6B-4E91-9D33-7B2C1E84A510"
+    Scope="perUser"
+    InstallerVersion="500">
+
+    <MajorUpgrade
+      AllowDowngrades="no"
+      DowngradeErrorMessage="A newer version of Zerion is already installed." />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="ZerionAppIcon.ico" SourceFile="$(var.IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="ZerionAppIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://browser.zerion.lol/" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="INSTALLFOLDER" Name="Zerion" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ZerionProgramMenuFolder" Name="Zerion" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="Zerion" Level="1">
+      <ComponentGroupRef Id="ZerionFiles" />
+      <ComponentRef Id="ZerionShortcuts" />
+      <ComponentRef Id="ZerionRegistry" />
+    </Feature>
+
+    <ComponentGroup Id="ZerionFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.DistDir)\**" />
+    </ComponentGroup>
+
+    <Component Id="ZerionShortcuts" Directory="ZerionProgramMenuFolder" Guid="3E92D4A1-8B0C-4A2F-A119-6D4E5F98B201">
+      <Shortcut
+        Id="StartMenuZerion"
+        Name="Zerion"
+        Description="Zerion Private Browser"
+        Target="[INSTALLFOLDER]zerion.exe"
+        WorkingDirectory="INSTALLFOLDER"
+        Icon="ZerionAppIcon.ico" />
+      <Shortcut
+        Id="DesktopZerion"
+        Directory="DesktopFolder"
+        Name="Zerion"
+        Description="Zerion Private Browser"
+        Target="[INSTALLFOLDER]zerion.exe"
+        WorkingDirectory="INSTALLFOLDER"
+        Icon="ZerionAppIcon.ico" />
+      <RemoveFolder Id="RemoveStartMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\Zerion" Name="ShortcutsInstalled" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="ZerionRegistry" Directory="INSTALLFOLDER" Guid="7C5A21B9-1F4D-4938-8E0A-2C8B74E61D09">
+      <RegistryValue Root="HKCU" Key="Software\Zerion" Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+      <RegistryValue Root="HKCU" Key="Software\Mozilla\NativeMessagingHosts\com.zerion.vault" Type="string" Value="[INSTALLFOLDER]com.zerion.vault.json" />
+      <RegistryValue Root="HKCU" Key="Software\Mozilla\NativeMessagingHosts\com.zerion.updater" Type="string" Value="[INSTALLFOLDER]com.zerion.updater.json" />
+    </Component>
+
+    <CustomAction
+      Id="RegisterZerionHosts"
+      Directory="INSTALLFOLDER"
+      ExeCommand='"[INSTALLFOLDER]zerion-updater.exe" --register-hosts --install-dir "[INSTALLFOLDER]"'
+      Execute="deferred"
+      Impersonate="yes"
+      Return="check" />
+
+    <CustomAction
+      Id="UnregisterZerionHosts"
+      Directory="INSTALLFOLDER"
+      ExeCommand='"[INSTALLFOLDER]zerion-updater.exe" --unregister-hosts --install-dir "[INSTALLFOLDER]"'
+      Execute="deferred"
+      Impersonate="yes"
+      Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="RegisterZerionHosts" After="InstallFiles" Condition="NOT Installed OR UPGRADINGPRODUCTCODE" />
+      <Custom Action="UnregisterZerionHosts" Before="RemoveFiles" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>

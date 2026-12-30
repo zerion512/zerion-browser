@@ -1,0 +1,9 @@
+{
+  "name": "com.zerion.vault",
+  "description": "Zerion Vault Host",
+  "path": "@ZERION_VAULT_HOST_PATH@",
+  "type": "stdio",
+  "allowed_extensions": [
+    "zerion-vault@zerion.local"
+  ]
+}

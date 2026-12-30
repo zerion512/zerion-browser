@@ -1,0 +1,26 @@
+#aboutDialogContainer {
+  background: linear-gradient(155deg, #0f131c 0%, #090b10 100%);
+  color: #f4f6fa;
+}
+
+#leftBox {
+  background-image: url("chrome://branding/content/about-logo.png");
+  background-repeat: no-repeat;
+  background-position: center 24%;
+  background-size: 110px auto;
+  min-width: 180px;
+}
+
+#rightBox {
+  background-image: url("chrome://branding/content/about-wordmark.svg");
+  background-repeat: no-repeat;
+  background-size: 176px auto;
+  padding-top: 52px;
+}
+
+#communityDesc,
+#contributeDesc,
+#trademark,
+#bottomBox {
+  display: none !important;
+}

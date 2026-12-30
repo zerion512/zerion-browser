@@ -1,0 +1,18 @@
+browser.jar:
+% content branding %content/branding/ contentaccessible=yes
+  content/branding/about.png                     (about.png)
+  content/branding/about-logo.png                (about-logo.png)
+  content/branding/about-logo@2x.png             (about-logo@2x.png)
+  content/branding/about-logo.svg                (about-logo.svg)
+  content/branding/about-wordmark.svg            (about-wordmark.svg)
+  content/branding/firefox-wordmark.svg          (firefox-wordmark.svg)
+  content/branding/document_pdf.svg              (document_pdf.svg)
+  content/branding/aboutDialog.css               (aboutDialog.css)
+  content/branding/mullvad-branding.css          (zerion-branding.css)
+  content/branding/zerion-branding.css           (zerion-branding.css)
+  content/branding/zerion-category.svg           (zerion-category.svg)
+  content/branding/icon16.png                    (icon16.png)
+  content/branding/icon32.png                    (icon32.png)
+  content/branding/icon48.png                    (icon48.png)
+  content/branding/icon64.png                    (icon64.png)
+  content/branding/icon128.png                   (icon128.png)

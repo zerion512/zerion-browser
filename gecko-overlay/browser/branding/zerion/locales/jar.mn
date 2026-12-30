@@ -1,0 +1,9 @@
+#filter substitution
+
+[localization] @AB_CD@.jar:
+  branding                                          (%*.ftl)
+  branding/mullvad-about-wordmark-en.ftl            (mullvad-about-wordmark-en.ftl)
+
+@AB_CD@.jar:
+% locale branding @AB_CD@ %locale/branding/
+  locale/branding/brand.properties (%brand.properties)

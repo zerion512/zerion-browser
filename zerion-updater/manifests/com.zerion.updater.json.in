@@ -1,0 +1,9 @@
+{
+  "name": "com.zerion.updater",
+  "description": "Zerion Verified Updater",
+  "path": "@ZERION_UPDATER_PATH@",
+  "type": "stdio",
+  "allowed_extensions": [
+    "zerion-vault@zerion.local"
+  ]
+}

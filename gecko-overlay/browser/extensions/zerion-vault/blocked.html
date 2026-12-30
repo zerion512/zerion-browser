@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="blocked_title">Blocked</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { width: 100%; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .wrap { max-width: 410px; width: 100%; text-align: center; position: relative; z-index: 2; }
+    .blk-badge { width: 48px; height: 48px; margin: 0 auto 14px; border-radius: 15px; background: var(--lg-danger-bg); border: 1px solid var(--lg-danger-rim); color: var(--lg-danger); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 1px 1px var(--lg-in-top); }
+    .blk-badge svg { width: 22px; height: 22px; }
+    h1 { font-size: 21px; letter-spacing: -0.025em; margin-bottom: 6px; color: var(--lg-fg); font-weight: 650; }
+    p { color: var(--lg-muted); margin-bottom: 14px; font-size: 13px; }
+    .target { padding: 9px 12px; border-radius: 12px; background: var(--lg-input-bg); border: 1px solid var(--lg-rim-b); font-size: 11.5px; word-break: break-all; color: var(--lg-fg-soft); margin-bottom: 16px; text-align: left; }
+    .actions { justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap card">
+    <div class="blk-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <h1 data-i18n="blocked_title">Blocked</h1>
+    <p id="reasonText" data-i18n="blocked_default">No VPN tunnel active.</p>
+    <div class="target mono hidden" id="urlText"></div>
+    <div class="actions">
+      <button id="retryVpnBtn" type="button" class="btn" data-i18n="retry_vpn">Retry VPN</button>
+      <button id="switchQuad9Btn" type="button" class="btn secondary" data-i18n="use_quad9">Use Quad9</button>
+    </div>
+    <div id="blockMsg" class="msg"></div>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="theme-engine.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

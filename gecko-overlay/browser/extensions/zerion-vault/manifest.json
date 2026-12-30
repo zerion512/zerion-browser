@@ -1,0 +1,70 @@
+{
+  "manifest_version": 2,
+  "default_locale": "en",
+  "name": "Zerion",
+  "version": "4.0.0",
+  "description": "Network guard, offline vault, and verified updater.",
+  "author": "Zerion",
+  "incognito": "spanning",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zerion-vault@zerion.local",
+      "strict_min_version": "140.0"
+    }
+  },
+  "icons": {
+    "16": "icons/zerion-16.png",
+    "32": "icons/zerion-32.png",
+    "48": "icons/zerion-48.png",
+    "96": "icons/zerion-96.png"
+  },
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "theme",
+    "tabs",
+    "activeTab",
+    "alarms",
+    "search",
+    "webRequest",
+    "webRequestBlocking",
+    "<all_urls>"
+  ],
+  "experiment_apis": {
+    "zerionNetwork": {
+      "schema": "experiment_apis/zerionNetwork/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "zerionNetwork"
+          ]
+        ],
+        "script": "experiment_apis/zerionNetwork/api.js"
+      }
+    }
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "Zerion",
+    "default_popup": "popup.html",
+    "default_area": "navbar",
+    "default_icon": {
+      "16": "icons/zerion-16.png",
+      "32": "icons/zerion-32.png"
+    }
+  },
+  "web_accessible_resources": [
+    "blocked.html",
+    "newtab.html"
+  ]
+}

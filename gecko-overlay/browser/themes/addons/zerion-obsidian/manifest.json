@@ -1,0 +1,59 @@
+{
+  "manifest_version": 2,
+  "name": "Zerion Dark",
+  "version": "4.0.0",
+  "description": "Zerion dark glass appearance.",
+  "author": "Zerion",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zerion-obsidian@zerion.local"
+    }
+  },
+  "icons": {
+    "32": "icon.svg"
+  },
+  "theme": {
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#0a0d13",
+      "frame_inactive": "#0d1018",
+      "tab_background_text": "#8b93a6",
+      "tab_selected": "#181d29",
+      "tab_text": "#f4f6fa",
+      "tab_line": "rgba(255, 255, 255, 0.24)",
+      "tab_loading": "#f4f6fa",
+      "toolbar": "#10141d",
+      "toolbar_text": "#f4f6fa",
+      "toolbar_field": "rgba(255, 255, 255, 0.06)",
+      "toolbar_field_text": "#f4f6fa",
+      "toolbar_field_border": "rgba(255, 255, 255, 0.11)",
+      "toolbar_field_border_focus": "rgba(255, 255, 255, 0.28)",
+      "toolbar_field_focus": "#141923",
+      "toolbar_field_highlight": "rgba(255, 255, 255, 0.16)",
+      "toolbar_field_highlight_text": "#ffffff",
+      "toolbar_top_separator": "rgba(255, 255, 255, 0.08)",
+      "toolbar_bottom_separator": "rgba(255, 255, 255, 0.08)",
+      "toolbar_vertical_separator": "rgba(255, 255, 255, 0.10)",
+      "button_background_hover": "rgba(255, 255, 255, 0.09)",
+      "button_background_active": "rgba(255, 255, 255, 0.14)",
+      "popup": "#121620",
+      "popup_text": "#f4f6fa",
+      "popup_border": "rgba(255, 255, 255, 0.14)",
+      "popup_highlight": "rgba(255, 255, 255, 0.10)",
+      "popup_highlight_text": "#ffffff",
+      "sidebar": "#0d1018",
+      "sidebar_text": "#f4f6fa",
+      "sidebar_border": "rgba(255, 255, 255, 0.10)",
+      "sidebar_highlight": "rgba(255, 255, 255, 0.09)",
+      "sidebar_highlight_text": "#ffffff",
+      "ntp_background": "#0a0d13",
+      "ntp_text": "#f4f6fa",
+      "ntp_card_background": "#131823",
+      "icons": "#a2abbf",
+      "icons_attention": "#f4f6fa"
+    }
+  }
+}

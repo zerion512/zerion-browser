@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zerion</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark"><img src="icons/zerion-32.png" alt=""></div>
+      <span>Zerion</span>
+    </div>
+    <div class="header-actions">
+      <button id="refreshNetBtn" type="button" class="icon-btn" data-i18n-title="refresh" title="Refresh" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      </button>
+      <button id="headerSettingsBtn" type="button" class="icon-btn" data-i18n-title="settings" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="heroCard" class="hero">
+    <div class="hero-top">
+      <div class="shield-badge">
+        <svg class="ico-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <svg class="ico-blk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="hero-copy">
+        <div id="heroTitle" class="hero-title" data-i18n="status_checking">Checking</div>
+        <div class="hero-meta">
+          <button id="copyIpBtn" type="button" class="meta-chip" data-i18n-title="copy_ip" title="Copy IP">
+            <span id="metaIp" class="meta-val">...</span>
+          </button>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <button id="copyDnsBtn" type="button" class="meta-chip" data-i18n-title="copy_dns" title="Copy DNS">
+            <span id="metaDns" class="meta-val">9.9.9.9</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" data-tab="network" class="active" role="tab" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span data-i18n="tab_network">Network</span>
+    </button>
+    <button type="button" data-tab="vault" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span data-i18n="tab_vault">Vault</span>
+      <span id="vaultCountBadge" class="tab-count hidden">0</span>
+    </button>
+  </nav>
+
+  <main>
+    <section id="tab-network" class="section active">
+      <div class="mode-grid">
+        <button id="modeQuad9Btn" type="button" class="mode-card">
+          <div class="mode-card-head">
+            <span class="mode-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </span>
+            <span class="mode-dot"></span>
+          </div>
+          <div class="mode-card-name" data-i18n="status_quad9">Quad9</div>
+          <div class="mode-card-desc" data-i18n="mode_quad9_sub">Private DNS</div>
+        </button>
+        <button id="modeVpnBtn" type="button" class="mode-card">
+          <div class="mode-card-head">
+            <span class="mode-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <span class="mode-dot"></span>
+          </div>
+          <div class="mode-card-name" data-i18n="mode_vpn">VPN</div>
+          <div class="mode-card-desc" data-i18n="mode_vpn_sub">Fail-closed</div>
+        </button>
+      </div>
+
+      <div class="glass-panel">
+        <label id="vpnSocksRow" class="toggle-row hidden">
+          <span class="toggle-title" data-i18n="toggle_socks5">Tunnel SOCKS5</span>
+          <span class="switch"><input id="useVpnSocks" type="checkbox"><span class="slider"></span></span>
+        </label>
+        <label class="toggle-row">
+          <span class="toggle-title" data-i18n="toggle_ipv6">Block IPv6</span>
+          <span class="switch"><input id="disableIpv6" type="checkbox" checked><span class="slider"></span></span>
+        </label>
+      </div>
+
+      <div class="glass-panel proxy-panel">
+        <div class="seg">
+          <button id="proxyNoneBtn" type="button" class="active" data-i18n="proxy_direct">Direct</button>
+          <button id="proxySocksBtn" type="button">SOCKS5</button>
+          <button id="proxyHttpBtn" type="button">HTTP</button>
+        </div>
+        <div id="proxyFields" class="proxy-row hidden">
+          <input id="customProxyHost" class="field" placeholder="127.0.0.1" autocomplete="off" spellcheck="false">
+          <input id="customProxyPort" class="field port-field" type="number" min="1" max="65535" placeholder="1080">
+          <button id="applyProxyBtn" type="button" class="btn sm" data-i18n="proxy_set">Set</button>
+        </div>
+      </div>
+
+      <div class="posture-line">
+        <span>WebRTC <strong id="pWebrtc">off</strong></span>
+        <span class="p-dot" aria-hidden="true">&middot;</span>
+        <span>IPv6 <strong id="pIpv6">off</strong></span>
+        <span class="p-dot" aria-hidden="true">&middot;</span>
+        <span>RFP <strong id="pRfp">on</strong></span>
+        <span class="p-dot" aria-hidden="true">&middot;</span>
+        <span><span data-i18n="posture_tracking">Tracking</span> <strong id="pTelemetry">off</strong></span>
+      </div>
+      <div id="netStatusMsg" class="msg"></div>
+    </section>
+
+    <section id="tab-vault" class="section">
+      <div id="vaultLockedBox" class="glass-panel vault-locked">
+        <div class="vault-emblem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="vault-title" data-i18n="vault_title">Vault</div>
+        <div id="vaultMsg" class="vault-sub" data-i18n="vault_locked">Locked</div>
+
+        <div class="pass-wrap">
+          <input id="vaultPass" class="field" type="password" data-i18n-placeholder="passphrase_placeholder" placeholder="Passphrase" autocomplete="off">
+          <button id="togglePassVisBtn" type="button" class="eye-btn" data-i18n-title="show_password" title="Show" aria-label="Show">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <label class="toggle-row compact-toggle">
+          <span class="toggle-title" data-i18n="usb_key">USB key</span>
+          <span class="switch"><input id="vaultUsb" type="checkbox"><span class="slider"></span></span>
+        </label>
+
+        <button id="unlockBtn" type="button" class="btn full" data-i18n="unlock">Unlock</button>
+        <div class="sub-actions">
+          <button id="ramSessionBtn" type="button" class="btn secondary sm" data-i18n="ram_only">RAM only</button>
+          <button id="openVaultSettingsBtn" type="button" class="btn secondary sm" data-i18n="manage">Manage</button>
+        </div>
+      </div>
+
+      <div id="vaultUnlockedBox" class="hidden">
+        <div class="vault-bar">
+          <span id="vaultSummary" class="vault-meta" data-i18n="vault_unlocked">Unlocked</span>
+          <div class="bar-btns">
+            <button id="quickGenBtn" type="button" class="btn secondary sm" data-i18n="quick_gen">+ Pass</button>
+            <button id="lockBtn" type="button" class="btn secondary sm" data-i18n="lock">Lock</button>
+          </div>
+        </div>
+        <input id="credSearch" class="field" type="search" data-i18n-placeholder="search_logins" placeholder="Search" autocomplete="off">
+        <div id="credList" class="cred-list"></div>
+        <div id="vaultUnlockedMsg" class="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bar">
+    <button id="footerVaultBtn" type="button" class="link-btn" data-i18n="footer_vault">Vault</button>
+    <button id="footerUpdatesBtn" type="button" class="link-btn" data-i18n="footer_updates">Updates</button>
+  </footer>
+  <script src="i18n.js"></script>
+  <script src="theme-engine.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

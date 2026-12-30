@@ -19,7 +19,7 @@ use crate::crypto::totp::generate_totp_now;
 use crate::error::{ZerionError, ZerionResult};
 use crate::sec::clipboard::{copy_ephemeral, wipe_clipboard_now};
 use crate::sec::process_dacl::apply_process_dacl_hardening;
-use crate::sec::usb_key::{create_usb_keyfile, detect_usb_key, read_usb_key_bytes};
+use crate::sec::usb_key::{create_usb_keyfile, detect_usb_key, read_usb_key_bytes, read_usb_key_from_drive};
 use crate::sec::vpn_probe::probe_vpn_offline;
 use crate::state::VaultSession;
 use crate::vault::csv_import::{extract_totp_secret, import_credentials_from_csv, normalize_host_from_input};
@@ -205,6 +205,10 @@ fn handle_request(rt: &mut HostRuntime, req: NativeRequest) -> ZerionResult<Valu
         "vpn_probe" => Ok(serde_json::to_value(probe_vpn_offline())?),
         "vault_status" => Ok(serde_json::to_value(rt.status())?),
         "vault_create" => {
+            let overwrite = req.payload.get("overwrite").and_then(Value::as_bool).unwrap_or(false);
+            if vault_exists() && !overwrite {
+                return Err(ZerionError::System("A vault already exists. Unlock it instead.".to_string()));
+            }
             let pass = Zeroizing::new(
                 req.payload
                     .get("passphrase")
@@ -263,6 +267,10 @@ fn handle_request(rt: &mut HostRuntime, req: NativeRequest) -> ZerionResult<Valu
         }
         "vault_rekey" => {
             rt.enforce_auto_lock();
+            let sess = rt.session.as_mut().ok_or(ZerionError::VaultLocked)?;
+            if sess.ram_only || !vault_exists() {
+                return Err(ZerionError::System("Save a vault first before rekeying.".to_string()));
+            }
             let new_pass = Zeroizing::new(
                 req.payload
                     .get("new_passphrase")
@@ -273,10 +281,9 @@ fn handle_request(rt: &mut HostRuntime, req: NativeRequest) -> ZerionResult<Valu
             if new_pass.len() < 8 {
                 return Err(ZerionError::Crypto("new passphrase must be at least 8 characters".to_string()));
             }
-            let hw = req.payload.get("hardware_bound").and_then(Value::as_bool).unwrap_or(true);
-            let up = req.payload.get("user_presence").and_then(Value::as_bool).unwrap_or(false);
+            let hw = req.payload.get("hardware_bound").and_then(Value::as_bool).unwrap_or(sess.hardware_bound);
+            let up = req.payload.get("user_presence").and_then(Value::as_bool).unwrap_or(sess.tpm_user_presence);
             let kf = read_optional_keyfile(&req.payload)?;
-            let sess = rt.session.as_mut().ok_or(ZerionError::VaultLocked)?;
             rekey_session(&rt.ram, sess, &new_pass, kf.as_deref().map(|v| v.as_slice()), hw, up)?;
             Ok(serde_json::to_value(rt.status())?)
         }
@@ -541,7 +548,61 @@ fn handle_request(rt: &mut HostRuntime, req: NativeRequest) -> ZerionResult<Valu
         "usb_status" => Ok(serde_json::to_value(detect_usb_key())?),
         "usb_create" => {
             let drive = req.payload.get("drive").and_then(Value::as_str).unwrap_or("");
-            Ok(serde_json::to_value(create_usb_keyfile(drive)?)?)
+            let overwrite = req.payload.get("overwrite").and_then(Value::as_bool).unwrap_or(false);
+            Ok(serde_json::to_value(create_usb_keyfile(drive, overwrite)?)?)
+        }
+        "vault_bind_usb" => {
+            rt.enforce_auto_lock();
+            let sess = rt.session.as_mut().ok_or(ZerionError::VaultLocked)?;
+            if sess.ram_only || !vault_exists() {
+                return Err(ZerionError::System("USB binding requires a saved vault (not RAM-only).".to_string()));
+            }
+            let pass = Zeroizing::new(
+                req.payload
+                    .get("passphrase")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_string(),
+            );
+            if pass.len() < 8 {
+                return Err(ZerionError::Crypto("master passphrase must be at least 8 characters".to_string()));
+            }
+            let drive = req.payload.get("drive").and_then(Value::as_str).unwrap_or("");
+            let create_if_missing = req.payload.get("create_if_missing").and_then(Value::as_bool).unwrap_or(true);
+            let hw = req.payload.get("hardware_bound").and_then(Value::as_bool).unwrap_or(sess.hardware_bound);
+            let up = req.payload.get("user_presence").and_then(Value::as_bool).unwrap_or(sess.tpm_user_presence);
+            let key_bytes = match read_usb_key_from_drive(drive) {
+                Ok((_, bytes)) => bytes,
+                Err(_) if create_if_missing => {
+                    let st = create_usb_keyfile(drive, false)?;
+                    let (_, bytes) = read_usb_key_from_drive(&st.drive)?;
+                    bytes
+                }
+                Err(e) => return Err(e),
+            };
+            rekey_session(&rt.ram, sess, &pass, Some(key_bytes.as_slice()), hw, up)?;
+            Ok(json!({ "vault": rt.status(), "usb": detect_usb_key() }))
+        }
+        "vault_unbind_usb" => {
+            rt.enforce_auto_lock();
+            let sess = rt.session.as_mut().ok_or(ZerionError::VaultLocked)?;
+            if sess.ram_only || !vault_exists() {
+                return Err(ZerionError::System("USB binding requires a saved vault (not RAM-only).".to_string()));
+            }
+            let pass = Zeroizing::new(
+                req.payload
+                    .get("passphrase")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_string(),
+            );
+            if pass.len() < 8 {
+                return Err(ZerionError::Crypto("master passphrase must be at least 8 characters".to_string()));
+            }
+            let hw = req.payload.get("hardware_bound").and_then(Value::as_bool).unwrap_or(sess.hardware_bound);
+            let up = req.payload.get("user_presence").and_then(Value::as_bool).unwrap_or(sess.tpm_user_presence);
+            rekey_session(&rt.ram, sess, &pass, None, hw, up)?;
+            Ok(json!({ "vault": rt.status(), "usb": detect_usb_key() }))
         }
         "clipboard_wipe" => {
             wipe_clipboard_now()?;

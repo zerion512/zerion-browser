@@ -475,6 +475,47 @@ this.zerionNetwork = class extends ExtensionAPI {
           return false;
         },
 
+        async getDefaultBrowserState() {
+          const dismissed = Services.prefs.getBoolPref("zerion.defaultBrowserPrompt.dismissed", false);
+          let isDefault = false;
+          let canCheck = false;
+          try {
+            const { ShellService } = ChromeUtils.importESModule(
+              "moz-src:///browser/components/shell/ShellService.sys.mjs"
+            );
+            if (ShellService && typeof ShellService.isDefaultBrowser === "function") {
+              canCheck = true;
+              isDefault = Boolean(ShellService.isDefaultBrowser(false, true));
+            }
+          } catch (_) {}
+          return { isDefault, dismissed, canCheck };
+        },
+
+        async setDefaultBrowser() {
+          try {
+            const { ShellService } = ChromeUtils.importESModule(
+              "moz-src:///browser/components/shell/ShellService.sys.mjs"
+            );
+            if (ShellService && typeof ShellService.setDefaultBrowser === "function") {
+              await ShellService.setDefaultBrowser(false);
+              return true;
+            }
+          } catch (_) {}
+          try {
+            const proto = Cc["@mozilla.org/uriloader/external-protocol-service;1"]
+              .getService(Ci.nsIExternalProtocolService);
+            proto.loadURI(Services.io.newURI("ms-settings:defaultapps?registeredAppUser=Zerion"));
+            return true;
+          } catch (_) {
+            return false;
+          }
+        },
+
+        async dismissDefaultBrowserPrompt() {
+          safeSetBool("zerion.defaultBrowserPrompt.dismissed", true);
+          return true;
+        },
+
         async getAutoUpdatePrefs() {
           return {
             autoCheck: Services.prefs.getBoolPref("zerion.updates.autoCheck", true),

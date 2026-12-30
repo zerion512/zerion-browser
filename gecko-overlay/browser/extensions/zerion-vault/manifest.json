@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "default_locale": "en",
   "name": "Zerion",
-  "version": "4.0.0",
+  "version": "4.0.6",
   "description": "Network guard, offline vault, and verified updater.",
   "author": "Zerion",
   "incognito": "spanning",
@@ -54,6 +54,19 @@
       "background.js"
     ]
   },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content_autofill.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
   "browser_action": {
     "default_title": "Zerion",
     "default_popup": "popup.html",

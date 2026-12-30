@@ -274,7 +274,7 @@ mod winhttp_impl {
             }
 
             let headers = to_wide(&format!(
-                "Accept: {accept}\r\nUser-Agent: Zerion-Updater/4.0.0\r\n"
+                "Accept: {accept}\r\nUser-Agent: Zerion-Updater/4.0.6\r\n"
             ));
             unsafe {
                 WinHttpAddRequestHeaders(

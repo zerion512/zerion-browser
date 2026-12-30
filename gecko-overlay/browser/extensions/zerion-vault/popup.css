@@ -346,6 +346,57 @@ header {
   font-variant-numeric: tabular-nums;
 }
 
+.tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lg-accent);
+  box-shadow: 0 0 8px var(--lg-in-top);
+}
+
+.pending-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+}
+
+.pending-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.pending-title {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--lg-fg);
+  white-space: normal;
+}
+
+.pending-sub {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--lg-muted);
+  white-space: normal;
+  word-break: break-word;
+}
+
+.pending-acts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-btn.sm-close {
+  width: 24px;
+  height: 24px;
+  font-size: 15px;
+  line-height: 1;
+}
+
 main {
   padding: 0 16px 11px;
 }

@@ -1436,7 +1436,7 @@ dependencies = [
 
 [[package]]
 name = "zerion-vault-host"
-version = "4.0.0"
+version = "4.0.6"
 dependencies = [
  "aes-gcm",
  "arboard",

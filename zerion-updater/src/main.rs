@@ -465,7 +465,7 @@ pub struct TrustedKey {{\n\
 pub const GITHUB_OWNER: &str = \"zerion512\";\n\
 pub const GITHUB_REPO: &str = \"zerion-browser\";\n\
 pub const CURRENT_VERSION: &str = env!(\"CARGO_PKG_VERSION\");\n\
-pub const CURRENT_VERSION_CODE: u64 = 4_000_000;\n\n\
+pub const CURRENT_VERSION_CODE: u64 = 4_000_006;\n\n\
 pub const TRUSTED_KEYS: &[TrustedKey] = &[\n\
     TrustedKey {{\n\
         id: \"{key_id}\",\n\

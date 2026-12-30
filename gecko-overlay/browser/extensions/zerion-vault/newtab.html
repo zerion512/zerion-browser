@@ -57,6 +57,20 @@
       <span class="pill-sep" aria-hidden="true">&middot;</span>
       <button id="vaultDockBtn" type="button" class="pill-btn"><span id="vaultSummary" data-i18n="vault_locked_pill">Vault locked</span></button>
     </div>
+
+    <div id="defaultBrowserCard" class="default-card hidden" role="dialog" aria-live="polite">
+      <div class="default-head">
+        <span class="default-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </span>
+        <span class="default-title" data-i18n="default_browser_title">Make Zerion your default browser?</span>
+      </div>
+      <div class="default-actions">
+        <button id="defaultYesBtn" type="button" class="default-btn primary" data-i18n="default_browser_yes">Set as default</button>
+        <button id="defaultLaterBtn" type="button" class="default-btn" data-i18n="default_browser_later">Not now</button>
+        <button id="defaultNeverBtn" type="button" class="default-btn ghost" data-i18n="default_browser_never">Don't ask again</button>
+      </div>
+    </div>
   </main>
   <script src="i18n.js"></script>
   <script src="theme-engine.js"></script>

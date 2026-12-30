@@ -80,6 +80,24 @@
         ]
       },
       {
+        "name": "getDefaultBrowserState",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "setDefaultBrowser",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "dismissDefaultBrowserPrompt",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
         "name": "getAutoUpdatePrefs",
         "type": "function",
         "async": true,

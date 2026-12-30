@@ -28,6 +28,7 @@ let pendingProxyType = "none";
 let lastState = null;
 let lastVaultStatus = null;
 let allCreds = [];
+let pendingLogin = null;
 let vaultFeedbackTimer = null;
 let netFeedbackTimer = null;
 let lastIpValue = "";
@@ -302,7 +303,43 @@ function applyVaultSummary(st) {
   }
 }
 
+async function renderPendingBanner() {
+  const banner = el("pendingBanner");
+  const dot = el("vaultPendingDot");
+  if (!banner || !dot) {
+    return;
+  }
+  try {
+    pendingLogin = await send({ type: "cred_pending_get" });
+  } catch (_) {
+    pendingLogin = null;
+  }
+  if (!pendingLogin) {
+    banner.classList.add("hidden");
+    dot.classList.add("hidden");
+    return;
+  }
+  dot.classList.remove("hidden");
+  banner.classList.remove("hidden");
+  el("pendingTitle").textContent = pendingLogin.mode === "update"
+    ? t("pending_update_title", "Update saved password?")
+    : t("pending_save_title", "Do you want to save this password?");
+  const extraHint = pendingLogin.unlocked
+    ? ""
+    : (pendingLogin.mode === "vault_missing"
+        ? " \u00b7 " + t("pending_vault_missing_msg", "To save this password, please create a vault first.")
+        : " \u00b7 " + t("pending_vault_locked_msg", "To save this password, please open your vault."));
+  el("pendingSub").textContent = (pendingLogin.host || pendingLogin.site || "") +
+    (pendingLogin.username ? " \u00b7 " + pendingLogin.username : "") + extraHint;
+  el("pendingActionBtn").textContent = pendingLogin.unlocked
+    ? (pendingLogin.mode === "update" ? t("save", "Save") : t("save", "Save"))
+    : (pendingLogin.mode === "vault_missing"
+        ? t("pending_create_save", "Create Vault")
+        : t("pending_unlock_save", "Open Vault"));
+}
+
 async function renderVault() {
+  await renderPendingBanner();
   try {
     const st = await send({ type: "native", cmd: "vault_status" });
     lastVaultStatus = st;
@@ -497,6 +534,34 @@ el("headerSettingsBtn").addEventListener("click", () => openSettingsAndClose("")
 el("openVaultSettingsBtn").addEventListener("click", () => openSettingsAndClose("vault"));
 el("footerVaultBtn").addEventListener("click", () => openSettingsAndClose("vault"));
 el("footerUpdatesBtn").addEventListener("click", () => openSettingsAndClose("about"));
+
+el("pendingActionBtn").addEventListener("click", async () => {
+  if (!pendingLogin) {
+    return;
+  }
+  if (!pendingLogin.unlocked) {
+    await openSettingsAndClose("vault");
+    return;
+  }
+  const btn = el("pendingActionBtn");
+  btn.disabled = true;
+  try {
+    await send({ type: "cred_pending_save", payload: { username: pendingLogin.username || "" } });
+    await renderVault();
+    setVaultFeedback(t("saved", "Saved"), "ok", true);
+  } catch (e) {
+    setVaultFeedback(cleanErrorMessage(e), "err", true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+el("pendingDismissBtn").addEventListener("click", async () => {
+  try {
+    await send({ type: "cred_pending_dismiss" });
+  } catch (_) {}
+  await renderPendingBanner();
+});
 
 if (lastState) {
   applyStateToUI(lastState);

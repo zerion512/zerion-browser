@@ -73,5 +73,21 @@
   "retry_failed": { "message": "Prüfung fehlgeschlagen" },
   "switch_failed": { "message": "Wechsel fehlgeschlagen" },
   "open_settings_failed": { "message": "Optionen konnten nicht geöffnet werden" },
-  "vault_unavailable": { "message": "Tresor-Dienst nicht erreichbar." }
+  "vault_unavailable": { "message": "Tresor-Dienst nicht erreichbar." },
+  "default_browser_title": { "message": "Möchtest du Zerion als Standardbrowser festlegen?" },
+  "default_browser_yes": { "message": "Als Standard festlegen" },
+  "default_browser_later": { "message": "Jetzt nicht" },
+  "default_browser_never": { "message": "Nicht mehr fragen" },
+  "pending_save_title": { "message": "Möchtest du dieses Passwort speichern?" },
+  "pending_update_title": { "message": "Gespeichertes Passwort aktualisieren?" },
+  "pending_unlock_save": { "message": "Tresor öffnen" },
+  "pending_create_save": { "message": "Tresor erstellen" },
+  "pending_vault_locked_msg": { "message": "Bitte öffne deinen Tresor, um dieses Passwort zu speichern." },
+  "pending_vault_missing_msg": { "message": "Bitte erstelle zuerst einen Tresor, um dieses Passwort zu speichern." },
+  "suggest_open_vault": { "message": "Zerion-Tresor öffnen" },
+  "suggest_create_vault": { "message": "Zerion-Tresor erstellen" },
+  "copy_2fa": { "message": "2FA kopieren" },
+  "save": { "message": "Speichern" },
+  "saved": { "message": "Gespeichert" },
+  "dismiss": { "message": "Schließen" }
 }

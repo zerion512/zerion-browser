@@ -73,5 +73,21 @@
   "retry_failed": { "message": "Retry failed" },
   "switch_failed": { "message": "Switch failed" },
   "open_settings_failed": { "message": "Could not open Settings" },
-  "vault_unavailable": { "message": "Vault service unavailable." }
+  "vault_unavailable": { "message": "Vault service unavailable." },
+  "default_browser_title": { "message": "Make Zerion your default browser?" },
+  "default_browser_yes": { "message": "Set as default" },
+  "default_browser_later": { "message": "Not now" },
+  "default_browser_never": { "message": "Don't ask again" },
+  "pending_save_title": { "message": "Do you want to save this password?" },
+  "pending_update_title": { "message": "Update saved password?" },
+  "pending_unlock_save": { "message": "Open Vault" },
+  "pending_create_save": { "message": "Create Vault" },
+  "pending_vault_locked_msg": { "message": "To save this password, please open your vault." },
+  "pending_vault_missing_msg": { "message": "To save this password, please create a vault first." },
+  "suggest_open_vault": { "message": "Open Zerion Vault" },
+  "suggest_create_vault": { "message": "Create Zerion Vault" },
+  "copy_2fa": { "message": "Copy 2FA" },
+  "save": { "message": "Save" },
+  "saved": { "message": "Saved" },
+  "dismiss": { "message": "Dismiss" }
 }

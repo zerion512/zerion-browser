@@ -27,7 +27,7 @@ Encrypted DNS · Fail-Closed VPN Guard · Offline Hardware-Backed Vault · Signe
   <img src="https://img.shields.io/github/v/release/zerion512/zerion-browser?style=flat-square&label=Release&color=334155" alt="Latest Release" />
 </a>
 <img src="https://img.shields.io/badge/Platform-Windows%20x64-475569?style=flat-square" alt="Platform Windows x64" />
-<img src="https://img.shields.io/badge/Version-4.0.0-0f172a?style=flat-square" alt="Version 4.0.0" />
+<img src="https://img.shields.io/badge/Version-4.0.6-0f172a?style=flat-square" alt="Version 4.0.6" />
 
 </div>
 
@@ -43,7 +43,7 @@ Encrypted DNS · Fail-Closed VPN Guard · Offline Hardware-Backed Vault · Signe
 | :--- | :--- |
 | **Network Guard** | Quad9 DNS-over-HTTPS (`9.9.9.9`) by default, fail-closed VPN tunnel mode, optional SOCKS5/HTTP proxy routing, and IPv6 leak blocking. |
 | **Hardening & Privacy** | WebRTC disabled, zero telemetry/studies/crash reporting, `resistFingerprinting` + letterboxing enabled, HTTPS-Only mode, and signed `uBlock Origin` bundled. |
-| **Offline Password Vault** | Local Rust native host (`com.zerion.vault`) with Argon2id + AEAD encryption, TPM 2.0 binding, optional USB hardware key, RAM-only session mode, TOTP/2FA, generator, and audit — **strictly zero network dependencies**. |
+| **Offline Password Vault** | Local Rust native host (`com.zerion.vault`) with Argon2id + AEAD encryption, TPM 2.0 binding, optional USB hardware key, RAM-only session mode, automatic save/update prompts, inline login suggestions, TOTP/2FA, generator, and audit — **strictly zero network dependencies**. |
 | **Verified Updater** | Local Rust native host (`com.zerion.updater`) checking GitHub Releases over TLS 1.2/1.3 (WinHTTP) with Ed25519 signature verification, SHA-256 checks, anti-rollback protection, and atomic swap/rollback. |
 | **Liquid Glass & Theme Studio** | `Zerion Dark` and `Zerion Light` built-in themes plus a full custom Theme Studio in `Settings → Appearance` (presets, waves/split/orbs/image backdrops, blur, tint, refraction, shine, radius, custom chrome bars, JSON import/export). |
 | **Multi-Language Support** | Built-in language packs (`en-US`, `de`, `es-ES`, `fr`, `it`, `nl`, `pl`, `pt-BR`, `ru`, `tr`) with localized Zerion UI (`EN`/`DE`). |
@@ -55,9 +55,9 @@ Encrypted DNS · Fail-Closed VPN Guard · Offline Hardware-Backed Vault · Signe
 
 Get the latest signed Windows x64 builds from **[GitHub Releases](https://github.com/zerion512/zerion-browser/releases/latest)**:
 
-- **Setup Installer (recommended):** `Zerion-4.0.0-Setup.exe` (per-user install, no admin rights required)
-- **Enterprise / MSI Installer:** `Zerion-4.0.0-x64.msi` (WiX 5.0.2, per-user scope)
-- **Portable Archive:** `Zerion-4.0.0-win64-portable.zip` (run `register_hosts.ps1` once if you want vault/updater/default-browser integration)
+- **Setup Installer (recommended):** `Zerion-4.0.6-Setup.exe` (per-user install, no admin rights required)
+- **Enterprise / MSI Installer:** `Zerion-4.0.6-x64.msi` (WiX 5.0.2, per-user scope)
+- **Portable Archive:** `Zerion-4.0.6-win64-portable.zip` (run `register_hosts.ps1` once if you want vault/updater/default-browser integration)
 - **Integrity Verification:** `SHA256SUMS.txt`, `zerion-update-manifest.json`, and `zerion-update-manifest.json.sig`
 
 ---

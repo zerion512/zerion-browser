@@ -4,6 +4,8 @@
 const VAULT_HOST = "com.zerion.vault";
 const UPDATER_HOST = "com.zerion.updater";
 const POLICY_KEY = "zerion_network_policy_v4";
+const NEVER_SAVE_KEY = "zerion_never_save_v4";
+const PENDING_TTL_MS = 300000;
 
 const DEFAULT_POLICY = {
   desiredMode: "quad9_doh",
@@ -25,6 +27,104 @@ let lastPosture = null;
 let effectiveMode = "quad9_doh";
 let lockedOut = false;
 let lockoutReason = "";
+let pendingCredential = null;
+let pendingExpireTimer = null;
+let neverSaveDomains = [];
+
+function normalizeHost(rawUrl, rawSite) {
+  const candidates = [String(rawUrl || "").trim(), String(rawSite || "").trim()];
+  for (const c of candidates) {
+    if (!c) {
+      continue;
+    }
+    try {
+      const u = new URL(/^[a-z]+:\/\//i.test(c) ? c : "https://" + c);
+      if (u.hostname) {
+        return u.hostname.replace(/^www\./i, "").toLowerCase();
+      }
+    } catch (_) {}
+  }
+  return "";
+}
+
+function isNeverSaveHost(host) {
+  const h = String(host || "").trim().toLowerCase();
+  if (!h) {
+    return false;
+  }
+  return neverSaveDomains.some((d) => h === d || h.endsWith("." + d));
+}
+
+async function persistNeverSave() {
+  try {
+    await browser.storage.local.set({ [NEVER_SAVE_KEY]: neverSaveDomains });
+  } catch (_) {}
+}
+
+function clearPendingCredential() {
+  if (pendingExpireTimer) {
+    clearTimeout(pendingExpireTimer);
+    pendingExpireTimer = null;
+  }
+  pendingCredential = null;
+  updateBadge();
+}
+
+function setPendingCredential(entry) {
+  if (pendingExpireTimer) {
+    clearTimeout(pendingExpireTimer);
+    pendingExpireTimer = null;
+  }
+  pendingCredential = {
+    id: "p-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    site: entry.site,
+    url: entry.url,
+    host: entry.host,
+    username: entry.username,
+    password: entry.password,
+    mode: entry.mode,
+    existingId: entry.existingId || "",
+    createdAt: Date.now()
+  };
+  pendingExpireTimer = setTimeout(() => {
+    pendingExpireTimer = null;
+    pendingCredential = null;
+    updateBadge();
+  }, PENDING_TTL_MS);
+  updateBadge();
+  return pendingCredential;
+}
+
+function hostsMatch(hostA, hostB) {
+  const a = String(hostA || "").trim().toLowerCase();
+  const b = String(hostB || "").trim().toLowerCase();
+  if (!a || !b) {
+    return false;
+  }
+  return a === b || a.endsWith("." + b) || b.endsWith("." + a);
+}
+
+function pendingPublicMeta(vaultStatus) {
+  if (!pendingCredential) {
+    return null;
+  }
+  const unlocked = Boolean(vaultStatus && vaultStatus.unlocked);
+  const vaultExists = Boolean(vaultStatus && vaultStatus.exists);
+  const mode = unlocked
+    ? (pendingCredential.existingId ? "update" : "save")
+    : (vaultExists ? "vault_locked" : "vault_missing");
+  return {
+    id: pendingCredential.id,
+    site: pendingCredential.site,
+    url: pendingCredential.url,
+    host: pendingCredential.host,
+    username: pendingCredential.username,
+    mode,
+    existingId: pendingCredential.existingId || "",
+    unlocked,
+    vaultExists
+  };
+}
 
 function normalizeCustomProxy(policy) {
   const rawType = String(policy.customProxyType || "none").toLowerCase();
@@ -190,6 +290,12 @@ function updateBadge() {
     browser.browserAction.setBadgeBackgroundColor({ color: "#dc2626" });
     if (browser.browserAction.setBadgeTextColor) {
       browser.browserAction.setBadgeTextColor({ color: "#ffffff" });
+    }
+  } else if (pendingCredential) {
+    browser.browserAction.setBadgeText({ text: "1" });
+    browser.browserAction.setBadgeBackgroundColor({ color: "#f4f4f5" });
+    if (browser.browserAction.setBadgeTextColor) {
+      browser.browserAction.setBadgeTextColor({ color: "#09090b" });
     }
   } else if (effectiveMode === "vpn_tunnel") {
     browser.browserAction.setBadgeText({ text: "VPN" });
@@ -471,7 +577,7 @@ if (browser.zerionNetwork && browser.zerionNetwork.onThemeChanged) {
   });
 }
 
-async function dispatchRequest(msg) {
+async function dispatchRequest(msg, sender) {
   if (!msg || typeof msg.type !== "string") {
     return { ok: false, error: "Invalid message" };
   }
@@ -500,6 +606,253 @@ async function dispatchRequest(msg) {
     if (msg.type === "native") {
       const data = await callVaultNative(msg.cmd, msg.payload || {});
       return { ok: true, data };
+    }
+    if (msg.type === "cred_capture_candidate") {
+      if (sender && typeof sender.frameId === "number" && sender.frameId !== 0) {
+        return { ok: true, data: { mode: "ignored" } };
+      }
+      const p = msg.payload || {};
+      const url = (sender && sender.url && /^https?:\/\//i.test(sender.url))
+        ? sender.url
+        : String(p.url || "").trim();
+      const password = typeof p.password === "string" ? p.password : "";
+      const username = String(p.username || "").trim();
+      if (!password || !/^https?:\/\//i.test(url)) {
+        return { ok: true, data: { mode: "ignored" } };
+      }
+      const host = normalizeHost(url, p.site || "");
+      if (!host || isNeverSaveHost(host)) {
+        return { ok: true, data: { mode: "ignored" } };
+      }
+      if (sender && sender.url && /^https?:\/\//i.test(sender.url)) {
+        const senderHost = normalizeHost(sender.url, "");
+        if (!hostsMatch(host, senderHost)) {
+          return { ok: true, data: { mode: "ignored" } };
+        }
+      }
+      const site = host;
+      let st = { exists: false, unlocked: false };
+      try {
+        st = await callVaultNative("vault_status", {});
+      } catch (_) {}
+      if (st && st.unlocked) {
+        let matches = [];
+        try {
+          matches = await callVaultNative("cred_match_url", { url });
+        } catch (_) {}
+        const sameUser = Array.isArray(matches)
+          ? matches.find((m) => String(m.username || "").trim().toLowerCase() === username.toLowerCase())
+          : null;
+        if (sameUser) {
+          try {
+            const secret = await callVaultNative("cred_reveal", { id: sameUser.id });
+            if (secret && secret.password === password) {
+              return { ok: true, data: { mode: "exists" } };
+            }
+          } catch (_) {}
+          const rec = setPendingCredential({ site, url, host, username, password, mode: "update", existingId: sameUser.id });
+          return { ok: true, data: { mode: "update", id: rec.id, site: rec.site, host: rec.host, username: rec.username, vaultExists: true } };
+        }
+        const rec = setPendingCredential({ site, url, host, username, password, mode: "save", existingId: "" });
+        return { ok: true, data: { mode: "save", id: rec.id, site: rec.site, host: rec.host, username: rec.username, vaultExists: true } };
+      }
+      const vaultExists = Boolean(st && st.exists);
+      const lockedMode = vaultExists ? "vault_locked" : "vault_missing";
+      const rec = setPendingCredential({ site, url, host, username, password, mode: lockedMode, existingId: "" });
+      return { ok: true, data: { mode: lockedMode, id: rec.id, site: rec.site, host: rec.host, username: rec.username, vaultExists } };
+    }
+    if (msg.type === "cred_match_current_page") {
+      if (sender && typeof sender.frameId === "number" && sender.frameId !== 0) {
+        return { ok: true, data: { state: "ignored", items: [] } };
+      }
+      const p = msg.payload || {};
+      const pageUrl = (sender && sender.url && /^https?:\/\//i.test(sender.url))
+        ? sender.url
+        : String(p.url || "").trim();
+      if (!/^https?:\/\//i.test(pageUrl)) {
+        return { ok: true, data: { state: "ignored", items: [] } };
+      }
+      let st = { exists: false, unlocked: false };
+      try {
+        st = await callVaultNative("vault_status", {});
+      } catch (_) {}
+      if (!st || !st.unlocked) {
+        return { ok: true, data: { state: st && st.exists ? "locked" : "missing", items: [] } };
+      }
+      const list = await callVaultNative("cred_match_url", { url: pageUrl });
+      const safeItems = (Array.isArray(list) ? list : []).map((c) => ({
+        id: c.id,
+        site: c.site || "",
+        username: c.username || "",
+        has_totp: Boolean(c.has_totp)
+      }));
+      return { ok: true, data: { state: "matches", items: safeItems } };
+    }
+    if (msg.type === "cred_fill_by_id") {
+      if (!sender || !sender.tab || typeof sender.tab.id !== "number" || sender.frameId !== 0) {
+        return { ok: false, error: "Invalid tab context" };
+      }
+      const pageUrl = sender.url || "";
+      if (!/^https?:\/\//i.test(pageUrl)) {
+        return { ok: false, error: "Unsupported page" };
+      }
+      const id = String((msg.payload && msg.payload.id) || "");
+      if (!id) {
+        return { ok: false, error: "Missing credential id" };
+      }
+      const matches = await callVaultNative("cred_match_url", { url: pageUrl });
+      const matched = Array.isArray(matches) ? matches.find((c) => c.id === id) : null;
+      if (!matched) {
+        return { ok: false, error: "Domain mismatch" };
+      }
+      const secret = await callVaultNative("cred_reveal", { id });
+      await browser.tabs.sendMessage(sender.tab.id, {
+        type: "zerion_fill_form",
+        username: secret.username || "",
+        password: secret.password || ""
+      });
+      return { ok: true, data: { filled: true, id, has_totp: Boolean(secret.totp_secret) } };
+    }
+    if (msg.type === "cred_copy_totp_by_id") {
+      if (!sender || !sender.tab || typeof sender.tab.id !== "number" || sender.frameId !== 0) {
+        return { ok: false, error: "Invalid tab context" };
+      }
+      const pageUrl = sender.url || "";
+      const id = String((msg.payload && msg.payload.id) || "");
+      if (!/^https?:\/\//i.test(pageUrl) || !id) {
+        return { ok: false, error: "Invalid request" };
+      }
+      const matches = await callVaultNative("cred_match_url", { url: pageUrl });
+      const matched = Array.isArray(matches) ? matches.find((c) => c.id === id) : null;
+      if (!matched) {
+        return { ok: false, error: "Domain mismatch" };
+      }
+      const data = await callVaultNative("cred_copy_secret", { id, field: "totp" });
+      return { ok: true, data };
+    }
+    if (msg.type === "cred_pending_get") {
+      if (!pendingCredential) {
+        return { ok: true, data: null };
+      }
+      let st = { exists: false, unlocked: false };
+      try {
+        st = await callVaultNative("vault_status", {});
+      } catch (_) {}
+      return { ok: true, data: pendingPublicMeta(st) };
+    }
+    if (msg.type === "cred_pending_save") {
+      if (!pendingCredential) {
+        return { ok: false, error: "No pending login" };
+      }
+      const p = msg.payload || {};
+      const finalUser = typeof p.username === "string" ? p.username.trim() : pendingCredential.username;
+      let existingId = pendingCredential.existingId || "";
+      let preserve = { totp_secret: "", notes: "", category: "General", favorite: false };
+      if (!existingId) {
+        try {
+          const matches = await callVaultNative("cred_match_url", { url: pendingCredential.url });
+          const sameUser = Array.isArray(matches)
+            ? matches.find((m) => String(m.username || "").trim().toLowerCase() === finalUser.toLowerCase())
+            : null;
+          if (sameUser) {
+            existingId = sameUser.id;
+          }
+        } catch (_) {}
+      }
+      if (existingId) {
+        try {
+          const matches = await callVaultNative("cred_match_url", { url: pendingCredential.url });
+          const target = Array.isArray(matches) ? matches.find((m) => m.id === existingId) : null;
+          if (target) {
+            preserve.category = target.category || "General";
+            preserve.favorite = Boolean(target.favorite);
+            preserve.notes = target.notes || "";
+          }
+          const secret = await callVaultNative("cred_reveal", { id: existingId });
+          if (secret && secret.totp_secret) {
+            preserve.totp_secret = secret.totp_secret;
+          }
+        } catch (_) {}
+      }
+      const list = await callVaultNative("cred_save", {
+        id: existingId || undefined,
+        site: pendingCredential.site,
+        url: pendingCredential.url,
+        username: finalUser,
+        password: pendingCredential.password,
+        totp_secret: preserve.totp_secret,
+        notes: preserve.notes,
+        category: preserve.category,
+        favorite: preserve.favorite
+      });
+      clearPendingCredential();
+      return { ok: true, data: { saved: true, list } };
+    }
+    if (msg.type === "cred_pending_dismiss") {
+      clearPendingCredential();
+      return { ok: true, data: { dismissed: true } };
+    }
+    if (msg.type === "cred_never_save") {
+      const p = msg.payload || {};
+      const host = normalizeHost(p.url || "", p.host || (pendingCredential ? pendingCredential.host : ""));
+      if (host && !neverSaveDomains.includes(host)) {
+        neverSaveDomains.push(host);
+        neverSaveDomains.sort();
+        await persistNeverSave();
+      }
+      if (pendingCredential && host && pendingCredential.host === host) {
+        clearPendingCredential();
+      }
+      return { ok: true, data: [...neverSaveDomains] };
+    }
+    if (msg.type === "cred_never_list") {
+      return { ok: true, data: [...neverSaveDomains] };
+    }
+    if (msg.type === "cred_never_remove") {
+      const host = normalizeHost("", (msg.payload && msg.payload.host) || "");
+      neverSaveDomains = neverSaveDomains.filter((d) => d !== host);
+      await persistNeverSave();
+      return { ok: true, data: [...neverSaveDomains] };
+    }
+    if (msg.type === "cred_suggest_password") {
+      const data = await callVaultNative("cred_generate", {
+        length: 24,
+        uppercase: true,
+        lowercase: true,
+        digits: true,
+        symbols: true,
+        passphrase_mode: false,
+        word_count: 6
+      });
+      return { ok: true, data };
+    }
+    if (msg.type === "open_vault_pending") {
+      if (browser.zerionNetwork && browser.zerionNetwork.openSettings) {
+        const opened = await browser.zerionNetwork.openSettings("vault");
+        return { ok: Boolean(opened), data: Boolean(opened) };
+      }
+      return { ok: false, error: "Could not open Settings" };
+    }
+    if (msg.type === "default_browser_get") {
+      if (browser.zerionNetwork && browser.zerionNetwork.getDefaultBrowserState) {
+        const data = await browser.zerionNetwork.getDefaultBrowserState();
+        return { ok: true, data };
+      }
+      return { ok: true, data: { isDefault: false, dismissed: true, canCheck: false } };
+    }
+    if (msg.type === "default_browser_set") {
+      if (browser.zerionNetwork && browser.zerionNetwork.setDefaultBrowser) {
+        const data = await browser.zerionNetwork.setDefaultBrowser();
+        return { ok: true, data };
+      }
+      return { ok: false, error: "Unavailable" };
+    }
+    if (msg.type === "default_browser_dismiss") {
+      if (browser.zerionNetwork && browser.zerionNetwork.dismissDefaultBrowserPrompt) {
+        const data = await browser.zerionNetwork.dismissDefaultBrowserPrompt();
+        return { ok: true, data };
+      }
+      return { ok: true, data: true };
     }
     if (msg.type === "autofill_active_tab") {
       const data = await autofillActiveTab(msg.id);
@@ -559,6 +912,12 @@ async function dispatchRequest(msg) {
           posture = await browser.zerionNetwork.getEnginePosture();
         } catch (_) {}
       }
+      let defaultBrowser = { isDefault: false, dismissed: true, canCheck: false };
+      if (browser.zerionNetwork && browser.zerionNetwork.getDefaultBrowserState) {
+        try {
+          defaultBrowser = await browser.zerionNetwork.getDefaultBrowserState();
+        } catch (_) {}
+      }
       return {
         ok: true,
         data: {
@@ -567,7 +926,9 @@ async function dispatchRequest(msg) {
           lockoutReason,
           tunnelIp: (lastVpnProbe && lastVpnProbe.tunnel_ip) || "",
           posture,
-          vault
+          vault,
+          defaultBrowser,
+          pendingCount: pendingCredential ? 1 : 0
         }
       };
     }
@@ -577,7 +938,7 @@ async function dispatchRequest(msg) {
   }
 }
 
-browser.runtime.onMessage.addListener((msg) => dispatchRequest(msg));
+browser.runtime.onMessage.addListener((msg, sender) => dispatchRequest(msg, sender));
 
 if (browser.zerionNetwork && browser.zerionNetwork.onBridgeRequest) {
   browser.zerionNetwork.onBridgeRequest.addListener(async (req) => {
@@ -686,9 +1047,14 @@ if (browser.runtime.onStartup) {
   setTimeout(() => { pinToolbarWidgets().catch(() => {}); }, 1500);
   setTimeout(() => { pinToolbarWidgets().catch(() => {}); }, 5000);
   try {
-    const saved = await browser.storage.local.get(POLICY_KEY);
+    const saved = await browser.storage.local.get([POLICY_KEY, NEVER_SAVE_KEY]);
     if (saved && saved[POLICY_KEY]) {
       currentPolicy = { ...DEFAULT_POLICY, ...saved[POLICY_KEY] };
+    }
+    if (saved && Array.isArray(saved[NEVER_SAVE_KEY])) {
+      neverSaveDomains = saved[NEVER_SAVE_KEY]
+        .map((x) => normalizeHost("", x))
+        .filter(Boolean);
     }
   } catch (_) {}
   try {

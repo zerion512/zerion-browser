@@ -84,6 +84,69 @@ document.getElementById("openVaultTile").addEventListener("click", () => openSet
 document.getElementById("vaultDockBtn").addEventListener("click", () => openSettings("vault"));
 document.getElementById("openSettingsTile").addEventListener("click", () => openSettings(""));
 
+let sessionDismissedDefault = false;
+
+function applyDefaultBrowserCard(st) {
+  const card = document.getElementById("defaultBrowserCard");
+  if (!card) {
+    return;
+  }
+  const show = Boolean(st && st.canCheck && !st.isDefault && !st.dismissed && !sessionDismissedDefault);
+  card.classList.toggle("hidden", !show);
+}
+
+async function refreshDefaultBrowserState() {
+  try {
+    const res = await browser.runtime.sendMessage({ type: "default_browser_get" });
+    if (res && res.ok) {
+      applyDefaultBrowserCard(res.data);
+    }
+  } catch (_) {}
+}
+
+const defaultYesBtn = document.getElementById("defaultYesBtn");
+const defaultLaterBtn = document.getElementById("defaultLaterBtn");
+const defaultNeverBtn = document.getElementById("defaultNeverBtn");
+
+if (defaultYesBtn) {
+  defaultYesBtn.addEventListener("click", async () => {
+    defaultYesBtn.disabled = true;
+    try {
+      await browser.runtime.sendMessage({ type: "default_browser_set" });
+    } catch (_) {}
+    setTimeout(() => {
+      defaultYesBtn.disabled = false;
+      refreshDefaultBrowserState();
+    }, 600);
+  });
+}
+
+if (defaultLaterBtn) {
+  defaultLaterBtn.addEventListener("click", () => {
+    sessionDismissedDefault = true;
+    applyDefaultBrowserCard(null);
+  });
+}
+
+if (defaultNeverBtn) {
+  defaultNeverBtn.addEventListener("click", async () => {
+    sessionDismissedDefault = true;
+    applyDefaultBrowserCard(null);
+    try {
+      await browser.runtime.sendMessage({ type: "default_browser_dismiss" });
+    } catch (_) {}
+  });
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    refreshDefaultBrowserState();
+  }
+});
+window.addEventListener("focus", () => {
+  refreshDefaultBrowserState();
+});
+
 (async () => {
   try {
     const res = await browser.runtime.sendMessage({ type: "newtab_summary" });
@@ -115,5 +178,6 @@ document.getElementById("openSettingsTile").addEventListener("click", () => open
         ? t("vault_locked_pill", "Vault locked")
         : t("vault_ready_pill", "Vault ready");
     }
+    applyDefaultBrowserCard(d.defaultBrowser);
   } catch (_) {}
 })();

@@ -1,9 +1,9 @@
 param(
-    [string]$Version = "4.0.0",
-    [string]$Tag = "v4.0.0",
+    [string]$Version = "4.0.6",
+    [string]$Tag = "v4.0.6",
     [string]$Repo = "zerion512/zerion-browser",
     [string]$OfflineKey = "$env:USERPROFILE\.zerion-signing-offline\zerion-release-ed25519.key",
-    [string]$Notes = "Zerion 4.0.0 for Windows x64."
+    [string]$Notes = "Zerion 4.0.6 for Windows x64."
 )
 
 $ErrorActionPreference = "Stop"

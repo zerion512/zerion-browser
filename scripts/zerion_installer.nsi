@@ -8,12 +8,12 @@ InstallDirRegKey HKCU "Software\Zerion" "InstallDir"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
-VIProductVersion "4.0.0.0"
+VIProductVersion "4.0.6.0"
 VIAddVersionKey "ProductName" "Zerion"
 VIAddVersionKey "CompanyName" "Zerion"
 VIAddVersionKey "FileDescription" "Zerion Setup"
-VIAddVersionKey "FileVersion" "4.0.0.0"
-VIAddVersionKey "ProductVersion" "4.0.0"
+VIAddVersionKey "FileVersion" "4.0.6.0"
+VIAddVersionKey "ProductVersion" "4.0.6"
 VIAddVersionKey "LegalCopyright" "Zerion"
 
 !define MUI_ICON "${ICON_FILE}"
@@ -49,7 +49,7 @@ Section "Zerion" SecMain
 
   WriteRegStr HKCU "Software\Zerion" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Zerion" "DisplayName" "Zerion"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Zerion" "DisplayVersion" "4.0.0"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Zerion" "DisplayVersion" "4.0.6"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Zerion" "Publisher" "Zerion"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Zerion" "DisplayIcon" "$INSTDIR\zerion.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Zerion" "UninstallString" "$INSTDIR\Uninstall.exe"

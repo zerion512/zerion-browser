@@ -286,7 +286,104 @@ const STRINGS = {
     themeImported: "Theme imported.",
     themeInvalid: "Invalid theme file.",
     bgSaved: "Image saved.",
-    bgTooBig: "Image invalid or too large."
+    bgTooBig: "Image invalid or too large.",
+    defaultBrowserTitle: "Make Zerion your default browser?",
+    defaultBrowserSubNotDefault: "Opens Windows Settings so you can select Zerion.",
+    defaultBrowserSubDefault: "Zerion is your default browser.",
+    defaultBrowserBtn: "Set as default",
+    defaultBrowserActive: "Default active",
+    tabLogins: "Logins",
+    tabSecurity: "Security & USB",
+    tabBackup: "Backup",
+    tabTools: "Tools",
+    pendingSaveTitle: "Do you want to save this password?",
+    pendingUpdateTitle: "Update saved password?",
+    pendingUnlockHint: "To save this password, please open your vault.",
+    pendingMissingHint: "To save this password, please create a vault first.",
+    overviewStorage: "Storage",
+    overviewEncrypted: "AES / Argon2id",
+    overviewRam: "RAM only",
+    overviewUsb: "USB Key",
+    overviewBound: "Bound",
+    overviewUnbound: "Not bound",
+    overview2fa: "2FA Protected",
+    usbStep1: "1. Plug in USB drive",
+    usbStep2: "2. Create key file (zerion.key)",
+    usbStep3: "3. Protect vault with USB key",
+    usbBackupNote: "Keep a backup copy of zerion.key. Without both zerion.key and your passphrase, the vault cannot be opened.",
+    usbConfirmPass: "Confirm passphrase",
+    confirmDelete: "Confirm?",
+    veryStrongLbl: "Very strong",
+    createHint: "Choose a strong master passphrase (at least 8 characters).",
+    updateBtn: "Update",
+    dismissBtn: "Dismiss",
+    newLoginBtn: "+ New",
+    editLoginTitle: "Edit login",
+    urlLabel: "URL",
+    categoryLabel: "Category",
+    notesLabel: "Notes",
+    favoriteLabel: "Favorite",
+    allCategories: "All",
+    favOnly: "Favorites",
+    userBtn: "User",
+    pwBtn: "PW",
+    userCopied: "Username copied.",
+    editBtn: "Edit",
+    cancelBtn: "Cancel",
+    strongLbl: "Strong",
+    fairLbl: "Fair",
+    weakLbl: "Weak",
+    reusedLbl: "Reused",
+    commonLbl: "Common",
+    usbCardTitle: "USB hardware key",
+    usbBound: "Vault bound to USB",
+    usbNotBound: "Not bound to USB",
+    usbRamWarn: "Save a vault first to bind a USB key.",
+    usbNoDrive: "No USB drive detected.",
+    usbKeyReady: "zerion.key ready",
+    usbNoKey: "No key yet",
+    usbRemovable: "Removable",
+    usbExternal: "USB drive",
+    usbRefresh: "Refresh",
+    usbCreateKey: "Create USB key",
+    usbKeyCreated: "USB key created.",
+    usbOverwrite: "Replace existing key",
+    usbBindBtn: "Bind Vault to USB",
+    usbUnbindBtn: "Remove USB binding",
+    usbBoundOk: "Vault bound to USB key.",
+    usbUnboundOk: "USB binding removed.",
+    usbPassPlaceholder: "Master passphrase (min 8 chars)",
+    usbNeedKeyFirst: "Create a USB key on your drive first.",
+    rekeyTitle: "Master passphrase",
+    newPass: "New passphrase",
+    confirmPass: "Confirm passphrase",
+    keepUsb: "Keep USB key binding",
+    rekeyBtn: "Change passphrase",
+    rekeyOk: "Passphrase updated.",
+    passMismatch: "Passphrases do not match.",
+    settingsTitle: "Vault settings",
+    autoLockMin: "Auto-lock (minutes, 0 = never)",
+    clipSecs: "Clipboard clear (seconds)",
+    saveSettings: "Save settings",
+    settingsSaved: "Settings saved.",
+    neverTitle: "Never-save websites",
+    neverEmpty: "No blocked websites.",
+    removeBtn: "Remove",
+    backupExportTitle: "Encrypted backup export",
+    backupImportTitle: "Encrypted backup import",
+    backupPass: "Backup passphrase (min 8 chars)",
+    exportBackup: "Export backup",
+    importBackup: "Import backup",
+    backupExported: "Backup downloaded.",
+    backupImported: "Imported",
+    csvTitle: "Import CSV",
+    csvSub: "Supports Chrome, Firefox, Bitwarden, KeePass.",
+    csvOverwrite: "Overwrite matching logins",
+    importCsv: "Import CSV",
+    csvDone: "CSV imported",
+    lenLabel: "Length",
+    copyOut: "Copy",
+    passShortErr: "Use at least 8 characters."
   },
   de: {
     navVault: "Passwort-Tresor",
@@ -395,7 +492,104 @@ const STRINGS = {
     themeImported: "Theme importiert.",
     themeInvalid: "Ungültige Theme-Datei.",
     bgSaved: "Bild gespeichert.",
-    bgTooBig: "Bild ungültig oder zu groß."
+    bgTooBig: "Bild ungültig oder zu groß.",
+    defaultBrowserTitle: "Möchtest du Zerion als Standardbrowser festlegen?",
+    defaultBrowserSubNotDefault: "Öffnet die Windows-Einstellungen, damit du Zerion auswählen kannst.",
+    defaultBrowserSubDefault: "Zerion ist dein Standardbrowser.",
+    defaultBrowserBtn: "Als Standard festlegen",
+    defaultBrowserActive: "Standard aktiv",
+    tabLogins: "Logins",
+    tabSecurity: "Sicherheit & USB",
+    tabBackup: "Backup",
+    tabTools: "Werkzeuge",
+    pendingSaveTitle: "Möchtest du dieses Passwort speichern?",
+    pendingUpdateTitle: "Gespeichertes Passwort aktualisieren?",
+    pendingUnlockHint: "Bitte öffne deinen Tresor, um dieses Passwort zu speichern.",
+    pendingMissingHint: "Bitte erstelle zuerst einen Tresor, um dieses Passwort zu speichern.",
+    overviewStorage: "Speicher",
+    overviewEncrypted: "AES / Argon2id",
+    overviewRam: "Nur RAM",
+    overviewUsb: "USB-Key",
+    overviewBound: "Gebunden",
+    overviewUnbound: "Nicht gebunden",
+    overview2fa: "2FA geschützt",
+    usbStep1: "1. USB-Stick einstecken",
+    usbStep2: "2. Schlüsseldatei erstellen (zerion.key)",
+    usbStep3: "3. Tresor an USB-Key binden",
+    usbBackupNote: "Bewahre eine Kopie von zerion.key sicher auf. Ohne zerion.key und dein Passwort lässt sich der Tresor nicht öffnen.",
+    usbConfirmPass: "Passwort bestätigen",
+    confirmDelete: "Sicher?",
+    veryStrongLbl: "Sehr stark",
+    createHint: "Wähle ein starkes Master-Passwort (mind. 8 Zeichen).",
+    updateBtn: "Aktualisieren",
+    dismissBtn: "Schließen",
+    newLoginBtn: "+ Neu",
+    editLoginTitle: "Login bearbeiten",
+    urlLabel: "URL",
+    categoryLabel: "Kategorie",
+    notesLabel: "Notizen",
+    favoriteLabel: "Favorit",
+    allCategories: "Alle",
+    favOnly: "Favoriten",
+    userBtn: "User",
+    pwBtn: "PW",
+    userCopied: "Benutzername kopiert.",
+    editBtn: "Bearbeiten",
+    cancelBtn: "Abbrechen",
+    strongLbl: "Stark",
+    fairLbl: "Mittel",
+    weakLbl: "Schwach",
+    reusedLbl: "Doppelt",
+    commonLbl: "Häufig",
+    usbCardTitle: "USB-Hardware-Key",
+    usbBound: "Tresor mit USB verknüpft",
+    usbNotBound: "Nicht mit USB verknüpft",
+    usbRamWarn: "Für USB-Bindung erst einen Tresor speichern.",
+    usbNoDrive: "Kein USB-Stick erkannt.",
+    usbKeyReady: "zerion.key bereit",
+    usbNoKey: "Noch kein Key",
+    usbRemovable: "Wechseldatenträger",
+    usbExternal: "USB-Laufwerk",
+    usbRefresh: "Aktualisieren",
+    usbCreateKey: "USB-Key erstellen",
+    usbKeyCreated: "USB-Key erstellt.",
+    usbOverwrite: "Vorhandenen Key ersetzen",
+    usbBindBtn: "Tresor an USB binden",
+    usbUnbindBtn: "USB-Bindung lösen",
+    usbBoundOk: "Tresor an USB-Key gebunden.",
+    usbUnboundOk: "USB-Bindung gelöst.",
+    usbPassPlaceholder: "Master-Passwort (mind. 8 Zeichen)",
+    usbNeedKeyFirst: "Erstelle zuerst einen USB-Key auf deinem Stick.",
+    rekeyTitle: "Master-Passwort ändern",
+    newPass: "Neues Passwort",
+    confirmPass: "Passwort bestätigen",
+    keepUsb: "USB-Key-Bindung behalten",
+    rekeyBtn: "Passwort ändern",
+    rekeyOk: "Passwort aktualisiert.",
+    passMismatch: "Passwörter stimmen nicht überein.",
+    settingsTitle: "Tresor-Einstellungen",
+    autoLockMin: "Auto-Sperre (Minuten, 0 = nie)",
+    clipSecs: "Zwischenablage leeren (Sekunden)",
+    saveSettings: "Speichern",
+    settingsSaved: "Gespeichert.",
+    neverTitle: "Nie speichern",
+    neverEmpty: "Keine gesperrten Seiten.",
+    removeBtn: "Entfernen",
+    backupExportTitle: "Verschlüsseltes Backup exportieren",
+    backupImportTitle: "Verschlüsseltes Backup importieren",
+    backupPass: "Backup-Passwort (mind. 8 Zeichen)",
+    exportBackup: "Backup exportieren",
+    importBackup: "Backup importieren",
+    backupExported: "Backup gespeichert.",
+    backupImported: "Importiert",
+    csvTitle: "CSV importieren",
+    csvSub: "Chrome, Firefox, Bitwarden, KeePass.",
+    csvOverwrite: "Vorhandene Logins überschreiben",
+    importCsv: "CSV importieren",
+    csvDone: "CSV importiert",
+    lenLabel: "Länge",
+    copyOut: "Kopieren",
+    passShortErr: "Mindestens 8 Zeichen eingeben."
   }
 };
 
@@ -946,42 +1140,505 @@ let vaultCreds = [];
 let vaultUI = null;
 let aboutUI = null;
 let studioUI = null;
+let defaultBrowserUI = null;
 let lastVaultState = null;
+let lastUsbStatus = null;
+let pendingLogin = null;
+let neverDomains = [];
+let activeVaultTab = "logins";
+let vaultActiveFlag = false;
+let editingCredId = "";
+let favOnlyFilter = false;
+const totpCache = new Map();
+let totpTimer = null;
 let activeThemeCfg = readStoredTheme();
 let activeBgData = "";
 let themeSaveTimer = null;
 
-function renderVaultEntries(query = "") {
+const VAULT_CATEGORIES = ["General", "Email", "Social", "Finance", "Work", "Dev", "Shopping"];
+
+function stopTotpTimer() {
+  if (totpTimer) {
+    clearInterval(totpTimer);
+    totpTimer = null;
+  }
+}
+
+async function fetchTotpForVisible() {
+  if (!vaultActiveFlag || activeVaultTab !== "logins" || !lastVaultState || !lastVaultState.unlocked) {
+    return;
+  }
+  const withTotp = vaultCreds.filter((c) => c.has_totp);
+  if (!withTotp.length) {
+    return;
+  }
+  let changed = false;
+  for (const c of withTotp) {
+    const cached = totpCache.get(c.id);
+    if (cached) {
+      const elapsed = Math.floor((Date.now() - cached.fetchedAt) / 1000);
+      if (cached.remaining_secs - elapsed > 1) {
+        continue;
+      }
+    }
+    try {
+      const res = await bridgeCall("native", "cred_totp", { id: c.id });
+      if (res && res.code) {
+        totpCache.set(c.id, {
+          code: res.code,
+          remaining_secs: Number(res.remaining_secs || 30),
+          fetchedAt: Date.now()
+        });
+        changed = true;
+      }
+    } catch (_) {}
+  }
+  if (changed) {
+    renderVaultEntries();
+  }
+}
+
+function updateTotpCountdowns() {
+  if (!vaultUI || !vaultActiveFlag || activeVaultTab !== "logins" || !lastVaultState || !lastVaultState.unlocked) {
+    return;
+  }
+  let needRefetch = false;
+  for (const chip of vaultUI.entriesBox.querySelectorAll("[data-totp-id]")) {
+    const id = chip.getAttribute("data-totp-id");
+    const cached = totpCache.get(id);
+    if (!cached) {
+      needRefetch = true;
+      continue;
+    }
+    const left = cached.remaining_secs - Math.floor((Date.now() - cached.fetchedAt) / 1000);
+    if (left <= 0) {
+      needRefetch = true;
+      chip.textContent = cached.code.slice(0, 3) + " " + cached.code.slice(3) + " \u00b7 ...";
+    } else {
+      chip.textContent = cached.code.slice(0, 3) + " " + cached.code.slice(3) + " \u00b7 " + left + "s";
+    }
+  }
+  if (needRefetch) {
+    fetchTotpForVisible().catch(() => {});
+  }
+}
+
+function startTotpTimer() {
+  stopTotpTimer();
+  if (!vaultActiveFlag || activeVaultTab !== "logins" || !lastVaultState || !lastVaultState.unlocked) {
+    return;
+  }
+  fetchTotpForVisible().catch(() => {});
+  totpTimer = setInterval(updateTotpCountdowns, 1000);
+}
+
+function calcPwStrength(pw) {
+  const s = String(pw || "");
+  if (!s) {
+    return { pct: 0, lbl: "", weak: false };
+  }
+  let score = Math.min(60, s.length * 4);
+  if (/[a-z]/.test(s)) { score += 10; }
+  if (/[A-Z]/.test(s)) { score += 10; }
+  if (/[0-9]/.test(s)) { score += 10; }
+  if (/[^a-zA-Z0-9]/.test(s)) { score += 10; }
+  const pct = Math.min(100, score);
+  if (s.length < 8 || pct < 45) {
+    return { pct: Math.max(15, pct), lbl: t("weakLbl"), weak: true };
+  }
+  if (pct < 70) {
+    return { pct, lbl: t("fairLbl"), weak: false };
+  }
+  if (pct < 90) {
+    return { pct, lbl: t("strongLbl"), weak: false };
+  }
+  return { pct: 100, lbl: t("veryStrongLbl"), weak: false };
+}
+
+function updateOverviewBar() {
+  if (!vaultUI || !vaultUI.overviewStorageVal) {
+    return;
+  }
+  const vs = lastVaultState;
+  vaultUI.overviewStorageVal.textContent = vs && vs.ram_only ? t("overviewRam") : t("overviewEncrypted");
+  vaultUI.overviewUsbVal.textContent = vs && vs.keyfile_bound ? t("overviewBound") : t("overviewUnbound");
+  const total = vaultCreds.length;
+  const with2fa = vaultCreds.filter((c) => c.has_totp).length;
+  vaultUI.overview2faVal.textContent = `${with2fa} / ${total}`;
+}
+
+function renderPendingBar(container, unlocked) {
+  container.textContent = "";
+  if (!pendingLogin) {
+    container.classList.add("zv-hidden");
+    return;
+  }
+  container.classList.remove("zv-hidden");
+  const info = h("div", { className: "zv-pending-info" });
+  info.appendChild(
+    h(
+      "div",
+      { className: "zv-entry-site" },
+      pendingLogin.mode === "update" ? t("pendingUpdateTitle") : t("pendingSaveTitle")
+    )
+  );
+  const lockedMsg = pendingLogin.mode === "vault_missing"
+    ? t("pendingMissingHint")
+    : t("pendingUnlockHint");
+  info.appendChild(
+    h(
+      "div",
+      { className: "zv-entry-user" },
+      (pendingLogin.host || pendingLogin.site || "") +
+        (pendingLogin.username ? " \u00b7 " + pendingLogin.username : "") +
+        (!unlocked ? " \u2014 " + lockedMsg : "")
+    )
+  );
+  container.appendChild(info);
+
+  const acts = h("div", { className: "zv-row" });
+  if (unlocked) {
+    const userInp = h("input", {
+      className: "zv-input",
+      type: "text",
+      placeholder: t("user")
+    });
+    userInp.value = pendingLogin.username || "";
+    userInp.style.width = "160px";
+    const saveBtn = h(
+      "button",
+      { className: "zv-btn small", type: "button" },
+      pendingLogin.mode === "update" ? t("updateBtn") : t("save")
+    );
+    saveBtn.addEventListener("click", async () => {
+      saveBtn.disabled = true;
+      try {
+        await bridgeCall("cred_pending_save", "", { username: userInp.value.trim() });
+        pendingLogin = null;
+        await refreshVaultPane();
+        setVaultStatus(t("saved"), "ok");
+      } catch (e) {
+        setVaultStatus(e.message, "err");
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+    acts.appendChild(userInp);
+    acts.appendChild(saveBtn);
+  }
+  const dismissBtn = h("button", { className: "zv-btn secondary small", type: "button" }, t("dismissBtn"));
+  dismissBtn.addEventListener("click", async () => {
+    try {
+      await bridgeCall("cred_pending_dismiss", "", {});
+    } catch (_) {}
+    pendingLogin = null;
+    renderPendingBar(vaultUI.lockedPending, false);
+    renderPendingBar(vaultUI.unlockedPending, true);
+  });
+  acts.appendChild(dismissBtn);
+  container.appendChild(acts);
+}
+
+function renderUsbStatusBar() {
+  if (!vaultUI) {
+    return;
+  }
+  const st = lastUsbStatus;
+  vaultUI.lockedUsbBar.textContent = "";
+  const info = h("span");
+  if (st && st.drive_infos && st.drive_infos.length) {
+    const first = st.drive_infos.find((d) => d.has_key) || st.drive_infos[0];
+    const lbl = first.label ? ` (${first.label})` : "";
+    info.appendChild(document.createTextNode("USB: "));
+    info.appendChild(h("strong", {}, first.root + lbl));
+    info.appendChild(document.createTextNode(" \u2014 " + (first.has_key ? t("usbKeyReady") : t("usbNoKey"))));
+    if (st.found) {
+      vaultUI.usbCheck.checked = true;
+    }
+  } else {
+    info.textContent = t("usbNoDrive");
+  }
+  vaultUI.lockedUsbBar.appendChild(info);
+
+  const acts = h("div", { className: "zv-row" });
+  if (st && st.drive_infos && st.drive_infos.length && !st.found) {
+    const mkBtn = h("button", { type: "button", className: "zv-btn secondary small" }, t("usbCreateKey"));
+    mkBtn.addEventListener("click", async () => {
+      mkBtn.disabled = true;
+      try {
+        lastUsbStatus = await bridgeCall("native", "usb_create", {
+          drive: st.drive_infos[0].root,
+          overwrite: false
+        });
+        vaultUI.usbCheck.checked = Boolean(lastUsbStatus && lastUsbStatus.found);
+        renderUsbStatusBar();
+        renderSecurityUsbTab();
+        setVaultStatus(t("usbKeyCreated"), "ok");
+      } catch (e) {
+        setVaultStatus(e.message, "err");
+      } finally {
+        mkBtn.disabled = false;
+      }
+    });
+    acts.appendChild(mkBtn);
+  }
+  const rfBtn = h("button", { type: "button", className: "zv-btn secondary small" }, t("usbRefresh"));
+  rfBtn.addEventListener("click", async () => {
+    try {
+      lastUsbStatus = await bridgeCall("native", "usb_status", {});
+      renderUsbStatusBar();
+      renderSecurityUsbTab();
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    }
+  });
+  acts.appendChild(rfBtn);
+  vaultUI.lockedUsbBar.appendChild(acts);
+}
+
+function renderSecurityUsbTab() {
+  if (!vaultUI) {
+    return;
+  }
+  const vs = lastVaultState;
+  const st = lastUsbStatus;
+  if (vs && vs.ram_only) {
+    vaultUI.usbBindState.textContent = t("usbRamWarn");
+    vaultUI.usbBindBtn.disabled = true;
+    vaultUI.usbUnbindBtn.disabled = true;
+    vaultUI.rekeyBtn.disabled = true;
+  } else {
+    vaultUI.usbBindState.textContent = vs && vs.keyfile_bound ? t("usbBound") : t("usbNotBound");
+    vaultUI.usbBindBtn.disabled = !(st && st.drive_infos && st.drive_infos.length);
+    vaultUI.usbUnbindBtn.disabled = !(vs && vs.keyfile_bound);
+    vaultUI.rekeyBtn.disabled = false;
+    vaultUI.rekeyKeepUsb.checked = Boolean(vs && vs.keyfile_bound);
+  }
+
+  vaultUI.usbDriveList.textContent = "";
+  vaultUI.usbDriveSelect.textContent = "";
+  if (!st || !st.drive_infos || !st.drive_infos.length) {
+    vaultUI.usbDriveList.appendChild(h("div", { className: "zv-drive-item" }, t("usbNoDrive")));
+    vaultUI.usbDriveSelect.disabled = true;
+    vaultUI.usbCreateBtn.disabled = true;
+  } else {
+    vaultUI.usbDriveSelect.disabled = false;
+    vaultUI.usbCreateBtn.disabled = false;
+    for (const d of st.drive_infos) {
+      const optLabel = d.root + (d.label ? ` (${d.label})` : "");
+      vaultUI.usbDriveSelect.appendChild(h("option", { value: d.root }, optLabel));
+      const row = h("div", { className: "zv-drive-item" });
+      const left = h("span");
+      left.appendChild(h("strong", {}, optLabel));
+      left.appendChild(
+        document.createTextNode(
+          " \u00b7 " + (d.is_removable ? t("usbRemovable") : t("usbExternal"))
+        )
+      );
+      row.appendChild(left);
+      row.appendChild(
+        h("span", { className: "zv-pill" }, d.has_key ? t("usbKeyReady") : t("usbNoKey"))
+      );
+      vaultUI.usbDriveList.appendChild(row);
+    }
+  }
+
+  vaultUI.neverList.textContent = "";
+  if (!neverDomains.length) {
+    vaultUI.neverList.appendChild(h("div", { className: "zv-meta-line" }, t("neverEmpty")));
+  } else {
+    for (const d of neverDomains) {
+      const row = h("div", { className: "zv-never-item" });
+      row.appendChild(h("span", { className: "zv-mono" }, d));
+      const rm = h("button", { type: "button", className: "zv-btn secondary small" }, t("removeBtn"));
+      rm.addEventListener("click", async () => {
+        try {
+          neverDomains = await bridgeCall("cred_never_remove", "", { host: d });
+          renderSecurityUsbTab();
+        } catch (e) {
+          setVaultStatus(e.message, "err");
+        }
+      });
+      row.appendChild(rm);
+      vaultUI.neverList.appendChild(row);
+    }
+  }
+}
+
+function openCredEditor(entry = null) {
+  if (!vaultUI) {
+    return;
+  }
+  editingCredId = entry ? entry.id : "";
+  vaultUI.editorCard.classList.remove("zv-hidden");
+  vaultUI.editorTitle.textContent = entry ? t("editLoginTitle") : t("addLogin");
+  vaultUI.siteInput.value = entry ? (entry.site || "") : "";
+  vaultUI.urlInput.value = entry ? (entry.url || "") : "";
+  vaultUI.userInput.value = entry ? (entry.username || "") : "";
+  vaultUI.pwInput.value = "";
+  vaultUI.pwInput.type = "password";
+  vaultUI.togglePwBtn.textContent = t("show");
+  vaultUI.totpInput.value = "";
+  vaultUI.notesInput.value = entry ? (entry.notes || "") : "";
+  vaultUI.catSelect.value = entry && entry.category ? entry.category : "General";
+  vaultUI.favCheck.checked = Boolean(entry && entry.favorite);
+  if (entry) {
+    bridgeCall("native", "cred_reveal", { id: entry.id })
+      .then((secret) => {
+        if (editingCredId !== entry.id) {
+          return;
+        }
+        vaultUI.pwInput.value = secret.password || "";
+        vaultUI.totpInput.value = secret.totp_secret || "";
+      })
+      .catch((e) => setVaultStatus(e.message, "err"));
+  }
+  vaultUI.siteInput.focus();
+}
+
+function closeCredEditor() {
+  if (!vaultUI) {
+    return;
+  }
+  editingCredId = "";
+  vaultUI.editorCard.classList.add("zv-hidden");
+  vaultUI.siteInput.value = "";
+  vaultUI.urlInput.value = "";
+  vaultUI.userInput.value = "";
+  vaultUI.pwInput.value = "";
+  vaultUI.pwInput.type = "password";
+  vaultUI.togglePwBtn.textContent = t("show");
+  vaultUI.totpInput.value = "";
+  vaultUI.notesInput.value = "";
+  vaultUI.catSelect.value = "General";
+  vaultUI.favCheck.checked = false;
+}
+
+function renderVaultEntries(queryOverride) {
   if (!vaultUI) {
     return;
   }
   const box = vaultUI.entriesBox;
   box.textContent = "";
-  const q = query.trim().toLowerCase();
-  const rows = vaultCreds.filter(
-    (c) =>
-      !q ||
-      (c.site || "").toLowerCase().includes(q) ||
-      (c.username || "").toLowerCase().includes(q)
-  );
+  const q = (typeof queryOverride === "string" ? queryOverride : vaultUI.searchInput.value).trim().toLowerCase();
+  const catFilter = vaultUI.catFilter.value || "";
+  const rows = vaultCreds
+    .filter((c) => {
+      if (favOnlyFilter && !c.favorite) {
+        return false;
+      }
+      if (catFilter && (c.category || "General") !== catFilter) {
+        return false;
+      }
+      return (
+        !q ||
+        (c.site || "").toLowerCase().includes(q) ||
+        (c.url || "").toLowerCase().includes(q) ||
+        (c.username || "").toLowerCase().includes(q) ||
+        (c.notes || "").toLowerCase().includes(q)
+      );
+    })
+    .sort((a, b) => {
+      if (Boolean(a.favorite) !== Boolean(b.favorite)) {
+        return a.favorite ? -1 : 1;
+      }
+      return String(a.site || "").localeCompare(String(b.site || ""));
+    });
+
   if (!rows.length) {
-    box.appendChild(h("div", { className: "zv-msg" }, q ? t("noMatch") : t("noLogins")));
+    box.appendChild(h("div", { className: "zv-msg" }, q || catFilter || favOnlyFilter ? t("noMatch") : t("noLogins")));
     return;
   }
-  for (const c of rows) {
-    const row = h("div", { className: "zv-entry" });
-    const left = h("div");
-    left.appendChild(h("div", { className: "zv-entry-site" }, c.site || c.url || t("untitled")));
-    left.appendChild(
-      h(
-        "div",
-        { className: "zv-entry-user" },
-        (c.username || "") + (c.has_totp ? " \u00b7 " + t("twoFaEnabled") : "")
-      )
-    );
 
-    const acts = h("div", { className: "zv-row" });
-    const copyPw = h("button", { className: "zv-btn secondary small", type: "button" }, t("copy"));
+  for (const c of rows) {
+    const item = h("div", { className: "zv-cred-item" });
+    const siteName = c.site || c.url || t("untitled");
+    item.appendChild(h("div", { className: "zv-avatar" }, siteName.replace(/^https?:\/\//i, "").charAt(0) || "?"));
+
+    const main = h("div", { className: "zv-cred-main" });
+    const top = h("div", { className: "zv-cred-top" });
+    top.appendChild(h("span", { className: "zv-entry-site" }, siteName));
+    if (c.category && c.category !== "General") {
+      top.appendChild(h("span", { className: "zv-pill" }, c.category));
+    }
+    const starBtn = h("button", {
+      type: "button",
+      className: c.favorite ? "zv-star-btn active" : "zv-star-btn",
+      title: t("favoriteLabel")
+    }, c.favorite ? "\u2605" : "\u2606");
+    starBtn.addEventListener("click", async () => {
+      try {
+        const secret = await bridgeCall("native", "cred_reveal", { id: c.id });
+        vaultCreds = await bridgeCall("native", "cred_save", {
+          id: c.id,
+          site: c.site,
+          url: c.url,
+          username: c.username,
+          password: secret.password || "",
+          totp_secret: secret.totp_secret || "",
+          notes: c.notes || "",
+          category: c.category || "General",
+          favorite: !c.favorite
+        });
+        renderVaultEntries();
+      } catch (e) {
+        setVaultStatus(e.message, "err");
+      }
+    });
+    top.appendChild(starBtn);
+    if (c.reused) {
+      top.appendChild(h("span", { className: "zv-pill warn" }, t("reusedLbl")));
+    }
+    if (c.is_common) {
+      top.appendChild(h("span", { className: "zv-pill warn" }, t("commonLbl")));
+    }
+    main.appendChild(top);
+
+    const sub = h("div", { className: "zv-cred-sub" });
+    if (c.username) {
+      sub.appendChild(h("span", {}, c.username));
+    }
+    const score = Number(c.strength ?? 0);
+    const sLabel = score >= 70 ? t("strongLbl") : (score >= 45 ? t("fairLbl") : t("weakLbl"));
+    sub.appendChild(h("span", { className: score < 45 ? "zv-pill warn" : "zv-pill" }, sLabel));
+    if (c.has_totp) {
+      const cached = totpCache.get(c.id);
+      const chipText = cached
+        ? cached.code.slice(0, 3) + " " + cached.code.slice(3) + " \u00b7 " + Math.max(0, cached.remaining_secs - Math.floor((Date.now() - cached.fetchedAt) / 1000)) + "s"
+        : "2FA \u00b7 ...";
+      const chip = h("button", {
+        type: "button",
+        className: "zv-totp-chip",
+        "data-totp-id": c.id,
+        title: t("totpCopied")
+      }, chipText);
+      chip.addEventListener("click", async () => {
+        try {
+          await bridgeCall("native", "cred_copy_secret", { id: c.id, field: "totp" });
+          setVaultStatus(t("totpCopied"), "ok");
+        } catch (e) {
+          setVaultStatus(e.message, "err");
+        }
+      });
+      sub.appendChild(chip);
+    }
+    main.appendChild(sub);
+
+    const acts = h("div", { className: "zv-row zv-inline-btn" });
+    if (c.username) {
+      const cpUser = h("button", { className: "zv-btn secondary small", type: "button" }, t("userBtn"));
+      cpUser.addEventListener("click", async () => {
+        try {
+          await bridgeCall("native", "cred_copy_secret", { id: c.id, field: "username" });
+          setVaultStatus(t("userCopied"), "ok");
+        } catch (e) {
+          setVaultStatus(e.message, "err");
+        }
+      });
+      acts.appendChild(cpUser);
+    }
+
+    const copyPw = h("button", { className: "zv-btn secondary small", type: "button" }, t("pwBtn"));
     copyPw.addEventListener("click", async () => {
       try {
         await bridgeCall("native", "cred_copy_secret", { id: c.id, field: "password" });
@@ -992,24 +1649,30 @@ function renderVaultEntries(query = "") {
     });
     acts.appendChild(copyPw);
 
-    if (c.has_totp) {
-      const copy2fa = h("button", { className: "zv-btn secondary small", type: "button" }, "2FA");
-      copy2fa.addEventListener("click", async () => {
-        try {
-          await bridgeCall("native", "cred_copy_secret", { id: c.id, field: "totp" });
-          setVaultStatus(t("totpCopied"), "ok");
-        } catch (e) {
-          setVaultStatus(e.message, "err");
-        }
-      });
-      acts.appendChild(copy2fa);
-    }
+    const editBtn = h("button", { className: "zv-btn secondary small", type: "button" }, t("editBtn"));
+    editBtn.addEventListener("click", () => openCredEditor(c));
+    acts.appendChild(editBtn);
 
     const delBtn = h("button", { className: "zv-btn danger small", type: "button" }, t("del"));
+    let confirmTimer = null;
     delBtn.addEventListener("click", async () => {
+      if (delBtn.dataset.armed !== "1") {
+        delBtn.dataset.armed = "1";
+        delBtn.textContent = t("confirmDelete");
+        confirmTimer = setTimeout(() => {
+          delBtn.dataset.armed = "0";
+          delBtn.textContent = t("del");
+        }, 3000);
+        return;
+      }
+      if (confirmTimer) {
+        clearTimeout(confirmTimer);
+      }
       try {
         vaultCreds = await bridgeCall("native", "cred_delete", { id: c.id });
-        renderVaultEntries(vaultUI.searchInput.value);
+        totpCache.delete(c.id);
+        renderVaultEntries();
+        updateOverviewBar();
         setVaultStatus(t("entryRemoved"), "ok");
       } catch (e) {
         setVaultStatus(e.message, "err");
@@ -1017,9 +1680,9 @@ function renderVaultEntries(query = "") {
     });
     acts.appendChild(delBtn);
 
-    row.appendChild(left);
-    row.appendChild(acts);
-    box.appendChild(row);
+    item.appendChild(main);
+    item.appendChild(acts);
+    box.appendChild(item);
   }
 }
 
@@ -1027,7 +1690,7 @@ function setVaultStatus(text, kind = "") {
   if (!vaultUI) {
     return;
   }
-  vaultUI.msg.textContent = friendlyError(text);
+  vaultUI.msg.textContent = text ? friendlyError(text) : "";
   vaultUI.msg.className = kind ? "zv-msg " + kind : "zv-msg";
 }
 
@@ -1052,10 +1715,34 @@ function renderAuditReport(container, rep) {
   container.appendChild(grid);
 }
 
+function switchVaultTab(tabId) {
+  activeVaultTab = tabId;
+  if (!vaultUI) {
+    return;
+  }
+  for (const [k, btn] of Object.entries(vaultUI.tabBtns)) {
+    btn.classList.toggle("active", k === tabId);
+  }
+  for (const [k, pane] of Object.entries(vaultUI.tabPanes)) {
+    pane.classList.toggle("zv-hidden", k !== tabId);
+  }
+  if (tabId === "logins") {
+    startTotpTimer();
+  } else {
+    stopTotpTimer();
+  }
+  if (tabId === "security") {
+    renderSecurityUsbTab();
+  }
+}
+
 function applyVaultLabels() {
   const navBtn = document.getElementById("category-zerion-vault");
   if (navBtn) {
     navBtn.textContent = t("navVault");
+  }
+  if (defaultBrowserUI) {
+    defaultBrowserUI.applyLabels();
   }
   if (!vaultUI) {
     return;
@@ -1063,39 +1750,104 @@ function applyVaultLabels() {
   vaultUI.title.textContent = t("title");
   vaultUI.lockBtn.textContent = t("lock");
   vaultUI.passInput.placeholder = t("passphrase");
+  vaultUI.passConfirmInput.placeholder = t("confirmPass");
+  vaultUI.passEyeBtn.textContent = vaultUI.passInput.type === "password" ? t("show") : t("hide");
   vaultUI.usbText.textContent = t("usbKey");
   vaultUI.unlockBtn.textContent = t("unlock");
   vaultUI.createBtn.textContent = t("create");
   vaultUI.ramBtn.textContent = t("ramOnly");
-  vaultUI.loginsTitle.textContent = t("savedLogins");
+  vaultUI.overviewStorageKey.textContent = t("overviewStorage");
+  vaultUI.overviewUsbKey.textContent = t("overviewUsb");
+  vaultUI.overview2faKey.textContent = t("overview2fa");
+  vaultUI.usbStep1El.textContent = t("usbStep1");
+  vaultUI.usbStep2El.textContent = t("usbStep2");
+  vaultUI.usbStep3El.textContent = t("usbStep3");
+  vaultUI.usbBackupNoteEl.textContent = t("usbBackupNote");
+  vaultUI.usbConfirmPassInput.placeholder = t("usbConfirmPass");
+  vaultUI.tabBtns.logins.textContent = t("tabLogins");
+  vaultUI.tabBtns.security.textContent = t("tabSecurity");
+  vaultUI.tabBtns.backup.textContent = t("tabBackup");
+  vaultUI.tabBtns.tools.textContent = t("tabTools");
   vaultUI.searchInput.placeholder = t("search");
-  vaultUI.addTitle.textContent = t("addLogin");
+  vaultUI.newLoginBtn.textContent = t("newLoginBtn");
+  vaultUI.favFilterBtn.textContent = "\u2605 " + t("favOnly");
+  vaultUI.allCatOpt.textContent = t("allCategories");
+  vaultUI.editorTitle.textContent = editingCredId ? t("editLoginTitle") : t("addLogin");
   vaultUI.siteInput.placeholder = t("site");
+  vaultUI.urlInput.placeholder = t("urlLabel");
   vaultUI.userInput.placeholder = t("user");
   vaultUI.pwInput.placeholder = t("password");
   vaultUI.totpInput.placeholder = t("totpSecret");
+  vaultUI.notesInput.placeholder = t("notesLabel");
+  vaultUI.favCheckText.textContent = t("favoriteLabel");
   vaultUI.saveBtn.textContent = t("save");
+  vaultUI.cancelEditBtn.textContent = t("cancelBtn");
   vaultUI.genInlineBtn.textContent = t("generate");
   vaultUI.togglePwBtn.textContent = vaultUI.pwInput.type === "password" ? t("show") : t("hide");
+  vaultUI.usbCardTitle.textContent = t("usbCardTitle");
+  vaultUI.usbRefreshBtn.textContent = t("usbRefresh");
+  vaultUI.usbCreateBtn.textContent = t("usbCreateKey");
+  vaultUI.usbOverwriteText.textContent = t("usbOverwrite");
+  vaultUI.usbPassInput.placeholder = t("usbPassPlaceholder");
+  vaultUI.usbBindBtn.textContent = t("usbBindBtn");
+  vaultUI.usbUnbindBtn.textContent = t("usbUnbindBtn");
+  vaultUI.rekeyTitle.textContent = t("rekeyTitle");
+  vaultUI.rekeyNew.placeholder = t("newPass");
+  vaultUI.rekeyConfirm.placeholder = t("confirmPass");
+  vaultUI.rekeyKeepText.textContent = t("keepUsb");
+  vaultUI.rekeyBtn.textContent = t("rekeyBtn");
+  vaultUI.settingsTitle.textContent = t("settingsTitle");
+  vaultUI.autoLockLbl.textContent = t("autoLockMin");
+  vaultUI.clipLbl.textContent = t("clipSecs");
+  vaultUI.saveSettingsBtn.textContent = t("saveSettings");
+  vaultUI.neverTitle.textContent = t("neverTitle");
+  vaultUI.exportTitle.textContent = t("backupExportTitle");
+  vaultUI.exportPass.placeholder = t("backupPass");
+  vaultUI.exportBtn.textContent = t("exportBackup");
+  vaultUI.importTitle.textContent = t("backupImportTitle");
+  vaultUI.importPass.placeholder = t("backupPass");
+  vaultUI.importBtn.textContent = t("importBackup");
+  vaultUI.csvTitle.textContent = t("csvTitle");
+  vaultUI.csvSub.textContent = t("csvSub");
+  vaultUI.csvOverwriteText.textContent = t("csvOverwrite");
+  vaultUI.csvBtn.textContent = t("importCsv");
   vaultUI.toolsTitle.textContent = t("tools");
   vaultUI.genOut.placeholder = t("generatedOut");
   vaultUI.genPwBtn.textContent = t("gen24");
   vaultUI.genPhraseBtn.textContent = t("gen6w");
+  vaultUI.genCopyBtn.textContent = t("copyOut");
   vaultUI.auditBtn.textContent = t("audit");
   vaultUI.wipeBtn.textContent = t("wipe");
   if (lastVaultState) {
     if (lastVaultState.unlocked) {
-      vaultUI.subtitle.textContent =
-        t("subtitleUnlocked") +
-        (lastVaultState.tpm_bound ? " \u00b7 " + t("tpmLabel") : "") +
-        (lastVaultState.ram_only ? " \u00b7 " + t("ramLabel") : "");
-      renderVaultEntries(vaultUI.searchInput.value);
+      const parts = [t("subtitleUnlocked")];
+      if (lastVaultState.tpm_bound) {
+        parts.push(t("tpmLabel"));
+      }
+      if (lastVaultState.keyfile_bound) {
+        parts.push(t("usbKey"));
+      }
+      if (lastVaultState.ram_only) {
+        parts.push(t("ramLabel"));
+      }
+      vaultUI.subtitle.textContent = parts.join(" \u00b7 ");
+      updateOverviewBar();
+      renderVaultEntries();
+      renderSecurityUsbTab();
     } else {
-      vaultUI.subtitle.textContent = lastVaultState.exists ? t("subtitleLocked") : t("subtitleNoVault");
+      const exists = Boolean(lastVaultState.exists);
+      vaultUI.subtitle.textContent = exists ? t("subtitleLocked") : t("subtitleNoVault");
+      vaultUI.passConfirmWrap.classList.toggle("zv-hidden", exists);
+      vaultUI.unlockBtn.classList.toggle("zv-hidden", !exists);
+      vaultUI.createBtn.classList.toggle("zv-hidden", exists);
+      vaultUI.createBtn.classList.toggle("secondary", exists);
     }
   } else {
     vaultUI.subtitle.textContent = t("subtitleLocked");
   }
+  renderUsbStatusBar();
+  renderPendingBar(vaultUI.lockedPending, false);
+  renderPendingBar(vaultUI.unlockedPending, Boolean(lastVaultState && lastVaultState.unlocked));
 }
 
 function applyAboutLabels() {
@@ -1115,16 +1867,35 @@ async function refreshVaultPane() {
     return;
   }
   try {
-    const st = await bridgeCall("native", "vault_status", {});
+    const [st, usb, pend, never] = await Promise.all([
+      bridgeCall("native", "vault_status", {}),
+      bridgeCall("native", "usb_status", {}).catch(() => null),
+      bridgeCall("cred_pending_get", "", {}).catch(() => null),
+      bridgeCall("cred_never_list", "", {}).catch(() => [])
+    ]);
     lastVaultState = st;
+    lastUsbStatus = usb;
+    pendingLogin = pend || null;
+    neverDomains = Array.isArray(never) ? never : [];
     if (st.unlocked) {
       vaultUI.lockedCard.classList.add("zv-hidden");
       vaultUI.unlockedWrap.classList.remove("zv-hidden");
       vaultUI.lockBtn.classList.remove("zv-hidden");
       vaultCreds = await bridgeCall("native", "cred_list", {});
+      try {
+        const sec = await bridgeCall("native", "settings_get", {});
+        if (sec) {
+          vaultUI.autoLockInput.value = String(sec.auto_lock_minutes ?? 5);
+          vaultUI.clipInput.value = String(sec.clipboard_ttl_secs ?? 15);
+        }
+      } catch (_) {}
       applyVaultLabels();
       setVaultStatus("", "");
+      startTotpTimer();
     } else {
+      stopTotpTimer();
+      totpCache.clear();
+      closeCredEditor();
       vaultUI.lockedCard.classList.remove("zv-hidden");
       vaultUI.unlockedWrap.classList.add("zv-hidden");
       vaultUI.lockBtn.classList.add("zv-hidden");
@@ -1153,8 +1924,29 @@ function buildVaultPane() {
   pane.appendChild(header);
 
   const lockedCard = h("div", { className: "zv-card" });
+  const lockedPending = h("div", { className: "zv-pending-bar zv-hidden" });
+  lockedCard.appendChild(lockedPending);
+  const passWrap = h("div", { className: "zv-pass-wrap" });
   const passInput = h("input", { className: "zv-input", type: "password", placeholder: t("passphrase") });
-  lockedCard.appendChild(passInput);
+  const passEyeBtn = h("button", { className: "zv-eye-btn", type: "button" }, t("show"));
+  passWrap.appendChild(passInput);
+  passWrap.appendChild(passEyeBtn);
+  lockedCard.appendChild(passWrap);
+  const passStrengthWrap = h("div", { className: "zv-strength-wrap zv-hidden" });
+  const passStrengthTrack = h("div", { className: "zv-strength-track" });
+  const passStrengthFill = h("div", { className: "zv-strength-fill" });
+  passStrengthTrack.appendChild(passStrengthFill);
+  const passStrengthLbl = h("span", { className: "zv-strength-lbl" }, "");
+  passStrengthWrap.appendChild(passStrengthTrack);
+  passStrengthWrap.appendChild(passStrengthLbl);
+  lockedCard.appendChild(passStrengthWrap);
+  const passConfirmWrap = h("div", { className: "zv-spacer-wrap zv-hidden" });
+  passConfirmWrap.style.marginTop = "10px";
+  const passConfirmInput = h("input", { className: "zv-input", type: "password", placeholder: t("confirmPass") });
+  passConfirmWrap.appendChild(passConfirmInput);
+  lockedCard.appendChild(passConfirmWrap);
+  const lockedUsbBar = h("div", { className: "zv-usb-status" });
+  lockedCard.appendChild(lockedUsbBar);
   const usbLabel = h("label", { className: "zv-check" });
   const usbCheck = h("input", { type: "checkbox" });
   const usbText = document.createTextNode(t("usbKey"));
@@ -1173,57 +1965,293 @@ function buildVaultPane() {
   pane.appendChild(lockedCard);
 
   const unlockedWrap = h("div", { className: "zv-hidden" });
+  const overviewBar = h("div", { className: "zv-overview" });
+  const ov1 = h("div", { className: "zv-stat" });
+  const overviewStorageKey = h("span", { className: "zv-stat-k" }, t("overviewStorage"));
+  const overviewStorageVal = h("span", { className: "zv-stat-v" }, t("overviewEncrypted"));
+  ov1.appendChild(overviewStorageKey);
+  ov1.appendChild(overviewStorageVal);
+  const ov2 = h("div", { className: "zv-stat" });
+  const overviewUsbKey = h("span", { className: "zv-stat-k" }, t("overviewUsb"));
+  const overviewUsbVal = h("span", { className: "zv-stat-v" }, t("overviewUnbound"));
+  ov2.appendChild(overviewUsbKey);
+  ov2.appendChild(overviewUsbVal);
+  const ov3 = h("div", { className: "zv-stat" });
+  const overview2faKey = h("span", { className: "zv-stat-k" }, t("overview2fa"));
+  const overview2faVal = h("span", { className: "zv-stat-v" }, "0 / 0");
+  ov3.appendChild(overview2faKey);
+  ov3.appendChild(overview2faVal);
+  overviewBar.appendChild(ov1);
+  overviewBar.appendChild(ov2);
+  overviewBar.appendChild(ov3);
+  unlockedWrap.appendChild(overviewBar);
+  const tabBar = h("div", { className: "zv-tabs", role: "tablist" });
+  const tabBtns = {
+    logins: h("button", { type: "button", className: "active" }, t("tabLogins")),
+    security: h("button", { type: "button" }, t("tabSecurity")),
+    backup: h("button", { type: "button" }, t("tabBackup")),
+    tools: h("button", { type: "button" }, t("tabTools"))
+  };
+  for (const [k, b] of Object.entries(tabBtns)) {
+    b.addEventListener("click", () => switchVaultTab(k));
+    tabBar.appendChild(b);
+  }
+  unlockedWrap.appendChild(tabBar);
 
-  const loginsCard = h("div", { className: "zv-card" });
-  const loginsTitle = h("h2", { className: "zv-card-title" }, t("savedLogins"));
-  loginsCard.appendChild(loginsTitle);
-  const searchInput = h("input", { className: "zv-input", type: "search", placeholder: t("search") });
-  loginsCard.appendChild(searchInput);
-  const entriesBox = h("div", { className: "zv-table" });
-  loginsCard.appendChild(entriesBox);
-  unlockedWrap.appendChild(loginsCard);
+  const loginsPane = h("div");
+  const unlockedPending = h("div", { className: "zv-pending-bar zv-hidden" });
+  loginsPane.appendChild(unlockedPending);
 
-  const addCard = h("div", { className: "zv-card" });
-  const addTitle = h("h2", { className: "zv-card-title" }, t("addLogin"));
-  addCard.appendChild(addTitle);
+  const editorCard = h("div", { className: "zv-card zv-hidden" });
+  const editorTitle = h("h2", { className: "zv-form-title" }, t("addLogin"));
+  editorCard.appendChild(editorTitle);
   const grid = h("div", { className: "zv-grid" });
   const siteInput = h("input", { className: "zv-input", placeholder: t("site") });
+  const urlInput = h("input", { className: "zv-input", placeholder: t("urlLabel") });
   const userInput = h("input", { className: "zv-input", placeholder: t("user") });
   const pwInput = h("input", { className: "zv-input", type: "password", placeholder: t("password") });
-  const totpInput = h("input", { className: "zv-input", placeholder: t("totpSecret") });
+  const totpInput = h("input", { className: "zv-input zv-mono", placeholder: t("totpSecret") });
+  const catSelect = h("select", { className: "zv-select" });
+  for (const cat of VAULT_CATEGORIES) {
+    catSelect.appendChild(h("option", { value: cat }, cat));
+  }
+  const notesInput = h("input", { className: "zv-input", placeholder: t("notesLabel") });
+  const favWrap = h("label", { className: "zv-check" });
+  const favCheck = h("input", { type: "checkbox" });
+  const favCheckText = document.createTextNode(t("favoriteLabel"));
+  favWrap.appendChild(favCheck);
+  favWrap.appendChild(favCheckText);
   grid.appendChild(siteInput);
+  grid.appendChild(urlInput);
   grid.appendChild(userInput);
   grid.appendChild(pwInput);
   grid.appendChild(totpInput);
-  addCard.appendChild(grid);
+  grid.appendChild(catSelect);
+  grid.appendChild(notesInput);
+  grid.appendChild(favWrap);
+  editorCard.appendChild(grid);
   const addActions = h("div", { className: "zv-row" });
   const saveBtn = h("button", { className: "zv-btn", type: "button" }, t("save"));
   const genInlineBtn = h("button", { className: "zv-btn secondary", type: "button" }, t("generate"));
   const togglePwBtn = h("button", { className: "zv-btn secondary", type: "button" }, t("show"));
+  const cancelEditBtn = h("button", { className: "zv-btn secondary", type: "button" }, t("cancelBtn"));
   addActions.appendChild(saveBtn);
   addActions.appendChild(genInlineBtn);
   addActions.appendChild(togglePwBtn);
-  addCard.appendChild(addActions);
-  unlockedWrap.appendChild(addCard);
+  addActions.appendChild(cancelEditBtn);
+  editorCard.appendChild(addActions);
+  loginsPane.appendChild(editorCard);
 
+  const loginsCard = h("div", { className: "zv-card" });
+  const toolbar = h("div", { className: "zv-toolbar" });
+  const searchInput = h("input", { className: "zv-input", type: "search", placeholder: t("search") });
+  const catFilter = h("select", { className: "zv-select" });
+  const allCatOpt = h("option", { value: "" }, t("allCategories"));
+  catFilter.appendChild(allCatOpt);
+  for (const cat of VAULT_CATEGORIES) {
+    catFilter.appendChild(h("option", { value: cat }, cat));
+  }
+  const favFilterBtn = h("button", { type: "button", className: "zv-btn secondary small" }, "\u2605 " + t("favOnly"));
+  const newLoginBtn = h("button", { type: "button", className: "zv-btn small" }, t("newLoginBtn"));
+  toolbar.appendChild(searchInput);
+  toolbar.appendChild(catFilter);
+  toolbar.appendChild(favFilterBtn);
+  toolbar.appendChild(newLoginBtn);
+  loginsCard.appendChild(toolbar);
+  const entriesBox = h("div", { className: "zv-cred-list" });
+  loginsCard.appendChild(entriesBox);
+  loginsPane.appendChild(loginsCard);
+
+  const securityPane = h("div", { className: "zv-hidden" });
+  const usbCard = h("div", { className: "zv-card" });
+  const usbHead = h("div", { className: "zv-usb-head" });
+  const usbCardTitle = h("h2", { className: "zv-card-title" }, t("usbCardTitle"));
+  const usbRefreshBtn = h("button", { type: "button", className: "zv-btn secondary small" }, t("usbRefresh"));
+  usbHead.appendChild(usbCardTitle);
+  usbHead.appendChild(usbRefreshBtn);
+  usbCard.appendChild(usbHead);
+  const usbBindState = h("div", { className: "zv-meta-line" }, t("usbNotBound"));
+  usbCard.appendChild(usbBindState);
+  const usbStep1Wrap = h("div", { className: "zv-step" });
+  const usbStep1El = h("div", { className: "zv-step-title" }, t("usbStep1"));
+  const usbDriveList = h("div", { className: "zv-drive-list" });
+  usbStep1Wrap.appendChild(usbStep1El);
+  usbStep1Wrap.appendChild(usbDriveList);
+  usbCard.appendChild(usbStep1Wrap);
+  const usbStep2Wrap = h("div", { className: "zv-step" });
+  const usbStep2El = h("div", { className: "zv-step-title" }, t("usbStep2"));
+  const usbCreateRow = h("div", { className: "zv-row" });
+  const usbDriveSelect = h("select", { className: "zv-select" });
+  const usbCreateBtn = h("button", { type: "button", className: "zv-btn secondary small" }, t("usbCreateKey"));
+  usbCreateRow.appendChild(usbDriveSelect);
+  usbCreateRow.appendChild(usbCreateBtn);
+  const usbOverwriteLabel = h("label", { className: "zv-check" });
+  const usbOverwriteCheck = h("input", { type: "checkbox" });
+  const usbOverwriteText = document.createTextNode(t("usbOverwrite"));
+  usbOverwriteLabel.appendChild(usbOverwriteCheck);
+  usbOverwriteLabel.appendChild(usbOverwriteText);
+  usbStep2Wrap.appendChild(usbStep2El);
+  usbStep2Wrap.appendChild(usbCreateRow);
+  usbStep2Wrap.appendChild(usbOverwriteLabel);
+  usbCard.appendChild(usbStep2Wrap);
+  const usbStep3Wrap = h("div", { className: "zv-step" });
+  const usbStep3El = h("div", { className: "zv-step-title" }, t("usbStep3"));
+  const usbPassGrid = h("div", { className: "zv-grid" });
+  const usbPassInput = h("input", { className: "zv-input", type: "password", placeholder: t("usbPassPlaceholder") });
+  const usbConfirmPassInput = h("input", { className: "zv-input", type: "password", placeholder: t("usbConfirmPass") });
+  usbPassGrid.appendChild(usbPassInput);
+  usbPassGrid.appendChild(usbConfirmPassInput);
+  const usbBindRow = h("div", { className: "zv-row" });
+  const usbBindBtn = h("button", { type: "button", className: "zv-btn small" }, t("usbBindBtn"));
+  const usbUnbindBtn = h("button", { type: "button", className: "zv-btn danger small" }, t("usbUnbindBtn"));
+  usbBindRow.appendChild(usbBindBtn);
+  usbBindRow.appendChild(usbUnbindBtn);
+  const usbBackupNoteEl = h("div", { className: "zv-note-box" }, t("usbBackupNote"));
+  usbStep3Wrap.appendChild(usbStep3El);
+  usbStep3Wrap.appendChild(usbPassGrid);
+  usbStep3Wrap.appendChild(usbBindRow);
+  usbStep3Wrap.appendChild(usbBackupNoteEl);
+  usbCard.appendChild(usbStep3Wrap);
+  securityPane.appendChild(usbCard);
+
+  const rekeyCard = h("div", { className: "zv-card" });
+  const rekeyTitle = h("h2", { className: "zv-card-title" }, t("rekeyTitle"));
+  rekeyCard.appendChild(rekeyTitle);
+  const rekeyGrid = h("div", { className: "zv-grid" });
+  const rekeyNew = h("input", { className: "zv-input", type: "password", placeholder: t("newPass") });
+  const rekeyConfirm = h("input", { className: "zv-input", type: "password", placeholder: t("confirmPass") });
+  rekeyGrid.appendChild(rekeyNew);
+  rekeyGrid.appendChild(rekeyConfirm);
+  rekeyCard.appendChild(rekeyGrid);
+  const rekeyKeepLabel = h("label", { className: "zv-check" });
+  const rekeyKeepUsb = h("input", { type: "checkbox" });
+  const rekeyKeepText = document.createTextNode(t("keepUsb"));
+  rekeyKeepLabel.appendChild(rekeyKeepUsb);
+  rekeyKeepLabel.appendChild(rekeyKeepText);
+  rekeyCard.appendChild(rekeyKeepLabel);
+  const rekeyBtn = h("button", { type: "button", className: "zv-btn small" }, t("rekeyBtn"));
+  rekeyCard.appendChild(rekeyBtn);
+  securityPane.appendChild(rekeyCard);
+
+  const settingsCard = h("div", { className: "zv-card" });
+  const settingsTitle = h("h2", { className: "zv-card-title" }, t("settingsTitle"));
+  settingsCard.appendChild(settingsTitle);
+  const sGrid = h("div", { className: "zv-grid" });
+  const autoWrap = h("div");
+  const autoLockLbl = h("label", { className: "zv-field-lbl" }, t("autoLockMin"));
+  const autoLockInput = h("input", { className: "zv-input zv-mono", type: "number", min: "0", max: "1440", value: "5" });
+  autoWrap.appendChild(autoLockLbl);
+  autoWrap.appendChild(autoLockInput);
+  const clipWrap = h("div");
+  const clipLbl = h("label", { className: "zv-field-lbl" }, t("clipSecs"));
+  const clipInput = h("input", { className: "zv-input zv-mono", type: "number", min: "5", max: "120", value: "15" });
+  clipWrap.appendChild(clipLbl);
+  clipWrap.appendChild(clipInput);
+  sGrid.appendChild(autoWrap);
+  sGrid.appendChild(clipWrap);
+  settingsCard.appendChild(sGrid);
+  const saveSettingsBtn = h("button", { type: "button", className: "zv-btn small" }, t("saveSettings"));
+  settingsCard.appendChild(saveSettingsBtn);
+  securityPane.appendChild(settingsCard);
+
+  const neverCard = h("div", { className: "zv-card" });
+  const neverTitle = h("h2", { className: "zv-card-title" }, t("neverTitle"));
+  neverCard.appendChild(neverTitle);
+  const neverList = h("div", { className: "zv-never-list" });
+  neverCard.appendChild(neverList);
+  securityPane.appendChild(neverCard);
+
+  const backupPane = h("div", { className: "zv-hidden" });
+  const exportCard = h("div", { className: "zv-card" });
+  const exportTitle = h("h2", { className: "zv-card-title" }, t("backupExportTitle"));
+  const exportPass = h("input", { className: "zv-input", type: "password", placeholder: t("backupPass") });
+  const exportBtn = h("button", { type: "button", className: "zv-btn small zv-spaced" }, t("exportBackup"));
+  exportCard.appendChild(exportTitle);
+  exportCard.appendChild(exportPass);
+  exportCard.appendChild(exportBtn);
+  backupPane.appendChild(exportCard);
+
+  const importCard = h("div", { className: "zv-card" });
+  const importTitle = h("h2", { className: "zv-card-title" }, t("backupImportTitle"));
+  const importFile = h("input", { type: "file", accept: "application/json", className: "zv-input" });
+  const importPass = h("input", { className: "zv-input zv-spaced", type: "password", placeholder: t("backupPass") });
+  const importBtn = h("button", { type: "button", className: "zv-btn small zv-spaced" }, t("importBackup"));
+  importCard.appendChild(importTitle);
+  importCard.appendChild(importFile);
+  importCard.appendChild(importPass);
+  importCard.appendChild(importBtn);
+  backupPane.appendChild(importCard);
+
+  const csvCard = h("div", { className: "zv-card" });
+  const csvTitle = h("h2", { className: "zv-card-title" }, t("csvTitle"));
+  const csvSub = h("div", { className: "zv-meta-line" }, t("csvSub"));
+  const csvFile = h("input", { type: "file", accept: ".csv,text/csv", className: "zv-input zv-spaced" });
+  const csvOverwriteLabel = h("label", { className: "zv-check" });
+  const csvOverwriteCheck = h("input", { type: "checkbox" });
+  const csvOverwriteText = document.createTextNode(t("csvOverwrite"));
+  csvOverwriteLabel.appendChild(csvOverwriteCheck);
+  csvOverwriteLabel.appendChild(csvOverwriteText);
+  const csvBtn = h("button", { type: "button", className: "zv-btn small" }, t("importCsv"));
+  csvCard.appendChild(csvTitle);
+  csvCard.appendChild(csvSub);
+  csvCard.appendChild(csvFile);
+  csvCard.appendChild(csvOverwriteLabel);
+  csvCard.appendChild(csvBtn);
+  backupPane.appendChild(csvCard);
+
+  const toolsPane = h("div", { className: "zv-hidden" });
   const toolsCard = h("div", { className: "zv-card" });
   const toolsTitle = h("h2", { className: "zv-card-title" }, t("tools"));
   toolsCard.appendChild(toolsTitle);
   const genOut = h("input", { className: "zv-input zv-mono", readonly: "true", placeholder: t("generatedOut") });
   toolsCard.appendChild(genOut);
+  const lenRow = h("div", { className: "zv-row zv-spaced" });
+  const lenLbl = h("span", { className: "zt-lbl" }, t("lenLabel") + ": 24");
+  const lenRange = h("input", { type: "range", min: "12", max: "48", value: "24", className: "zt-range" });
+  lenRange.style.maxWidth = "220px";
+  lenRange.addEventListener("input", () => {
+    lenLbl.textContent = t("lenLabel") + ": " + lenRange.value;
+  });
+  const optUpper = h("input", { type: "checkbox", checked: true });
+  const optLower = h("input", { type: "checkbox", checked: true });
+  const optDigits = h("input", { type: "checkbox", checked: true });
+  const optSymbols = h("input", { type: "checkbox", checked: true });
+  lenRow.appendChild(lenLbl);
+  lenRow.appendChild(lenRange);
+  for (const [inp, lbl] of [[optUpper, "A-Z"], [optLower, "a-z"], [optDigits, "0-9"], [optSymbols, "!@#"]]) {
+    const lb = h("label", { className: "zv-check" });
+    lb.style.margin = "0";
+    lb.appendChild(inp);
+    lb.appendChild(document.createTextNode(lbl));
+    lenRow.appendChild(lb);
+  }
+  toolsCard.appendChild(lenRow);
   const toolsRow = h("div", { className: "zv-row zv-spaced" });
   const genPwBtn = h("button", { className: "zv-btn secondary small", type: "button" }, t("gen24"));
   const genPhraseBtn = h("button", { className: "zv-btn secondary small", type: "button" }, t("gen6w"));
+  const genCopyBtn = h("button", { className: "zv-btn secondary small", type: "button" }, t("copyOut"));
   const auditBtn = h("button", { className: "zv-btn secondary small", type: "button" }, t("audit"));
   const wipeBtn = h("button", { className: "zv-btn danger small", type: "button" }, t("wipe"));
   toolsRow.appendChild(genPwBtn);
   toolsRow.appendChild(genPhraseBtn);
+  toolsRow.appendChild(genCopyBtn);
   toolsRow.appendChild(auditBtn);
   toolsRow.appendChild(wipeBtn);
   toolsCard.appendChild(toolsRow);
   const toolReport = h("div", { className: "zv-msg" });
   toolsCard.appendChild(toolReport);
-  unlockedWrap.appendChild(toolsCard);
+  toolsPane.appendChild(toolsCard);
+
+  const tabPanes = {
+    logins: loginsPane,
+    security: securityPane,
+    backup: backupPane,
+    tools: toolsPane
+  };
+  unlockedWrap.appendChild(loginsPane);
+  unlockedWrap.appendChild(securityPane);
+  unlockedWrap.appendChild(backupPane);
+  unlockedWrap.appendChild(toolsPane);
 
   pane.appendChild(unlockedWrap);
 
@@ -1236,37 +2264,117 @@ function buildVaultPane() {
     subtitle,
     lockBtn,
     lockedCard,
+    lockedPending,
+    lockedUsbBar,
     unlockedWrap,
+    unlockedPending,
+    tabBtns,
+    tabPanes,
     passInput,
+    passConfirmWrap,
+    passConfirmInput,
+    passEyeBtn,
+    usbCheck,
     usbText,
     unlockBtn,
     createBtn,
     ramBtn,
-    loginsTitle,
+    overviewStorageKey,
+    overviewStorageVal,
+    overviewUsbKey,
+    overviewUsbVal,
+    overview2faKey,
+    overview2faVal,
     searchInput,
+    catFilter,
+    allCatOpt,
+    favFilterBtn,
+    newLoginBtn,
     entriesBox,
-    addTitle,
+    editorCard,
+    editorTitle,
     siteInput,
+    urlInput,
     userInput,
     pwInput,
     totpInput,
+    catSelect,
+    notesInput,
+    favCheck,
+    favCheckText,
     saveBtn,
+    cancelEditBtn,
     genInlineBtn,
     togglePwBtn,
+    usbCardTitle,
+    usbRefreshBtn,
+    usbBindState,
+    usbStep1El,
+    usbStep2El,
+    usbStep3El,
+    usbBackupNoteEl,
+    usbDriveList,
+    usbDriveSelect,
+    usbCreateBtn,
+    usbOverwriteCheck,
+    usbOverwriteText,
+    usbPassInput,
+    usbConfirmPassInput,
+    usbBindBtn,
+    usbUnbindBtn,
+    rekeyTitle,
+    rekeyNew,
+    rekeyConfirm,
+    rekeyKeepUsb,
+    rekeyKeepText,
+    rekeyBtn,
+    settingsTitle,
+    autoLockLbl,
+    autoLockInput,
+    clipLbl,
+    clipInput,
+    saveSettingsBtn,
+    neverTitle,
+    neverList,
+    exportTitle,
+    exportPass,
+    exportBtn,
+    importTitle,
+    importFile,
+    importPass,
+    importBtn,
+    csvTitle,
+    csvSub,
+    csvFile,
+    csvOverwriteCheck,
+    csvOverwriteText,
+    csvBtn,
     toolsTitle,
     genOut,
     genPwBtn,
     genPhraseBtn,
+    genCopyBtn,
     auditBtn,
     wipeBtn,
     msg
   };
 
+  passEyeBtn.addEventListener("click", () => {
+    const show = passInput.type === "password";
+    passInput.type = show ? "text" : "password";
+    passEyeBtn.textContent = show ? t("hide") : t("show");
+  });
+
   unlockBtn.addEventListener("click", async () => {
+    if (usbCheck.checked && lastUsbStatus && !lastUsbStatus.found) {
+      setVaultStatus(t("usbNeedKeyFirst"), "err");
+      return;
+    }
     unlockBtn.disabled = true;
     try {
       await bridgeCall("native", "vault_unlock", { passphrase: passInput.value, use_usb_key: usbCheck.checked });
       passInput.value = "";
+      passInput.type = "password";
       await refreshVaultPane();
     } catch (e) {
       setVaultStatus(e.message, "err");
@@ -1275,17 +2383,54 @@ function buildVaultPane() {
     }
   });
 
+  passInput.addEventListener("input", () => {
+    const showMeter = Boolean(!lastVaultState || !lastVaultState.exists) && passInput.value.length > 0;
+    passStrengthWrap.classList.toggle("zv-hidden", !showMeter);
+    if (showMeter) {
+      const s = calcPwStrength(passInput.value);
+      passStrengthFill.style.width = s.pct + "%";
+      passStrengthFill.classList.toggle("weak", s.weak);
+      passStrengthLbl.textContent = s.lbl;
+    }
+  });
+
   passInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
-      unlockBtn.click();
+      if (lastVaultState && !lastVaultState.exists) {
+        createBtn.click();
+      } else {
+        unlockBtn.click();
+      }
+    }
+  });
+
+  passConfirmInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      createBtn.click();
     }
   });
 
   createBtn.addEventListener("click", async () => {
+    if (passInput.value.length < 8) {
+      setVaultStatus(t("passShortErr"), "err");
+      return;
+    }
+    if (!passConfirmWrap.classList.contains("zv-hidden") && passInput.value !== passConfirmInput.value) {
+      setVaultStatus(t("passMismatch"), "err");
+      passConfirmInput.focus();
+      return;
+    }
+    if (usbCheck.checked && (!lastUsbStatus || !lastUsbStatus.found)) {
+      setVaultStatus(t("usbNeedKeyFirst"), "err");
+      return;
+    }
     createBtn.disabled = true;
     try {
       await bridgeCall("native", "vault_create", { passphrase: passInput.value, hardware_bound: true, use_usb_key: usbCheck.checked });
       passInput.value = "";
+      passConfirmInput.value = "";
+      passInput.type = "password";
+      passStrengthWrap.classList.add("zv-hidden");
       await refreshVaultPane();
     } catch (e) {
       setVaultStatus(e.message, "err");
@@ -1307,20 +2452,31 @@ function buildVaultPane() {
   });
 
   lockBtn.addEventListener("click", async () => {
+    stopTotpTimer();
+    totpCache.clear();
     try {
       await bridgeCall("native", "vault_lock", {});
       vaultCreds = [];
-      pwInput.value = "";
-      pwInput.type = "password";
-      togglePwBtn.textContent = t("show");
+      closeCredEditor();
       toolReport.textContent = "";
+      usbPassInput.value = "";
+      rekeyNew.value = "";
+      rekeyConfirm.value = "";
       await refreshVaultPane();
     } catch (e) {
       setVaultStatus(e.message, "err");
     }
   });
 
-  searchInput.addEventListener("input", () => renderVaultEntries(searchInput.value));
+  searchInput.addEventListener("input", () => renderVaultEntries());
+  catFilter.addEventListener("change", () => renderVaultEntries());
+  favFilterBtn.addEventListener("click", () => {
+    favOnlyFilter = !favOnlyFilter;
+    favFilterBtn.classList.toggle("secondary", !favOnlyFilter);
+    renderVaultEntries();
+  });
+  newLoginBtn.addEventListener("click", () => openCredEditor(null));
+  cancelEditBtn.addEventListener("click", () => closeCredEditor());
 
   togglePwBtn.addEventListener("click", () => {
     const show = pwInput.type === "password";
@@ -1329,7 +2485,7 @@ function buildVaultPane() {
   });
 
   saveBtn.addEventListener("click", async () => {
-    if (!siteInput.value.trim()) {
+    if (!siteInput.value.trim() && !urlInput.value.trim()) {
       setVaultStatus(t("enterSite"), "err");
       siteInput.focus();
       return;
@@ -1337,19 +2493,23 @@ function buildVaultPane() {
     saveBtn.disabled = true;
     try {
       vaultCreds = await bridgeCall("native", "cred_save", {
+        id: editingCredId || undefined,
         site: siteInput.value.trim(),
-        url: siteInput.value.trim(),
+        url: urlInput.value.trim() || siteInput.value.trim(),
         username: userInput.value.trim(),
         password: pwInput.value,
-        totp_secret: totpInput.value.trim()
+        totp_secret: totpInput.value.trim(),
+        notes: notesInput.value,
+        category: catSelect.value || "General",
+        favorite: favCheck.checked
       });
-      siteInput.value = "";
-      userInput.value = "";
-      pwInput.value = "";
-      pwInput.type = "password";
-      togglePwBtn.textContent = t("show");
-      totpInput.value = "";
-      renderVaultEntries(searchInput.value);
+      if (editingCredId) {
+        totpCache.delete(editingCredId);
+      }
+      closeCredEditor();
+      renderVaultEntries();
+      updateOverviewBar();
+      startTotpTimer();
       setVaultStatus(t("saved"), "ok");
     } catch (e) {
       setVaultStatus(e.message, "err");
@@ -1366,17 +2526,253 @@ function buildVaultPane() {
       pwInput.value = g.value;
       pwInput.type = "text";
       togglePwBtn.textContent = t("hide");
-    } catch (e) { setVaultStatus(e.message, "err"); }
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    }
+  });
+
+  usbRefreshBtn.addEventListener("click", async () => {
+    try {
+      lastUsbStatus = await bridgeCall("native", "usb_status", {});
+      renderUsbStatusBar();
+      renderSecurityUsbTab();
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    }
+  });
+
+  usbCreateBtn.addEventListener("click", async () => {
+    const drive = usbDriveSelect.value;
+    if (!drive) {
+      setVaultStatus(t("usbNoDrive"), "err");
+      return;
+    }
+    usbCreateBtn.disabled = true;
+    try {
+      lastUsbStatus = await bridgeCall("native", "usb_create", {
+        drive,
+        overwrite: usbOverwriteCheck.checked
+      });
+      usbOverwriteCheck.checked = false;
+      renderUsbStatusBar();
+      renderSecurityUsbTab();
+      setVaultStatus(t("usbKeyCreated"), "ok");
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    } finally {
+      usbCreateBtn.disabled = false;
+    }
+  });
+
+  usbBindBtn.addEventListener("click", async () => {
+    if (usbPassInput.value.length < 8) {
+      setVaultStatus(t("passShortErr"), "err");
+      usbPassInput.focus();
+      return;
+    }
+    if (usbPassInput.value !== usbConfirmPassInput.value) {
+      setVaultStatus(t("passMismatch"), "err");
+      usbConfirmPassInput.focus();
+      return;
+    }
+    usbBindBtn.disabled = true;
+    try {
+      const res = await bridgeCall("native", "vault_bind_usb", {
+        passphrase: usbPassInput.value,
+        drive: usbDriveSelect.value || "",
+        create_if_missing: true
+      });
+      usbPassInput.value = "";
+      usbConfirmPassInput.value = "";
+      if (res && res.vault) {
+        lastVaultState = res.vault;
+      }
+      if (res && res.usb) {
+        lastUsbStatus = res.usb;
+      }
+      applyVaultLabels();
+      setVaultStatus(t("usbBoundOk"), "ok");
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    } finally {
+      usbBindBtn.disabled = false;
+    }
+  });
+
+  usbUnbindBtn.addEventListener("click", async () => {
+    if (usbPassInput.value.length < 8) {
+      setVaultStatus(t("passShortErr"), "err");
+      usbPassInput.focus();
+      return;
+    }
+    if (usbPassInput.value !== usbConfirmPassInput.value) {
+      setVaultStatus(t("passMismatch"), "err");
+      usbConfirmPassInput.focus();
+      return;
+    }
+    usbUnbindBtn.disabled = true;
+    try {
+      const res = await bridgeCall("native", "vault_unbind_usb", {
+        passphrase: usbPassInput.value
+      });
+      usbPassInput.value = "";
+      usbConfirmPassInput.value = "";
+      if (res && res.vault) {
+        lastVaultState = res.vault;
+      }
+      if (res && res.usb) {
+        lastUsbStatus = res.usb;
+      }
+      applyVaultLabels();
+      setVaultStatus(t("usbUnboundOk"), "ok");
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    } finally {
+      usbUnbindBtn.disabled = false;
+    }
+  });
+
+  rekeyBtn.addEventListener("click", async () => {
+    if (rekeyNew.value.length < 8) {
+      setVaultStatus(t("passShortErr"), "err");
+      return;
+    }
+    if (rekeyNew.value !== rekeyConfirm.value) {
+      setVaultStatus(t("passMismatch"), "err");
+      return;
+    }
+    rekeyBtn.disabled = true;
+    try {
+      lastVaultState = await bridgeCall("native", "vault_rekey", {
+        new_passphrase: rekeyNew.value,
+        use_usb_key: rekeyKeepUsb.checked
+      });
+      rekeyNew.value = "";
+      rekeyConfirm.value = "";
+      applyVaultLabels();
+      setVaultStatus(t("rekeyOk"), "ok");
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    } finally {
+      rekeyBtn.disabled = false;
+    }
+  });
+
+  saveSettingsBtn.addEventListener("click", async () => {
+    saveSettingsBtn.disabled = true;
+    try {
+      const cur = await bridgeCall("native", "settings_get", {});
+      const autoMins = Math.max(0, Math.min(1440, Math.trunc(Number(autoLockInput.value) || 0)));
+      const clipSec = Math.max(5, Math.min(120, Math.trunc(Number(clipInput.value) || 15)));
+      await bridgeCall("native", "settings_save", {
+        ...cur,
+        auto_lock_minutes: autoMins,
+        clipboard_ttl_secs: clipSec
+      });
+      autoLockInput.value = String(autoMins);
+      clipInput.value = String(clipSec);
+      setVaultStatus(t("settingsSaved"), "ok");
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    } finally {
+      saveSettingsBtn.disabled = false;
+    }
+  });
+
+  exportBtn.addEventListener("click", async () => {
+    if (exportPass.value.length < 8) {
+      setVaultStatus(t("passShortErr"), "err");
+      return;
+    }
+    exportBtn.disabled = true;
+    try {
+      const res = await bridgeCall("native", "backup_export", { passphrase: exportPass.value });
+      exportPass.value = "";
+      const blob = new Blob([res.backup_json || ""], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = h("a", { href: url, download: "zerion-vault-backup.json" });
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setVaultStatus(t("backupExported"), "ok");
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    } finally {
+      exportBtn.disabled = false;
+    }
+  });
+
+  importBtn.addEventListener("click", async () => {
+    const f = importFile.files && importFile.files[0];
+    if (!f || importPass.value.length < 8) {
+      setVaultStatus(t("passShortErr"), "err");
+      return;
+    }
+    importBtn.disabled = true;
+    try {
+      const text = await f.text();
+      const res = await bridgeCall("native", "backup_import", {
+        backup_json: text,
+        passphrase: importPass.value
+      });
+      importPass.value = "";
+      importFile.value = "";
+      vaultCreds = await bridgeCall("native", "cred_list", {});
+      renderVaultEntries();
+      updateOverviewBar();
+      setVaultStatus(`${t("backupImported")}: ${res.imported_credentials ?? 0}`, "ok");
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    } finally {
+      importBtn.disabled = false;
+    }
+  });
+
+  csvBtn.addEventListener("click", async () => {
+    const f = csvFile.files && csvFile.files[0];
+    if (!f) {
+      return;
+    }
+    csvBtn.disabled = true;
+    try {
+      const text = await f.text();
+      const res = await bridgeCall("native", "cred_import_csv", {
+        csv_text: text,
+        overwrite: csvOverwriteCheck.checked
+      });
+      csvFile.value = "";
+      vaultCreds = await bridgeCall("native", "cred_list", {});
+      renderVaultEntries();
+      updateOverviewBar();
+      setVaultStatus(
+        `${t("csvDone")}: +${res.imported ?? 0} / ~${res.updated ?? 0} / -${res.skipped ?? 0}`,
+        "ok"
+      );
+    } catch (e) {
+      setVaultStatus(e.message, "err");
+    } finally {
+      csvBtn.disabled = false;
+    }
   });
 
   genPwBtn.addEventListener("click", async () => {
     try {
       const g = await bridgeCall("native", "cred_generate", {
-        length: 24, uppercase: true, lowercase: true, digits: true, symbols: true, passphrase_mode: false, word_count: 6
+        length: Math.max(12, Math.min(48, Number(lenRange.value) || 24)),
+        uppercase: optUpper.checked,
+        lowercase: optLower.checked,
+        digits: optDigits.checked,
+        symbols: optSymbols.checked,
+        passphrase_mode: false,
+        word_count: 6
       });
       genOut.value = g.value;
       toolReport.textContent = "";
-    } catch (e) { toolReport.textContent = e.message; }
+    } catch (e) {
+      toolReport.textContent = e.message;
+      toolReport.className = "zv-msg err";
+    }
   });
 
   genPhraseBtn.addEventListener("click", async () => {
@@ -1386,7 +2782,24 @@ function buildVaultPane() {
       });
       genOut.value = g.value;
       toolReport.textContent = "";
-    } catch (e) { toolReport.textContent = e.message; }
+    } catch (e) {
+      toolReport.textContent = e.message;
+      toolReport.className = "zv-msg err";
+    }
+  });
+
+  genCopyBtn.addEventListener("click", async () => {
+    if (!genOut.value) {
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(genOut.value);
+      toolReport.textContent = t("pwCopied");
+      toolReport.className = "zv-msg ok";
+    } catch (e) {
+      toolReport.textContent = e.message;
+      toolReport.className = "zv-msg err";
+    }
   });
 
   wipeBtn.addEventListener("click", async () => {
@@ -1412,6 +2825,112 @@ function buildVaultPane() {
   });
 
   return pane;
+}
+
+function buildDefaultBrowserCard() {
+  const card = h("div", {
+    id: "zerionDefaultBrowserCard",
+    className: "zv-default-card",
+    "data-category": "paneGeneral"
+  });
+  const copy = h("div", { className: "zv-default-copy" });
+  const titleEl = h("div", { className: "zv-default-title" }, t("defaultBrowserTitle"));
+  const subEl = h("div", { className: "zv-default-sub" }, t("defaultBrowserSubNotDefault"));
+  copy.appendChild(titleEl);
+  copy.appendChild(subEl);
+
+  const btn = h("button", { type: "button", className: "zv-btn small" }, t("defaultBrowserBtn"));
+  card.appendChild(copy);
+  card.appendChild(btn);
+
+  async function refresh() {
+    let isDefault = false;
+    try {
+      const { ShellService } = ChromeUtils.importESModule(
+        "moz-src:///browser/components/shell/ShellService.sys.mjs"
+      );
+      if (ShellService && typeof ShellService.isDefaultBrowser === "function") {
+        isDefault = Boolean(ShellService.isDefaultBrowser(false, true));
+      }
+    } catch (_) {}
+    titleEl.textContent = t("defaultBrowserTitle");
+    if (isDefault) {
+      subEl.textContent = t("defaultBrowserSubDefault");
+      btn.textContent = t("defaultBrowserActive");
+      btn.disabled = true;
+    } else {
+      subEl.textContent = t("defaultBrowserSubNotDefault");
+      btn.textContent = t("defaultBrowserBtn");
+      btn.disabled = false;
+    }
+  }
+
+  btn.addEventListener("click", async () => {
+    btn.disabled = true;
+    try {
+      const { ShellService } = ChromeUtils.importESModule(
+        "moz-src:///browser/components/shell/ShellService.sys.mjs"
+      );
+      if (ShellService && typeof ShellService.setDefaultBrowser === "function") {
+        await ShellService.setDefaultBrowser(false);
+      } else {
+        const proto = Cc["@mozilla.org/uriloader/external-protocol-service;1"]
+          .getService(Ci.nsIExternalProtocolService);
+        proto.loadURI(Services.io.newURI("ms-settings:defaultapps?registeredAppUser=Zerion"));
+      }
+    } catch (_) {
+      try {
+        const proto = Cc["@mozilla.org/uriloader/external-protocol-service;1"]
+          .getService(Ci.nsIExternalProtocolService);
+        proto.loadURI(Services.io.newURI("ms-settings:defaultapps?registeredAppUser=Zerion"));
+      } catch (_) {}
+    }
+    setTimeout(refresh, 700);
+  });
+
+  defaultBrowserUI = { card, applyLabels: refresh, refresh };
+  refresh();
+  return card;
+}
+
+function mountDefaultBrowserCardIfPresent() {
+  const startup = document.querySelector('setting-group[groupid="startupHome"]') || document.getElementById("startupGroup");
+  if (!startup || !startup.parentElement) {
+    return;
+  }
+  let card = document.getElementById("zerionDefaultBrowserCard");
+  if (!card) {
+    card = buildDefaultBrowserCard();
+    card.removeAttribute("data-category");
+    startup.parentElement.insertBefore(card, startup);
+  } else if (card.parentElement !== startup.parentElement || card.nextElementSibling !== startup) {
+    startup.parentElement.insertBefore(card, startup);
+  }
+}
+
+function ensureVisibleDefaultCategory() {
+  if (window.location.hash) {
+    return;
+  }
+  const nav = document.getElementById("categories");
+  if (!nav) {
+    return;
+  }
+  const btns = Array.from(nav.querySelectorAll("moz-page-nav-button"));
+  const selected = btns.find((b) => b.selected || b.hasAttribute("selected"));
+  const hiddenSel = selected && getComputedStyle(selected).display === "none";
+  if (!selected || hiddenSel || selected.id === "category-sync" || selected.id === "category-general") {
+    if (typeof window.gotoPref === "function") {
+      try {
+        window.gotoPref("paneHome");
+        return;
+      } catch (_) {}
+    }
+    const homeBtn = document.getElementById("category-home");
+    if (homeBtn) {
+      homeBtn.click();
+    }
+  }
 }
 
 function buildThemeStudio() {
@@ -1842,7 +3361,7 @@ function mountThemeStudioIfPresent() {
 
 function buildAboutUpdaterPanel() {
   const box = h("div", { id: "zerionAboutUpdater", className: "zv-update-box" });
-  const verLine = h("div", { className: "zv-update-ver" }, "Zerion 4.0.0");
+  const verLine = h("div", { className: "zv-update-ver" }, "Zerion 4.0.6");
   const keyLine = h("div", { className: "zv-meta-line zv-mono" }, t("updaterKey"));
   const statusLine = h("div", { className: "zv-update-status" }, t("updaterLoading"));
   const notesBox = h("div", { className: "zv-update-notes zv-hidden" });
@@ -2066,6 +3585,7 @@ function scheduleMounts() {
     mountTimer = null;
     mountAboutUpdaterIfPresent();
     mountThemeStudioIfPresent();
+    mountDefaultBrowserCardIfPresent();
   }, 80);
 }
 
@@ -2126,6 +3646,7 @@ function initZerionSettings() {
   window.addEventListener(
     "unload",
     () => {
+      stopTotpTimer();
       try { Services.obs.removeObserver(localeObserver, "intl:app-locales-changed"); } catch (_) {}
       try { Services.obs.removeObserver(themeObserver, "zerion-theme-changed"); } catch (_) {}
       killDirectVaultHost();
@@ -2133,10 +3654,17 @@ function initZerionSettings() {
     { once: true }
   );
 
+  window.addEventListener("focus", () => {
+    if (defaultBrowserUI) {
+      defaultBrowserUI.refresh();
+    }
+  });
+
   let vaultActive = false;
 
   function showVaultPane() {
     vaultActive = true;
+    vaultActiveFlag = true;
     mainPrefPane.classList.add("zerion-vault-active");
     vaultPane.removeAttribute("hidden");
     for (const btn of nav.querySelectorAll("moz-page-nav-button")) {
@@ -2156,6 +3684,8 @@ function initZerionSettings() {
 
   function hideVaultPane() {
     vaultActive = false;
+    vaultActiveFlag = false;
+    stopTotpTimer();
     mainPrefPane.classList.remove("zerion-vault-active");
     vaultPane.setAttribute("hidden", "true");
     if (vaultBtn) {
@@ -2187,6 +3717,14 @@ function initZerionSettings() {
         }
         if (btn.id === "category-appearance") {
           setTimeout(mountThemeStudioIfPresent, 120);
+        }
+        if (btn.id === "category-home") {
+          setTimeout(() => {
+            mountDefaultBrowserCardIfPresent();
+            if (defaultBrowserUI) {
+              defaultBrowserUI.refresh();
+            }
+          }, 120);
         }
       }
     },
@@ -2245,10 +3783,25 @@ function initZerionSettings() {
       }
     } else if (window.location.hash) {
       handleHash();
+    } else {
+      ensureVisibleDefaultCategory();
     }
     mountAboutUpdaterIfPresent();
     mountThemeStudioIfPresent();
+    mountDefaultBrowserCardIfPresent();
   }, 150);
+  setTimeout(() => {
+    if (!vaultActive && !window.location.hash) {
+      ensureVisibleDefaultCategory();
+    }
+    mountDefaultBrowserCardIfPresent();
+  }, 600);
+  setTimeout(() => {
+    if (!vaultActive && !window.location.hash) {
+      ensureVisibleDefaultCategory();
+    }
+    mountDefaultBrowserCardIfPresent();
+  }, 1100);
 }
 
 if (document.readyState === "loading") {

@@ -89,7 +89,7 @@ def patch_builtin_themes(gecko_root: Path):
         '  [\n'
         '    "zerion-obsidian@zerion.local",\n'
         '    {\n'
-        '      version: "4.0.0",\n'
+        '      version: "4.0.6",\n'
         '      path: "resource://builtin-themes/zerion-obsidian/",\n'
         '      inApp: true,\n'
         '      nonNative: true,\n'
@@ -100,7 +100,7 @@ def patch_builtin_themes(gecko_root: Path):
         '  [\n'
         '    "zerion-light@zerion.local",\n'
         '    {\n'
-        '      version: "4.0.0",\n'
+        '      version: "4.0.6",\n'
         '      path: "resource://builtin-themes/zerion-light/",\n'
         '      inApp: true,\n'
         '      nonNative: true,\n'
@@ -145,17 +145,17 @@ def patch_builtin_addon_startup(gecko_root: Path):
     hook = (
         '\n    lazy.AddonManager.maybeInstallBuiltinAddon(\n'
         '      "zerion-vault@zerion.local",\n'
-        '      "4.0.0",\n'
+        '      "4.0.6",\n'
         '      "resource://zerion-vault/"\n'
         '    );\n'
         '    lazy.AddonManager.maybeInstallBuiltinAddon(\n'
         '      "zerion-obsidian@zerion.local",\n'
-        '      "4.0.0",\n'
+        '      "4.0.6",\n'
         '      "resource://builtin-themes/zerion-obsidian/"\n'
         '    );\n'
         '    lazy.AddonManager.maybeInstallBuiltinAddon(\n'
         '      "zerion-light@zerion.local",\n'
-        '      "4.0.0",\n'
+        '      "4.0.6",\n'
         '      "resource://builtin-themes/zerion-light/"\n'
         '    );\n'
     )
@@ -253,7 +253,7 @@ def patch_profile_prefs(gecko_root: Path):
     zr_pref = pref_dir / "000-zerion-browser.js"
     if mb_pref.is_file() and zr_pref.is_file():
         mb_txt = mb_pref.read_text(encoding="utf-8")
-        for old_marker in ("/* ZERION_OVERLAY_MERGED */", 'pref("zerion.overlay.version", "4.0.0");'):
+        for old_marker in ("/* ZERION_OVERLAY_MERGED */", 'pref("zerion.overlay.version", "4.0.0");', 'pref("zerion.overlay.version", "4.0.6");'):
             idx = mb_txt.find(old_marker)
             if idx != -1:
                 mb_txt = mb_txt[:idx]
@@ -275,7 +275,7 @@ def patch_profile_prefs(gecko_root: Path):
             flags=re.IGNORECASE,
         )
         zr_txt = zr_pref.read_text(encoding="utf-8")
-        marker = 'pref("zerion.overlay.version", "4.0.0");'
+        marker = 'pref("zerion.overlay.version", "4.0.6");'
         extra = '\npref("mullvadbrowser.migration.show_doh_notification", false);\n'
         mb_pref.write_text(mb_txt.rstrip() + "\n\n" + marker + "\n" + zr_txt + extra, encoding="utf-8", newline="\n")
 
